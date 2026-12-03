@@ -61,6 +61,7 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
 /* announcement + header */
 .bfsec{padding-block:18px 40px}.bf-ban{display:block;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(42,7,16,.22)}.bf-ban img{display:block;width:100%;height:auto}
 .bfbar a{color:inherit;text-decoration:none}
+.so{position:absolute;left:10px;top:10px;background:#fff;color:#A3302A;border:1px solid #A3302A;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;z-index:1}.card.sold img{opacity:.55}
 .off{position:absolute;left:10px;top:10px;background:var(--wine);color:#E6C99B;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;z-index:1;box-shadow:0 4px 10px rgba(0,0,0,.18)}
 .bfbar{background:#0B0B0B;color:#E6C99B;font-size:.85rem;font-weight:600;letter-spacing:.03em;text-align:center}.bfbar .wrap{padding-block:9px}
 .stamps span.on{background:var(--wine);color:var(--on-wine);border:0;position:relative}.stamps span.on::after{content:"✓";position:absolute;right:-2px;top:-4px;background:#E6C99B;color:var(--wine);width:18px;height:18px;border-radius:50%;font-size:.7rem;display:grid;place-items:center;font-family:var(--body)}
@@ -521,6 +522,8 @@ const FID_CODE = "SOKARA10";
 const PARTNERS = {"IKRAM": "Ikram"};
 const PROMO = {}; // id -> [old price, bundle price for 2 or 0]
 const OLDP = {"vp1": 154, "hs1": 45, "hs2": 45, "hs4": 45, "mh4": 45, "hc1": 29, "hc2": 29, "hc3": 29, "hc4": 29, "hc5": 29, "hc6": 29, "hc7": 29, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
+/* Rupture de stock : ajouter / retirer les id ici */
+const SOLD_OUT = new Set(["p1","p2","p4"]);
 const BF_PACKS = {pc1:139, rv1:125, rv2:125, k7:199, k8:209, k2:199, kb1:159, k4:239, k5:229, kb18:249, fi1:199, fi2:219, fi3:199, fi4:199, fi5:499, p1:139, p2:139, p4:139, p3:129, p5:129};
 const FREE_SHIP = 350;
 const promoOn = () => new Date() < BF_END;
@@ -579,7 +582,7 @@ const P = [
  ["p3","pyjamas","pyjamas","Pyjama « Let me sleep »","T-shirt gris & pantalon",179,null,[["Gris / crème","رمادي / كريمي","#BDBDBD",["pj_dog"]]],null,{all:["M","L"],stock:["M","L"]}],
  ["p4","pyjamas","pyjamas","Pyjama « Lucky »","T-shirt bordeaux & pantalon",179,null,[["Bordeaux / crème","بوردو / كريمي","#5A1422",["pj_lucky"]]],null,{all:["M","L"],stock:["M","L"]}],
  ["p5","pyjamas","pyjamas","Pyjama fleuri","T-shirt rose & pantalon fleuri",179,null,[["Rose / fleurs","وردي / ورود","#E9A3A0",["pj_flor"]]],null,{all:["M","L"],stock:["M","L"]}],
- ["pk1","pyjamas","pyjamas","Pack Cocooning 🎁","Pyjama au choix + chaussons & chaussettes fraises",199,null,[["Pyjama rouge","بيجاما حمرا","#B3202B",["pj_red","sock"]],["Pyjama rose","بيجاما وردية","#E77DA6",["pj_pink","sock"]],["Lucky","Lucky","#5A1422",["pj_lucky","sock"]],["Let me sleep","Let me sleep","#BDBDBD",["pj_dog","sock"]],["Fleuri","بالورد","#E9A3A0",["pj_flor","sock"]]],null,{all:["M","L"],stock:["M","L"]}],
+ ["pk1","pyjamas","pyjamas","Pack Cocooning 🎁","Pyjama au choix + chaussons & chaussettes fraises",199,null,[["Let me sleep","Let me sleep","#BDBDBD",["pj_dog","sock"]],["Fleuri","بالورد","#E9A3A0",["pj_flor","sock"]]],null,{all:["M","L"],stock:["M","L"]}],
  ["p6","pyjamas","thermique","Ensemble thermique top + legging","Primark · chaud et doux",219,null,[["Taupe","بيج","#8C7A68",["therm"]],["Anthracite","رمادي غامق","#3A3A3E",["therm"]]],null,{all:["XS","S","M","L","XL","XXL","XXXL"],stock:["M"]}],
  ["p7","pyjamas","thermique","Top thermique","Primark",119,null,[["Taupe","بيج","#8C7A68",["therm"]],["Anthracite","رمادي غامق","#3A3A3E",["therm"]]],null,{all:["XS","S","M","L","XL","XXL","XXXL"],stock:["M"]}],
  ["p8","pyjamas","thermique","Legging thermique","Primark",119,null,[["Taupe","بيج","#8C7A68",["therm"]],["Anthracite","رمادي غامق","#3A3A3E",["therm"]]],null,{all:["XS","S","M","L","XL","XXL","XXXL"],stock:["M"]}],
@@ -894,7 +897,7 @@ const T = {
  fid_note:["Votre carte est liée à votre numéro : chaque commande envoyée avec ce numéro ajoute un tampon. SOKARA vérifie aussi sur WhatsApp.","البطاقة مربوطة بالرقم ديالك: كل طلبية بهاد الرقم كتزيد طابع. SOKARA كتأكد حتى فالواتساب."],
  send:["Envoyer la commande sur WhatsApp","صيفطي الطلبية فالواتساب"],
  confirm:["Votre commande est confirmée par SOKARA sur WhatsApp. Paiement à la livraison.","الطلبية كتأكد من طرف SOKARA فالواتساب. الخلاص عند الاستلام."],
- colors:["couleurs","ألوان"], taille:["Taille","المقاس"], onorder:["sur commande","بالطلب"], sznote:["Tailles en gras = en stock. Les autres tailles sont sur commande (avance 50 %).","المقاسات الغامقة = متوفرة. الباقي بالطلب (تسبيق 50%)."], from:["dès","من"], size:["Format","الحجم"], ask:["Sur demande","فالخاص"], askbtn:["Demander le prix sur WhatsApp","سولي على الثمن فالواتساب"], choose:["Choisir","اختاري"], color:["Couleur","اللون"], addcart:["Ajouter au panier","زيدي للبانيي"],
+ rupt:["Rupture de stock","نفذ من الستوك"], rupt_msg:["Ce modèle est épuisé pour le moment. Écrivez-nous pour être prévenue de son retour.","هاد الموديل سالا دابا. كتبي لينا باش نعلموك ملي يرجع."], notify:["Me prévenir sur WhatsApp","علميني فالواتساب"], colors:["couleurs","ألوان"], taille:["Taille","المقاس"], onorder:["sur commande","بالطلب"], sznote:["Tailles en gras = en stock. Les autres tailles sont sur commande (avance 50 %).","المقاسات الغامقة = متوفرة. الباقي بالطلب (تسبيق 50%)."], from:["dès","من"], size:["Format","الحجم"], ask:["Sur demande","فالخاص"], askbtn:["Demander le prix sur WhatsApp","سولي على الثمن فالواتساب"], choose:["Choisir","اختاري"], color:["Couleur","اللون"], addcart:["Ajouter au panier","زيدي للبانيي"],
  toast:["Ajouté au panier","تزاد للبانيي"], need:["Ajoutez au moins un produit.","زيدي منتوج واحد على الأقل."]
 };
 
@@ -980,8 +983,9 @@ function cardHTML(p){
     const dots = isSize ? "" : colors.map(c => `<i class="dot" style="background:${c[2]}" title="${c[0]}"></i>`).join("");
     const prices = colors.map(c => c[4] || price); const minP = Math.min(...prices);
     const sizeTxt = colors.map(c => c[0].split(" · ")[0]).join(" · ");
-    return `<article class="card"><button type="button" class="ph open" data-open="${id}" aria-label="${name}">${promoOn() && PROMO[id] && PROMO[id][0] && (1 - minP/PROMO[id][0]) >= .05 ? `<span class="off">−${Math.round((1 - minP/PROMO[id][0])*100)} %</span>` : ""}<img class="gray" src="${im}" alt="${name}" loading="lazy" decoding="async"></button><div class="body"><h3>${name}</h3><p class="note">${Array.isArray(note) ? (lang==="ar" ? note[1] : note[0]) : note}</p><div class="dots">${dots}<span>${p[9] ? (p[9].all.length > 1 ? p[9].all[0] + "–" + p[9].all[p[9].all.length-1] : t("taille") + " " + p[9].all[0]) + (colors.length > 1 ? " · " + colors.length + " " + t("colors") : "") : isSize ? sizeTxt : (colors.length > 1 ? colors.length + " " + t("colors") : (lang==="ar"?colors[0][1]:colors[0][0]))}</span></div>
-    <div class="foot"><span class="price">${promoOn() && PROMO[id] && PROMO[id][0] ? `<s class="old">${PROMO[id][0]} DH</s> ` : ""}${price ? (prices.length > 1 && new Set(prices).size > 1 ? t("from") + " " + minP : minP) + " DH" : t("ask")}</span><button type="button" class="add" data-open="${id}">${t("choose")}</button></div></div></article>`;
+    const so = SOLD_OUT.has(id);
+    return `<article class="card${so ? " sold" : ""}"><button type="button" class="ph open" data-open="${id}" aria-label="${name}">${so ? `<span class="so">${t("rupt")}</span>` : promoOn() && PROMO[id] && PROMO[id][0] && (1 - minP/PROMO[id][0]) >= .05 ? `<span class="off">−${Math.round((1 - minP/PROMO[id][0])*100)} %</span>` : ""}<img class="gray" src="${im}" alt="${name}" loading="lazy" decoding="async"></button><div class="body"><h3>${name}</h3><p class="note">${Array.isArray(note) ? (lang==="ar" ? note[1] : note[0]) : note}</p><div class="dots">${dots}<span>${p[9] ? (p[9].all.length > 1 ? p[9].all[0] + "–" + p[9].all[p[9].all.length-1] : t("taille") + " " + p[9].all[0]) + (colors.length > 1 ? " · " + colors.length + " " + t("colors") : "") : isSize ? sizeTxt : (colors.length > 1 ? colors.length + " " + t("colors") : (lang==="ar"?colors[0][1]:colors[0][0]))}</span></div>
+    <div class="foot"><span class="price">${promoOn() && PROMO[id] && PROMO[id][0] ? `<s class="old">${PROMO[id][0]} DH</s> ` : ""}${price ? (prices.length > 1 && new Set(prices).size > 1 ? t("from") + " " + minP : minP) + " DH" : t("ask")}</span><button type="button" class="add" data-open="${id}">${so ? t("rupt") : t("choose")}</button></div></div></article>`;
   }
   const img = img0;
   const ph = img && IMG[img] ? `<img src="${IMG[img]}" alt="${name}" loading="lazy"${PACK.has(img)?' class="pack"':''}>` : `<i>${name.trim()[0]}</i>`;
@@ -1095,7 +1099,7 @@ function openProduct(id, c, i, s){
     <p><b>${t(p[8]==="size" ? "size" : "color")} :</b> ${lang==="ar"?col[1]:col[0]}</p>
     <div class="sw">${p[7].map((cc,j) => `<button type="button" data-sw="${j}" aria-pressed="${j===c}" aria-label="${cc[0]}"><img src="${IMG[cc[3][0]]}" alt=""><span>${lang==="ar"?cc[1]:cc[0]}</span></button>`).join("")}</div>
     ${p[9] ? `<p><b>${t("taille")} :</b> ${pv.s}${p[9].stock.includes(pv.s) ? "" : " · " + t("onorder")}</p><div class="sz">${p[9].all.map(z => `<button type="button" data-sz="${z}" aria-pressed="${z===pv.s}" class="${p[9].stock.includes(z) ? "in" : ""}">${z}</button>`).join("")}</div>${p[9].all.length > p[9].stock.length ? `<p class="note">${t("sznote")}</p>` : ""}` : ""}
-    ${p[5] ? `<button type="button" class="btn btn-wine" id="pvAdd" style="margin-top:8px">${t("addcart")}</button>` : `<a class="btn btn-wa" style="margin-top:8px" target="_blank" rel="noopener" href="${wa("Bonjour SOKARA, quel est le prix du " + p[3] + " (" + col[0] + ") ?")}">${t("askbtn")}</a>`}</div>`;
+    ${SOLD_OUT.has(id) ? `<p class="pr-badge" style="margin-top:8px">${t("rupt")}</p><p class="note">${t("rupt_msg")}</p><a class="btn btn-wa" style="margin-top:8px" target="_blank" rel="noopener" href="${wa("Bonjour SOKARA, prévenez-moi quand le " + p[3] + " revient en stock 🙏")}">${t("notify")}</a>` : p[5] ? `<button type="button" class="btn btn-wine" id="pvAdd" style="margin-top:8px">${t("addcart")}</button>` : `<a class="btn btn-wa" style="margin-top:8px" target="_blank" rel="noopener" href="${wa("Bonjour SOKARA, quel est le prix du " + p[3] + " (" + col[0] + ") ?")}">${t("askbtn")}</a>`}</div>`;
   $("pv").hidden = false; $("pvScrim").hidden = false;
 }
 function closeProduct(){ $("pv").hidden = true; $("pvScrim").hidden = true; }
