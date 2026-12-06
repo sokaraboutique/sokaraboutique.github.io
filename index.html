@@ -515,7 +515,7 @@ const DELIVERY = { agadir: 15, other: 35 };
 const PACK = new Set(["v_mela","v_biotin","v_maenner","v_female","amp_hya","vz","vmg","vmu","vfe","vb12","vca","vmm","vim","vc","cap_aug","cap_ret","cap_q10","cap_hya","cap_vitc"]);
 const NEW_IN = ["az1","az6","az5","az9","vp1","kb18","vg4","kb1","kb12","hb2","rv1","pc1","hb7","r1","r3","p1","f3","l10","l8","r4","sh1","f2","l3","b3","b1","b5","b4","b2","cap5","cap2","cap4","l1","p3","k2","h1","cap3","cap1"];
 const BOX_DISCOUNT = 0.10, BOX_MIN = 5;
-const SPRAY_IDS = ["dd1", "dd2", "dd3", "dd4", "dd5", "dd10", "dd11", "dd12", "dd13", "dd14", "dd20", "dd21", "dd22"], ROLL_IDS = ["dd15", "dd16", "dd17", "dd18", "dd19", "ro1", "ro2"], HC_IDS = ["hc1","hc2","hc3","hc4","hc5","hc6","hc7"], FM_IDS = ["fm1","fm2"];
+const SPRAY_IDS = ["dd1", "dd2", "dd3", "dd4", "dd5", "dd10", "dd11", "dd12", "dd13", "dd14", "dd20", "dd21", "dd22"], ROLL_IDS = ["dd15", "dd16", "dd17", "dd18", "dd19", "ro1", "ro2"], HC_IDS = ["hc1","hc2","hc3","hc4","hc5","hc6","hc7"], FM_IDS = ["fm1","fm2"], CAP_IDS = ["cap1","cap2","cap3","cap4","cap5"];
 const BF_END = new Date("2026-12-16T00:00:00+01:00");
 const FID_CODE = "SOKARA10";
 /* Codes partenaires : code -> nom (ajouter une ligne par partenaire) */
@@ -611,11 +611,11 @@ const P = [
  ["k7","kbeauty","solaire","Beauty of Joseon Relief Sun Rice + Probiotiques",["SPF 50+ PA++++, texture légère, sans traces blanches · 50 ml","واقي الشمس SPF 50+ خفيف بلا أثر أبيض · 50 مل"],229,"kb_bojrice"],
  ["k8","kbeauty","solaire","Beauty of Joseon Relief Sun Aqua-fresh",["Riz + B5, SPF 50+ PA++++, fini frais pour peau grasse et mixte · 50 ml","واقي الشمس SPF 50+ منعش للبشرة الدهنية والمختلطة · 50 مل"],239,"kb_bojaqua"],
  ["s1","visage","capsules","Balea Ampoules Beauty Hyaluron Lifting-Kur",["7 acides hyaluroniques + galanga, rides et ridules atténuées · 7 × 1 ml","7 أنواع ديال الهيالورون، كتنقص التجاعيد · 7 أمبولات"],89,"amp_hya"],
- ["cap1","visage","capsules","Balea Concentré Yeux & Lèvres",["Lisse le contour des yeux, regard lumineux, lèvres douces · 7 capsules","كينعم محيط العينين، نظرة مشرقة وشفاه ناعمة · 7 كبسولات"],15,"cap_aug"],
- ["cap2","visage","capsules","Balea Concentré Rétinol",["Effet lift : raffermit et lisse la peau, idéal la nuit · 7 capsules","تأثير الشد: كيشد وكينعم البشرة، مثالي فالليل · 7 كبسولات"],15,"cap_ret"],
- ["cap3","visage","capsules","Balea Concentré Q10 anti-rides",["Triple action : réduit les rides, raffermit les traits, effet jeunesse · 7 capsules","ضد التجاعيد، كيشد ملامح الوجه وكيعطي مظهر أصغر · 7 كبسولات"],15,"cap_q10"],
- ["cap4","visage","capsules","Balea Concentré Hyaluron",["Hydratation intense, atténue les ridules de déshydratation, peau douce comme de la soie · 7 capsules","ترطيب عميق، كينقص التجاعيد الصغيرة ديال الجفاف وكيخلي البشرة ناعمة · 7 كبسولات"],15,"cap_hya"],
- ["cap5","visage","capsules","Balea Concentré Vitamine C",["Éclat et teint uniforme, effet antioxydant · 7 capsules","إشراقة وتوحيد لون البشرة، مضاد للأكسدة · 7 كبسولات"],15,"cap_vitc"],
+ ["cap1","visage","capsules","Balea Concentré Yeux & Lèvres",["Lisse le contour des yeux, regard lumineux, lèvres douces · 7 capsules","كينعم محيط العينين، نظرة مشرقة وشفاه ناعمة · 7 كبسولات"],18,"cap_aug"],
+ ["cap2","visage","capsules","Balea Concentré Rétinol",["Effet lift : raffermit et lisse la peau, idéal la nuit · 7 capsules","تأثير الشد: كيشد وكينعم البشرة، مثالي فالليل · 7 كبسولات"],18,"cap_ret"],
+ ["cap3","visage","capsules","Balea Concentré Q10 anti-rides",["Triple action : réduit les rides, raffermit les traits, effet jeunesse · 7 capsules","ضد التجاعيد، كيشد ملامح الوجه وكيعطي مظهر أصغر · 7 كبسولات"],18,"cap_q10"],
+ ["cap4","visage","capsules","Balea Concentré Hyaluron",["Hydratation intense, atténue les ridules de déshydratation, peau douce comme de la soie · 7 capsules","ترطيب عميق، كينقص التجاعيد الصغيرة ديال الجفاف وكيخلي البشرة ناعمة · 7 كبسولات"],18,"cap_hya"],
+ ["cap5","visage","capsules","Balea Concentré Vitamine C",["Éclat et teint uniforme, effet antioxydant · 7 capsules","إشراقة وتوحيد لون البشرة، مضاد للأكسدة · 7 كبسولات"],18,"cap_vitc"],
  ["s3","visage","imperfections","Balea Patchs anti-boutons hydrocolloïdes",["Zinc et acide salicylique, sans parfum · 24 patchs","باتشات ضد الحبوب بالزنك، بلا عطر · 24 باتش"],45,"pt_pickel"],
  ["s4","visage","imperfections","Balea Patchs nez au charbon actif",["Contre les points noirs, aussi front et menton · 3 patchs","باتش الأنف بالفحم ضد النقط السوداء · 3 حبات"],45,"ns_charb"],
  ["s6","visage","nettoyants","Balea med Gel nettoyant Ultra Sensitive",["Sans parfum, peau très sensible · 150 ml","غسول للبشرة الحساسة بزاف، بلا عطر · 150 مل"],59,"wg_med"],
@@ -1032,7 +1032,7 @@ function totals(){
   let pdisc = 0, pstate = code ? "bad" : "", bdisc = 0;
   if (promoOn()) {
     const cnt = list => ids.reduce((s,id) => s + (list.includes(id.split("|")[0]) ? cart[id] : 0), 0);
-    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35);
+    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35) + Math.floor(cnt(CAP_IDS)/3) * (3*18 - 49);
     const gp = []; ids.forEach(id => { if (BOGO_IDS.includes(id.split("|")[0])) for (let k = 0; k < cart[id]; k++) gp.push(item(id).price); });
     bdisc += Math.floor(gp.length/3) * (3*29 - 75);
     const q = id => ids.reduce((s,k) => s + (k.split("|")[0] === id ? cart[k] : 0), 0);
@@ -1155,7 +1155,7 @@ $("sendOrder").onclick = () => {
   const lines = s.ids.map(id => `• ${item(id).fr} × ${cart[id]} = ${item(id).price*cart[id]} DH`).join("\n");
   const msg = `Bonjour SOKARA, nouvelle commande ✨\n\n${lines}\n\nSous-total : ${s.subtotal} DH` +
     (s.giftOn ? `\nBox cadeau : oui${s.disc?` (−${s.disc} DH)`:""}` : "") +
-    (s.bdisc ? `\nPromo Black Friday (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
+    (s.bdisc ? `\nPromo Black Friday (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · 3 ampoules = 49 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
     (s.pdisc ? `\nCode promo ${s.code} : −${s.pdisc} DH` : (f.promo ? `\nCode promo : ${f.promo} (non appliqué)` : "")) +
     `\nLivraison : ${s.free ? "offerte (dès 350 DH)" : s.city==="other" ? "35 à 55 DH selon la ville" : s.del + " DH"} (${s.city==="agadir"?"Agadir":"Autre ville"})\nTotal : ${s.city==="other" && !s.free ? (s.total-s.del+35) + " à " + (s.total-s.del+55) : s.total} DH` +
     partRef(s) +
