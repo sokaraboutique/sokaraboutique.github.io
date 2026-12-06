@@ -625,7 +625,7 @@ const P = [
  ["hb5","cheveux","boxes","Hydra Volume Box",["3 produits : shampoing, après-shampoing + baume Winter Protect · cheveux fins, racines plates","3 منتوجات: شامبو، بلسم + بلسم Winter Protect · للشعر الرقيق"],139,"pk_hydra"],
  ["hb8","cheveux","boxes","Plex Care Box",["4 produits : shampoing, après-shampoing, masque 2en1, huile · cheveux colorés, décolorés, lissés","4 منتوجات: شامبو، بلسم، ماسك 2ف1، زيت · للشعر المصبوغ، الديكولوراسيون والليساج"],169,"pk_plex"],
  ["hb6","cheveux","boxes","Wachstum + Stärke Box",["3 produits : shampoing, après-shampoing, sérum · caféine et Baicapil, cheveux fragiles et cassants","3 منتوجات: شامبو، بلسم، سيروم · بالكافيين، للشعر الضعيف"],149,"pk_wachs"],
- ["ho1","cheveux","soins","Balea Professional Huile Oil Repair Intensiv",["Huile légère pour cheveux très secs et abîmés, protège de la chaleur jusqu'à 230 °C · 100 ml","زيت خفيف للشعر الناشف والمتضرر، كيحمي من الحرارة · 100 مل"],47,"h_oil"],
+ ["ho1","cheveux","soins","Balea Professional Huile Oil Repair Intensiv",["Huile légère pour cheveux très secs et abîmés, protège de la chaleur jusqu'à 230 °C · 100 ml · avec le masque Oil Repair = 109 DH","زيت خفيف للشعر الناشف والمتضرر، كيحمي من الحرارة · 100 مل · مع الماسك = 109 درهم"],59,"h_oil"],
  ["fi1","kbeauty","japonais","Fino Premium Touch Shampoing",["Au sérum de beauté, cheveux abîmés · 550 ml","شامبو بسيروم الجمال للشعر المضرور · 550 مل"],229,"fi_sh"],
  ["fi2","kbeauty","japonais","Fino Premium Touch Après-shampoing",["Au sérum de beauté, cheveux abîmés · 550 ml","بلسم بسيروم الجمال للشعر المضرور · 550 مل"],249,"fi_co"],
  ["fi3","kbeauty","japonais","Fino Premium Touch Masque",["Masque réparateur nutrition intense · 230 g","ماسك كيصلح وكيغذي الشعر بزاف · 230 غ"],219,"fi_mask"],
@@ -811,7 +811,7 @@ const P = [
  ["fc7","mainspieds","cpieds","Balea Gommage pieds Feel Well",["Litsea et grains exfoliants : pieds lisses et doux · 75 ml","مقشر الرجلين، كينعم الرجلين"],32,"fp_feel"],
  ["ho4","cheveux","soins","Balea Professional Huile Plex Care",["Renforce la fibre, cheveux colorés, décolorés et abîmés","زيت Plex Care للشعر المصبوغ والمضرور"],45,null],
  ["ap4","cheveux","apres","Balea Professional Après-shampoing Plex Care",["Comble les zones abîmées, complexe 3 protéines · 200 ml","بلسم Plex Care للشعر المصبوغ والمضرور · 200 مل"],45,null],
- ["hm1","cheveux","soins","Balea Professional Masque Oil Repair Intensiv",["Sans silicone, cheveux extrêmement secs et cassants · 300 ml","ماسك Oil Repair للشعر الناشف بزاف · 300 مل"],47,null],
+ ["hm1","cheveux","soins","Balea Professional Masque Oil Repair Intensiv",["Sans silicone, cheveux extrêmement secs et cassants · 300 ml · avec l'huile Oil Repair = 109 DH","ماسك Oil Repair للشعر الناشف بزاف · 300 مل · مع الزيت = 109 درهم"],69,null],
  ["hm2","cheveux","soins","Balea Professional Masque Keratin Repair",["Kératine et peptides, sans silicone, cheveux abîmés · 300 ml","ماسك الكيراتين للشعر المتقصف · 300 مل"],47,null],
  ["gd12","corps","douche","Balea Crème douche Lait & Miel",["Douceur lait et miel · 300 ml","كريم دوش بالحليب والعسل · 300 مل"],29,null],
  ["hc10","mainspieds","cmains","Balea Baume mains & ongles Camomille",["Extrait de camomille, apaise les mains sollicitées · 100 ml","بلسم اليدين والأظافر بالبابونج"],25,null],
@@ -1033,7 +1033,7 @@ function totals(){
   let pdisc = 0, pstate = code ? "bad" : "", bdisc = 0;
   if (promoOn()) {
     const cnt = list => ids.reduce((s,id) => s + (list.includes(id.split("|")[0]) ? cart[id] : 0), 0);
-    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35) + Math.floor(cnt(CAP_IDS)/3) * (3*18 - 49);
+    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35) + Math.floor(cnt(CAP_IDS)/3) * (3*18 - 49) + Math.min(cnt(["ho1"]), cnt(["hm1"])) * (59 + 69 - 109);
     const gp = []; ids.forEach(id => { if (BOGO_IDS.includes(id.split("|")[0])) for (let k = 0; k < cart[id]; k++) gp.push(item(id).price); });
     bdisc += Math.floor(gp.length/3) * (3*29 - 75);
     const q = id => ids.reduce((s,k) => s + (k.split("|")[0] === id ? cart[k] : 0), 0);
@@ -1156,7 +1156,7 @@ $("sendOrder").onclick = () => {
   const lines = s.ids.map(id => `• ${item(id).fr} × ${cart[id]} = ${item(id).price*cart[id]} DH`).join("\n");
   const msg = `Bonjour SOKARA, nouvelle commande ✨\n\n${lines}\n\nSous-total : ${s.subtotal} DH` +
     (s.giftOn ? `\nBox cadeau : oui${s.disc?` (−${s.disc} DH)`:""}` : "") +
-    (s.bdisc ? `\nPromo d'hiver (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · 3 ampoules = 49 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
+    (s.bdisc ? `\nPromo d'hiver (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · 3 ampoules = 49 · huile + masque Oil Repair = 109 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
     (s.pdisc ? `\nCode promo ${s.code} : −${s.pdisc} DH` : (f.promo ? `\nCode promo : ${f.promo} (non appliqué)` : "")) +
     `\nLivraison : ${s.free ? "offerte (dès 350 DH)" : s.city==="other" ? "35 à 55 DH selon la ville" : s.del + " DH"} (${s.city==="agadir"?"Agadir":"Autre ville"})\nTotal : ${s.city==="other" && !s.free ? (s.total-s.del+35) + " à " + (s.total-s.del+55) : s.total} DH` +
     partRef(s) +
