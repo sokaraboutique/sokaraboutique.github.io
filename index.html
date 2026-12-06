@@ -63,7 +63,7 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
 .bfbar a{color:inherit;text-decoration:none}
 .so{position:absolute;left:10px;top:10px;background:#fff;color:#A3302A;border:1px solid #A3302A;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;z-index:1}.card.sold img{opacity:.55}
 .off{position:absolute;left:10px;top:10px;background:var(--wine);color:#E6C99B;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;z-index:1;box-shadow:0 4px 10px rgba(0,0,0,.18)}
-.bfbar{background:#0B0B0B;color:#E6C99B;font-size:.85rem;font-weight:600;letter-spacing:.03em;text-align:center}.bfbar .wrap{padding-block:9px}
+.bfbar{background:#1d0f1c;color:#E6C99B;font-size:.85rem;font-weight:600;letter-spacing:.03em;text-align:center}.bfbar .wrap{padding-block:9px}
 .stamps span.on{background:var(--wine);color:var(--on-wine);border:0;position:relative}.stamps span.on::after{content:"✓";position:absolute;right:-2px;top:-4px;background:#E6C99B;color:var(--wine);width:18px;height:18px;border-radius:50%;font-size:.7rem;display:grid;place-items:center;font-family:var(--body)}
 .fid-st{display:grid;gap:4px;font-size:.9rem;color:var(--wine)}.fid-st b{font-family:var(--display);font-size:1.3rem}.fid-msg{background:#fff;border-radius:10px;padding:8px 10px;font-size:.88rem}
 .price s.old{color:var(--muted);font-weight:400;font-size:.85em;margin-inline-end:4px}.price .new{color:#B3261E}.pr-badge{align-self:flex-start;margin-top:6px;background:#0B0B0B;color:#E6C99B;border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:600}
@@ -305,7 +305,7 @@ footer{padding-block:28px;color:var(--muted);font-size:.88rem;text-align:center}
 <main id="top">
   <section id="blackfriday" class="bfsec" hidden>
     <div class="wrap">
-      <a href="#bf-grid" class="bf-ban"><picture><source media="(max-width: 700px)" srcset="bf_banner_mobile.webp" width="1080" height="1350"><img src="bf_sac.webp" alt="Black Friday SOKARA : jusqu'à −28 %, livraison offerte dès 350 DH, jusqu'au 15 décembre" width="1200" height="800" fetchpriority="high"></picture></a>
+      <a href="#bf-grid" class="bf-ban"><picture><source media="(max-width: 700px)" srcset="bf_banner_mobile.webp" width="1080" height="1350"><img src="bf_sac.webp" alt="Promo d'hiver SOKARA : jusqu'à −28 %, livraison offerte dès 350 DH" width="1200" height="800" fetchpriority="high"></picture></a>
       <div class="head" id="bf-grid" style="margin-top:28px"><p class="eyebrow" data-i="bf_eye"></p><h2 data-i="bf_h"></h2><p style="color:var(--muted)" data-i="bf_p"></p></div>
       <div class="grid" id="bfGrid"></div>
       <div style="text-align:center;margin-top:22px"><button type="button" class="btn btn-wine" id="bfMore"></button></div>
@@ -516,7 +516,7 @@ const PACK = new Set(["v_mela","v_biotin","v_maenner","v_female","amp_hya","vz",
 const NEW_IN = ["az1","az6","az5","az9","vp1","kb18","vg4","kb1","kb12","hb2","rv1","pc1","hb7","r1","r3","p1","f3","l10","l8","r4","sh1","f2","l3","b3","b1","b5","b4","b2","cap5","cap2","cap4","l1","p3","k2","h1","cap3","cap1"];
 const BOX_DISCOUNT = 0.10, BOX_MIN = 5;
 const SPRAY_IDS = ["dd1", "dd2", "dd3", "dd4", "dd5", "dd10", "dd11", "dd12", "dd13", "dd14", "dd20", "dd21", "dd22"], ROLL_IDS = ["dd15", "dd16", "dd17", "dd18", "dd19", "ro1", "ro2"], HC_IDS = ["hc1","hc2","hc3","hc4","hc5","hc6","hc7"], FM_IDS = ["fm1","fm2"], CAP_IDS = ["cap1","cap2","cap3","cap4","cap5"];
-const BF_END = new Date("2026-12-16T00:00:00+01:00");
+const BF_END = new Date("2027-03-01T00:00:00+01:00");
 const FID_CODE = "SOKARA10";
 /* Codes partenaires : code -> nom (ajouter une ligne par partenaire) */
 const PARTNERS = {"IKRAM": "Ikram", "ROKAYA": "Rokaya", "KHADIJA": "Khadija"};
@@ -842,7 +842,7 @@ const T = {
  nav_cat:["Catalogue","الكتالوغ"], nav_dem:["Commande sur demande","طلب خاص"], nav_fid:["Carte fidélité","بطاقة الوفاء"], nav_contact:["Contact","اتصلي بنا"],
  hero_eye:["Soin & beauté","العناية والجمال"],
  hero_h:["L'Europe, <em>livrée</em><br>chez vous.","أوروبا <em>كتوصل</em><br>لعندك."],
- an1:["Livraison partout au Maroc","التوصيل لجميع المدن"], bf:["🖤 BLACK FRIDAY · jusqu'à −28 % · livraison offerte dès 350 DH","🖤 BLACK FRIDAY · حتى −28% · التوصيل فابور من 350 درهم"], an2:["Produits 100 % authentiques","منتجات أصلية 100%"], an3:["Originaux d'Europe","أصلية من أوروبا"],
+ an1:["Livraison partout au Maroc","التوصيل لجميع المدن"], bf:["❄ PROMO D'HIVER · jusqu'à −28 % · livraison offerte dès 350 DH","❄ عروض الشتا · حتى −28% · التوصيل فابور من 350 درهم"], an2:["Produits 100 % authentiques","منتجات أصلية 100%"], an3:["Originaux d'Europe","أصلية من أوروبا"],
  nav_home:["Accueil","الرئيسية"],
  tr1:["Produits 100 % authentiques","منتجات أصلية 100%"], tr2:["Originaux d'Europe","أصلية من أوروبا"], tr3:["Livraison partout au Maroc","التوصيل لجميع المدن"], tr4:["Confirmation sur WhatsApp","التأكيد فالواتساب"],
  new_h:["Nouveautés","الجديد"], cats_h:["Nos catégories","الأقسام"],
@@ -888,8 +888,8 @@ const T = {
  city:["Ville de livraison","مدينة التوصيل"], agadir:["Agadir et environs (15 DH)","أكادير ونواحيها (15 درهم)"], other:["Autre ville (35 à 55 DH)","مدينة أخرى (35 حتى 55 درهم)"],
  name:["Nom complet","الاسم الكامل"], addr:["Adresse","العنوان"], phone:["Téléphone","رقم الهاتف"], promo:["Code promo","كود البرومو"], part:["Code partenaire (facultatif)","كود الشريكة (اختياري)"], part_ok:["✓ Code partenaire enregistré","✓ الكود تسجل"], part_bad:["Code partenaire inconnu","هاد الكود ما كاينش"],
  sub:["Sous-total","المجموع"], disc:["Box cadeau −10 %","بوكس هدية −10%"], deliv:["Livraison","التوصيل"], total:["Total","الإجمالي"],
- promo_note:["Promos Black Friday appliquées automatiquement. Code SOKARA10 : −10 % après 10 commandes.","برومو Black Friday كيتطبق بوحدو. الكود SOKARA10: −10% من بعد 10 طلبيات."],
- two_for:["2 pour","2 ب"], four_for:["4 masques = 199 DH","4 ماسكات = 199 درهم"], free:["Offerte 🎁","فابور 🎁"], free_hint:["🚚 Livraison offerte dès 350 DH","🚚 التوصيل فابور من 350 درهم"], bogo:["3 pour 75 DH","3 ب 75 درهم"], bf_eye:["Black Friday","Black Friday"], bf_h:["Les meilleures offres 🔥","أحسن العروض 🔥"], bf_all:["Voir toutes les promos","شوفي جميع البرومو"], bf_less:["Voir moins","شوفي أقل"], bf_p:["Les prix sont déjà réduits, et les offres (3 gels = 75 DH, 2 déos = 49 DH, 4 masques = 199 DH…) s'appliquent automatiquement dans le panier. Jusqu'au 15 décembre.","الأثمنة مخفضة، و العروض (3 جيل = 75 درهم، 2 ديو = 49 درهم، 4 ماسكات = 199 درهم…) كتطبق بوحدها فالبانيي. حتى 15 دجنبر."], promo_auto:["Promo Black Friday","برومو Black Friday"], p_ok:["Code appliqué ✓","الكود تطبق ✓"], p_bad:["Code non valide","الكود ماشي صحيح"], p_need:["Ajoutez au moins 2 déos ou 2 roll-on","زيدي على الأقل 2 ديو ولا 2 رول أون"], p_fid:["Disponible après 10 commandes","متوفر من بعد 10 طلبيات"],
+ promo_note:["Promos d'hiver appliquées automatiquement. Code SOKARA10 : −10 % après 10 commandes.","عروض الشتا كيتطبقو بوحدو. الكود SOKARA10: −10% من بعد 10 طلبيات."],
+ two_for:["2 pour","2 ب"], four_for:["4 masques = 199 DH","4 ماسكات = 199 درهم"], free:["Offerte 🎁","فابور 🎁"], free_hint:["🚚 Livraison offerte dès 350 DH","🚚 التوصيل فابور من 350 درهم"], bogo:["3 pour 75 DH","3 ب 75 درهم"], bf_eye:["Promo d'hiver","عروض الشتا"], bf_h:["Les offres d'hiver ❄","عروض الشتا ❄"], bf_all:["Voir toutes les promos","شوفي جميع البرومو"], bf_less:["Voir moins","شوفي أقل"], bf_p:["Les prix sont déjà réduits, et les offres (3 gels = 75 DH, 2 déos = 49 DH, 4 masques = 199 DH…) s'appliquent automatiquement dans le panier. Dans la limite du stock.","الأثمنة مخفضة، و العروض (3 جيل = 75 درهم، 2 ديو = 49 درهم، 4 ماسكات = 199 درهم…) كتطبق بوحدها فالبانيي. حتى يسالي الستوك."], promo_auto:["Promo d'hiver","عروض الشتا"], p_ok:["Code appliqué ✓","الكود تطبق ✓"], p_bad:["Code non valide","الكود ماشي صحيح"], p_need:["Ajoutez au moins 2 déos ou 2 roll-on","زيدي على الأقل 2 ديو ولا 2 رول أون"], p_fid:["Disponible après 10 commandes","متوفر من بعد 10 طلبيات"],
  pdisc:["Code promo","كود البرومو"],
  fid_ph:["Votre numéro de téléphone","رقم التيليفون ديالك"], fid_enter:["Entrez votre numéro pour voir votre carte.","دخلي الرقم ديالك باش تشوفي البطاقة."], fid_you:["Vos commandes avec ce téléphone","الطلبيات ديالك من هاد التيليفون"], fid_next:["Prochaine commande : n°","الطلبية الجاية: رقم"],
  fid_gift5:["🎁 5 commandes ! Un cadeau vous attend dans votre prochain colis.","🎁 5 طلبيات! عندك هدية فالكولي الجاي."],
@@ -991,7 +991,7 @@ function cardHTML(p){
   const ph = img && IMG[img] ? `<img src="${IMG[img]}" alt="${name}" loading="lazy"${PACK.has(img)?' class="pack"':''}>` : `<i>${name.trim()[0]}</i>`;
   const inCart = cart[id];
   return `<article class="card"><div class="ph">${promoOn() && PROMO[id] && PROMO[id][0] && (1 - price/PROMO[id][0]) >= .05 ? `<span class="off">−${Math.round((1 - price/PROMO[id][0])*100)} %</span>` : promoOn() && PROMO[id] && PROMO[id][1] ? `<span class="off">2 = ${PROMO[id][1]} DH</span>` : promoOn() && (id==="kb4"||id==="kb5") ? `<span class="off">4 = 199 DH</span>` : promoOn() && BOGO_IDS.includes(id) ? `<span class="off">3 = 75 DH</span>` : ""}${ph}</div><div class="body"><h3>${name}</h3><p class="note">${Array.isArray(note) ? (lang==="ar" ? note[1] : note[0]) : note}</p>
-    ${promoOn() && PROMO[id] && PROMO[id][1] ? `<div class="pr-badge">🔥 ${t("two_for")} ${PROMO[id][1]} DH</div>` : promoOn() && (id==="kb4"||id==="kb5") ? `<div class="pr-badge">🎁 ${t("four_for")}</div>` : promoOn() && BOGO_IDS.includes(id) ? `<div class="pr-badge">🎁 ${t("bogo")}</div>` : promoOn() && PROMO[id] ? `<div class="pr-badge">🖤 Black Friday</div>` : ""}
+    ${promoOn() && PROMO[id] && PROMO[id][1] ? `<div class="pr-badge">🔥 ${t("two_for")} ${PROMO[id][1]} DH</div>` : promoOn() && (id==="kb4"||id==="kb5") ? `<div class="pr-badge">🎁 ${t("four_for")}</div>` : promoOn() && BOGO_IDS.includes(id) ? `<div class="pr-badge">🎁 ${t("bogo")}</div>` : promoOn() && PROMO[id] ? `<div class="pr-badge">❄ Promo d'hiver</div>` : ""}
     <div class="foot"><span class="price">${promoOn() && PROMO[id] && PROMO[id][0] ? `<s class="old">${PROMO[id][0]} DH</s> <span class="new">${price} DH</span>` : price + " DH"}</span><button type="button" class="add${inCart?" done":""}" data-add="${id}">${inCart?t("added"):t("add")}</button></div></div></article>`;
 }
 
@@ -1155,7 +1155,7 @@ $("sendOrder").onclick = () => {
   const lines = s.ids.map(id => `• ${item(id).fr} × ${cart[id]} = ${item(id).price*cart[id]} DH`).join("\n");
   const msg = `Bonjour SOKARA, nouvelle commande ✨\n\n${lines}\n\nSous-total : ${s.subtotal} DH` +
     (s.giftOn ? `\nBox cadeau : oui${s.disc?` (−${s.disc} DH)`:""}` : "") +
-    (s.bdisc ? `\nPromo Black Friday (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · 3 ampoules = 49 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
+    (s.bdisc ? `\nPromo d'hiver (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · 3 ampoules = 49 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
     (s.pdisc ? `\nCode promo ${s.code} : −${s.pdisc} DH` : (f.promo ? `\nCode promo : ${f.promo} (non appliqué)` : "")) +
     `\nLivraison : ${s.free ? "offerte (dès 350 DH)" : s.city==="other" ? "35 à 55 DH selon la ville" : s.del + " DH"} (${s.city==="agadir"?"Agadir":"Autre ville"})\nTotal : ${s.city==="other" && !s.free ? (s.total-s.del+35) + " à " + (s.total-s.del+55) : s.total} DH` +
     partRef(s) +
