@@ -515,13 +515,13 @@ const DELIVERY = { agadir: 15, other: 35 };
 const PACK = new Set(["v_mela","v_biotin","v_maenner","v_female","amp_hya","vz","vmg","vmu","vfe","vb12","vca","vmm","vim","vc","cap_aug","cap_ret","cap_q10","cap_hya","cap_vitc"]);
 const NEW_IN = ["az1","az6","az5","az9","vp1","kb18","vg4","kb1","kb12","hb2","rv1","pc1","hb7","r1","r3","p1","f3","l10","l8","r4","sh1","f2","l3","b3","b1","b5","b4","b2","cap5","cap2","cap4","l1","p3","k2","h1","cap3","cap1"];
 const BOX_DISCOUNT = 0.10, BOX_MIN = 5;
-const SPRAY_IDS = ["dd1", "dd2", "dd3", "dd4", "dd5", "dd10", "dd11", "dd12", "dd13", "dd14", "dd20", "dd21", "dd22"], ROLL_IDS = ["dd15", "dd16", "dd17", "dd18", "dd19", "ro1", "ro2"];
+const SPRAY_IDS = ["dd1", "dd2", "dd3", "dd4", "dd5", "dd10", "dd11", "dd12", "dd13", "dd14", "dd20", "dd21", "dd22"], ROLL_IDS = ["dd15", "dd16", "dd17", "dd18", "dd19", "ro1", "ro2"], HC_IDS = ["hc1","hc2","hc3","hc4","hc5","hc6","hc7"], FM_IDS = ["fm1","fm2"];
 const BF_END = new Date("2026-12-16T00:00:00+01:00");
 const FID_CODE = "SOKARA10";
 /* Codes partenaires : code -> nom (ajouter une ligne par partenaire) */
 const PARTNERS = {"IKRAM": "Ikram", "ROKAYA": "Rokaya", "KHADIJA": "Khadija"};
 const PROMO = {}; // id -> [old price, bundle price for 2 or 0]
-const OLDP = {"vp1": 154, "hs1": 45, "hs2": 45, "hs4": 45, "mh4": 45, "hc1": 29, "hc2": 29, "hc3": 29, "hc4": 29, "hc5": 29, "hc6": 29, "hc7": 29, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
+const OLDP = {"vp1": 154, "hs1": 45, "hs2": 45, "hs4": 45, "mh4": 45, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
 /* Rupture de stock : ajouter / retirer les id ici */
 const SOLD_OUT = new Set([]);
 const BF_PACKS = {pc1:139, rv1:125, rv2:125, k7:199, k8:209, k2:199, kb1:159, k4:239, k5:229, kb18:249, fi1:199, fi2:219, fi3:199, fi4:199, fi5:499, p1:139, p2:139, p4:139, p3:129, p5:149, hb3:199};
@@ -677,13 +677,13 @@ const P = [
  ["bb1","dentaire","bain","Dontodent Bain de bouche Gencives",["Sans alcool, renforce les gencives · format voyage 100 ml","غسول الفم بلا كحول، كيقوي اللثة · 100 مل"],19,"mw_100"],
  ["bb2","dentaire","bain","Dontodent Bain de bouche Antibactérien",["Sans alcool, combat les bactéries · 500 ml","غسول الفم ضد البكتيريا · 500 مل"],39,"mw_500"],
  ["bb3","dentaire","bain","Dontodent Spray buccal Cool Fresh",["Haleine fraîche instantanée, antibactérien · 15 ml","سبراي الفم، نفس فريش فالحين · 15 مل"],25,"mspray"],
- ["hc1","mainspieds","cmains","Balea Crème mains Olive",["Huile et beurre d'olive, mains très sèches · 100 ml","كريم اليدين بزيت الزيتون، لليدين الناشفين بزاف"],26,"hc_olive"],
- ["hc2","mainspieds","cmains","Balea Crème mains Aloe Vera",["Hydratation intense, mains sèches · 100 ml","ترطيب عميق بالألوفيرا"],26,"hc_aloe"],
- ["hc3","mainspieds","cmains","Balea Lotion mains Crème-Huile",["Huile d'amande, parfum noix de marula · 100 ml","بزيت اللوز، عناية فاخرة"],26,"hc_oil"],
- ["hc4","mainspieds","cmains","Balea Crème mains Buttermilk & Lemon",["Babeurre et citron, soin doux · 100 ml","بالحليب والليمون، عناية ناعمة"],26,"hc_lemon"],
- ["hc5","mainspieds","cmains","Balea Crème mains pénétration rapide",["Soin express, ne graisse pas · 100 ml","كتدخل بسرعة بلا دهون"],26,"hc_fast"],
- ["hc6","mainspieds","cmains","Balea Crème mains Glamorous Moment",["Parfum oriental-floral, mains sèches · 100 ml","ريحة شرقية، لليدين الناشفين"],26,"hc_glam"],
- ["hc7","mainspieds","cmains","Balea Crème mains Urea 5 %",["Soin intensif, mains abîmées · 100 ml","5% يوريا، لليدين المتشققين"],26,"hc_urea"],
+ ["hc1","mainspieds","cmains","Balea Crème mains Olive",["Huile et beurre d'olive, mains très sèches · 100 ml","كريم اليدين بزيت الزيتون، لليدين الناشفين بزاف"],29,"hc_olive"],
+ ["hc2","mainspieds","cmains","Balea Crème mains Aloe Vera",["Hydratation intense, mains sèches · 100 ml","ترطيب عميق بالألوفيرا"],29,"hc_aloe"],
+ ["hc3","mainspieds","cmains","Balea Lotion mains Crème-Huile",["Huile d'amande, parfum noix de marula · 100 ml","بزيت اللوز، عناية فاخرة"],29,"hc_oil"],
+ ["hc4","mainspieds","cmains","Balea Crème mains Buttermilk & Lemon",["Babeurre et citron, soin doux · 100 ml","بالحليب والليمون، عناية ناعمة"],29,"hc_lemon"],
+ ["hc5","mainspieds","cmains","Balea Crème mains pénétration rapide",["Soin express, ne graisse pas · 100 ml","كتدخل بسرعة بلا دهون"],29,"hc_fast"],
+ ["hc6","mainspieds","cmains","Balea Crème mains Glamorous Moment",["Parfum oriental-floral, mains sèches · 100 ml","ريحة شرقية، لليدين الناشفين"],29,"hc_glam"],
+ ["hc7","mainspieds","cmains","Balea Crème mains Urea 5 %",["Soin intensif, mains abîmées · 100 ml","5% يوريا، لليدين المتشققين"],29,"hc_urea"],
  ["hc8","mainspieds","cmains","Balea Crème mains Q10 SPF 15",["Lisse la peau, huile d'abricot, protection solaire · 100 ml","ضد التجاعيد مع حماية من الشمس"],37,"hc_q10"],
  ["hc9","mainspieds","cmains","Balea med Crème mains Ultra Sensitive",["5 % panthénol, sans parfum, peau très sensible · 100 ml","للبشرة الحساسة بزاف، بلا عطر"],39,"hc_med"],
  ["hp1","mainspieds","gmains","Balea Gommage mains Rose & Abricot",["Huile de rose sauvage, mains douces · 15 ml","تقشير اليدين بزيت الورد، يدين ناعمين"],25,"hpeel"],
@@ -915,7 +915,7 @@ if (promoOn()) {
   Object.entries(OLDP).forEach(([id,o]) => { if (byId[id]) PROMO[id] = [o, 0]; });
   Object.entries(BF_PACKS).forEach(([id,n]) => { if (byId[id]) { PROMO[id] = [byId[id][5], 0]; byId[id][5] = n; } });
   if (byId.pk1) PROMO.pk1 = [258, 0];
-  SPRAY_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); ROLL_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 39]);
+  SPRAY_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); ROLL_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 39]); HC_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); FM_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 35]);
 }
 const catLabel = c => c[lang === "ar" ? 2 : 1];
 
@@ -968,7 +968,7 @@ function renderTiles(){
 let bfAll = false;
 const BF_FEAT = ["pk1","p1","p3","k7","fi5","pc1","rv1","gd1","dd10","dd15","k2","kb4"];
 function renderBF(){ const on = promoOn(); $("blackfriday").hidden = !on; if (!on) return;
-  const ids = [...BF_FEAT, "pk1", ...Object.keys(BF_PACKS), ...BOGO_IDS, ...SPRAY_IDS, ...ROLL_IDS, ...Object.keys(PROMO)].filter((id,i,a) => a.indexOf(id) === i && byId[id] && (byId[id][6] || byId[id][7]) && P.includes(byId[id]));
+  const ids = [...BF_FEAT, "pk1", ...Object.keys(BF_PACKS), ...BOGO_IDS, ...SPRAY_IDS, ...ROLL_IDS, ...HC_IDS, ...FM_IDS, ...Object.keys(PROMO)].filter((id,i,a) => a.indexOf(id) === i && byId[id] && (byId[id][6] || byId[id][7]) && P.includes(byId[id]));
   const feat = ids.filter(id => BF_FEAT.includes(id));
   $("bfGrid").innerHTML = (bfAll ? ids : feat).map(id => cardHTML(byId[id])).join("");
   $("bfMore").textContent = bfAll ? t("bf_less") : `${t("bf_all")} (${ids.length}) ↓`;
@@ -1032,7 +1032,7 @@ function totals(){
   let pdisc = 0, pstate = code ? "bad" : "", bdisc = 0;
   if (promoOn()) {
     const cnt = list => ids.reduce((s,id) => s + (list.includes(id.split("|")[0]) ? cart[id] : 0), 0);
-    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39);
+    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35);
     const gp = []; ids.forEach(id => { if (BOGO_IDS.includes(id.split("|")[0])) for (let k = 0; k < cart[id]; k++) gp.push(item(id).price); });
     bdisc += Math.floor(gp.length/3) * (3*29 - 75);
     const q = id => ids.reduce((s,k) => s + (k.split("|")[0] === id ? cart[k] : 0), 0);
@@ -1155,7 +1155,7 @@ $("sendOrder").onclick = () => {
   const lines = s.ids.map(id => `• ${item(id).fr} × ${cart[id]} = ${item(id).price*cart[id]} DH`).join("\n");
   const msg = `Bonjour SOKARA, nouvelle commande ✨\n\n${lines}\n\nSous-total : ${s.subtotal} DH` +
     (s.giftOn ? `\nBox cadeau : oui${s.disc?` (−${s.disc} DH)`:""}` : "") +
-    (s.bdisc ? `\nPromo Black Friday (2 déos = 49 · 2 roll-on = 39 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
+    (s.bdisc ? `\nPromo Black Friday (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
     (s.pdisc ? `\nCode promo ${s.code} : −${s.pdisc} DH` : (f.promo ? `\nCode promo : ${f.promo} (non appliqué)` : "")) +
     `\nLivraison : ${s.free ? "offerte (dès 350 DH)" : s.city==="other" ? "35 à 55 DH selon la ville" : s.del + " DH"} (${s.city==="agadir"?"Agadir":"Autre ville"})\nTotal : ${s.city==="other" && !s.free ? (s.total-s.del+35) + " à " + (s.total-s.del+55) : s.total} DH` +
     partRef(s) +
