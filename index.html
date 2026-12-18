@@ -62,6 +62,7 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
 .bfsec{padding-block:18px 40px}.bf-ban{display:block;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(42,7,16,.22)}.bf-ban img{display:block;width:100%;height:auto}
 .bfbar a{color:inherit;text-decoration:none}
 .so{position:absolute;left:10px;top:10px;background:#fff;color:#A3302A;border:1px solid #A3302A;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;z-index:1}.card.sold img{opacity:.55}
+.spotsec{padding:18px 0 6px}.spot{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid #EADFD2;border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(90,20,34,.07)}.spot .sp-img{position:relative;background:#F6EEE4;border-radius:16px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden}.spot .sp-img img{width:100%;height:100%;object-fit:contain}.spot h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:6px 0}.spot .sp-tag{display:inline-block;background:#A3302A;color:#fff;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:600}.spot .price{font-size:1.2rem}.spot .btn{margin-top:12px}@media(max-width:700px){.spot{grid-template-columns:1fr;gap:14px}}
 .off{position:absolute;left:10px;top:10px;background:var(--wine);color:#E6C99B;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;z-index:1;box-shadow:0 4px 10px rgba(0,0,0,.18)}
 .bfbar{background:#1d0f1c;color:#E6C99B;font-size:.85rem;font-weight:600;letter-spacing:.03em;text-align:center}.bfbar .wrap{padding-block:9px}
 .stamps span.on{background:var(--wine);color:var(--on-wine);border:0;position:relative}.stamps span.on::after{content:"✓";position:absolute;right:-2px;top:-4px;background:#E6C99B;color:var(--wine);width:18px;height:18px;border-radius:50%;font-size:.7rem;display:grid;place-items:center;font-family:var(--body)}
@@ -303,6 +304,7 @@ footer{padding-block:28px;color:var(--muted);font-size:.88rem;text-align:center}
 </header>
 
 <main id="top">
+  <section id="spot" class="spotsec" hidden><div class="wrap" id="spotBox"></div></section>
   <section id="blackfriday" class="bfsec" hidden>
     <div class="wrap">
       <a href="#bf-grid" class="bf-ban"><picture><source media="(max-width: 700px)" srcset="bf_banner_mobile.webp" width="1080" height="1350"><img src="bf_sac.webp" alt="Promo d'hiver SOKARA : 2 déos = 49 DH, 3 gels = 75 DH" width="1200" height="800" fetchpriority="high"></picture></a>
@@ -523,7 +525,9 @@ const PARTNERS = {"IKRAM": "Ikram", "ROKAYA": "Rokaya", "KHADIJA": "Khadija"};
 const PROMO = {}; // id -> [old price, bundle price for 2 or 0]
 const OLDP = {"vp1": 154, "hs1": 45, "hs2": 45, "hs4": 45, "mh4": 45, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
 /* Rupture de stock : ajouter / retirer les id ici */
-const SOLD_OUT = new Set([]);
+const SOLD_OUT = new Set(["kb3"]);
+/* Produit mis en avant tout en haut du site (laisser vide "" pour le cacher) */
+const SPOT_ID = "kb3";
 const BF_PACKS = {pc1:139, rv1:125, rv2:125, k7:199, k8:209, k2:199, kb1:159, k4:239, k5:229, kb18:249, fi1:199, fi2:219, fi3:199, fi4:199, fi5:499, p1:149, p2:149, p4:149, p3:139, p5:139, hb3:199};
 const FREE_SHIP = Infinity;
 const promoOn = () => new Date() < BF_END;
@@ -913,7 +917,7 @@ const T = {
  fid_note:["Votre carte est liée à votre numéro : chaque commande envoyée avec ce numéro ajoute un tampon. SOKARA vérifie aussi sur WhatsApp.","البطاقة مربوطة بالرقم ديالك: كل طلبية بهاد الرقم كتزيد طابع. SOKARA كتأكد حتى فالواتساب."],
  send:["Envoyer la commande sur WhatsApp","صيفطي الطلبية فالواتساب"],
  confirm:["Votre commande est confirmée par SOKARA sur WhatsApp. Paiement à la livraison.","الطلبية كتأكد من طرف SOKARA فالواتساب. الخلاص عند الاستلام."],
- rupt:["Rupture de stock","نفذ من الستوك"], rupt_msg:["Ce modèle est épuisé pour le moment. Écrivez-nous pour être prévenue de son retour.","هاد الموديل سالا دابا. كتبي لينا باش نعلموك ملي يرجع."], notify:["Me prévenir sur WhatsApp","علميني فالواتساب"], colors:["couleurs","ألوان"], taille:["Taille","المقاس"], onorder:["sur commande","بالطلب"], sznote:["Tailles en gras = en stock. Les autres tailles sont sur commande (avance 50 %).","المقاسات الغامقة = متوفرة. الباقي بالطلب (تسبيق 50%)."], from:["dès","من"], size:["Format","الحجم"], ask:["Sur demande","فالخاص"], askbtn:["Demander le prix sur WhatsApp","سولي على الثمن فالواتساب"], choose:["Choisir","اختاري"], color:["Couleur","اللون"], addcart:["Ajouter au panier","زيدي للبانيي"],
+ rupt:["Rupture de stock","نفذ من الستوك"], spot_eye:["Victime de son succès","تباع كامل 🔥"], spot_p:["Tout le stock est parti ! Écrivez-nous pour réserver le vôtre dans le prochain arrivage.","الستوك كامل تباع! كتبي لينا باش نحجزو ليك ديالك فالسلعة الجاية."], rupt_msg:["Ce modèle est épuisé pour le moment. Écrivez-nous pour être prévenue de son retour.","هاد الموديل سالا دابا. كتبي لينا باش نعلموك ملي يرجع."], notify:["Me prévenir sur WhatsApp","علميني فالواتساب"], colors:["couleurs","ألوان"], taille:["Taille","المقاس"], onorder:["sur commande","بالطلب"], sznote:["Tailles en gras = en stock. Les autres tailles sont sur commande (avance 50 %).","المقاسات الغامقة = متوفرة. الباقي بالطلب (تسبيق 50%)."], from:["dès","من"], size:["Format","الحجم"], ask:["Sur demande","فالخاص"], askbtn:["Demander le prix sur WhatsApp","سولي على الثمن فالواتساب"], choose:["Choisir","اختاري"], color:["Couleur","اللون"], addcart:["Ajouter au panier","زيدي للبانيي"],
  toast:["Ajouté au panier","تزاد للبانيي"], need:["Ajoutez au moins un produit.","زيدي منتوج واحد على الأقل."]
 };
 
@@ -945,7 +949,7 @@ function applyLang(){
   });
   document.querySelectorAll("[data-msg]").forEach(a => { a.href = wa(t(a.dataset.msg)); a.target = "_blank"; a.rel = "noopener"; });
   $("d-city").innerHTML = CITIES.map(c => `<option>${c}</option>`).join("");
-  renderChips(); renderGrid(); renderCart(); renderRail(); renderTiles(); renderFid(); renderBF();
+  renderChips(); renderGrid(); renderCart(); renderRail(); renderTiles(); renderFid(); renderBF(); renderSpot();
   $("bfbar").hidden = !(new Date() < BF_END);
 }
 
@@ -990,6 +994,10 @@ function renderBF(){ const on = promoOn(); $("blackfriday").hidden = !on; if (!o
   $("bfMore").textContent = bfAll ? t("bf_less") : `${t("bf_all")} (${ids.length}) ↓`;
 }
 document.addEventListener("click", e => { if (e.target.id === "bfMore") { bfAll = !bfAll; renderBF(); if (!bfAll) $("bf-grid").scrollIntoView({behavior:"smooth"}); } });
+function renderSpot(){ const p = SPOT_ID && byId[SPOT_ID]; $("spot").hidden = !p; if (!p) return;
+  const so = SOLD_OUT.has(p[0]), img = IMG[p[6]];
+  $("spotBox").innerHTML = `<div class="spot"><div class="sp-img">${so ? `<span class="so">${t("rupt")}</span>` : ""}${img ? `<img src="${img}" alt="${p[3]}" fetchpriority="high">` : ""}</div><div><p class="eyebrow">${so ? t("spot_eye") : t("new_h")}</p><h2>${p[3]}</h2><p class="note">${Array.isArray(p[4]) ? (lang==="ar" ? p[4][1] : p[4][0]) : p[4]}</p><p class="price" style="margin-top:8px">${p[5]} DH</p>${so ? `<p style="margin-top:10px"><span class="sp-tag">${t("rupt")}</span></p><p class="note" style="margin-top:8px">${t("spot_p")}</p><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa("Bonjour SOKARA, je veux réserver le " + p[3] + " pour le prochain arrivage 🙏")}">${t("notify")}</a>` : `<button type="button" class="btn btn-wine" data-add="${p[0]}">${t("addcart")}</button>`}</div></div>`;
+}
 function renderRail(){ $("rail").innerHTML = NEW_IN.filter(id => byId[id]).map(id => cardHTML(byId[id])).join(""); }
 function cardHTML(p){
   const [id,, , name, note, price, img0, colors] = p;
@@ -1005,10 +1013,10 @@ function cardHTML(p){
   }
   const img = img0;
   const ph = img && IMG[img] ? `<img src="${IMG[img]}" alt="${name}" loading="lazy"${PACK.has(img)?' class="pack"':''}>` : `<i>${name.trim()[0]}</i>`;
-  const inCart = cart[id];
-  return `<article class="card"><div class="ph">${promoOn() && PROMO[id] && PROMO[id][0] && (1 - price/PROMO[id][0]) >= .05 ? `<span class="off">−${Math.round((1 - price/PROMO[id][0])*100)} %</span>` : promoOn() && PROMO[id] && PROMO[id][1] ? `<span class="off">2 = ${PROMO[id][1]} DH</span>` : promoOn() && (id==="kb4"||id==="kb5") ? `<span class="off">4 = 199 DH</span>` : promoOn() && BOGO_IDS.includes(id) ? `<span class="off">3 = 75 DH</span>` : ""}${ph}</div><div class="body"><h3>${name}</h3><p class="note">${Array.isArray(note) ? (lang==="ar" ? note[1] : note[0]) : note}</p>
+  const inCart = cart[id], so = SOLD_OUT.has(id);
+  return `<article class="card${so ? " sold" : ""}"><div class="ph">${so ? `<span class="so">${t("rupt")}</span>` : promoOn() && PROMO[id] && PROMO[id][0] && (1 - price/PROMO[id][0]) >= .05 ? `<span class="off">−${Math.round((1 - price/PROMO[id][0])*100)} %</span>` : promoOn() && PROMO[id] && PROMO[id][1] ? `<span class="off">2 = ${PROMO[id][1]} DH</span>` : promoOn() && (id==="kb4"||id==="kb5") ? `<span class="off">4 = 199 DH</span>` : promoOn() && BOGO_IDS.includes(id) ? `<span class="off">3 = 75 DH</span>` : ""}${ph}</div><div class="body"><h3>${name}</h3><p class="note">${Array.isArray(note) ? (lang==="ar" ? note[1] : note[0]) : note}</p>
     ${promoOn() && PROMO[id] && PROMO[id][1] ? `<div class="pr-badge">🔥 ${t("two_for")} ${PROMO[id][1]} DH</div>` : promoOn() && (id==="kb4"||id==="kb5") ? `<div class="pr-badge">🎁 ${t("four_for")}</div>` : promoOn() && BOGO_IDS.includes(id) ? `<div class="pr-badge">🎁 ${t("bogo")}</div>` : promoOn() && PROMO[id] ? `<div class="pr-badge">❄ Promo d'hiver</div>` : ""}
-    <div class="foot"><span class="price">${promoOn() && PROMO[id] && PROMO[id][0] ? `<s class="old">${PROMO[id][0]} DH</s> <span class="new">${price} DH</span>` : price + " DH"}</span><button type="button" class="add${inCart?" done":""}" data-add="${id}">${inCart?t("added"):t("add")}</button></div></div></article>`;
+    <div class="foot"><span class="price">${promoOn() && PROMO[id] && PROMO[id][0] ? `<s class="old">${PROMO[id][0]} DH</s> <span class="new">${price} DH</span>` : price + " DH"}</span>${so ? `<a class="add" target="_blank" rel="noopener" href="${wa("Bonjour SOKARA, prévenez-moi quand le " + name + " revient en stock 🙏")}">${t("rupt")}</a>` : `<button type="button" class="add${inCart?" done":""}" data-add="${id}">${inCart?t("added"):t("add")}</button>`}</div></div></article>`;
 }
 
 function renderGrid(){
