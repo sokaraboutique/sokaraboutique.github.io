@@ -614,12 +614,12 @@ const P = [
  ["k6","kbeauty","cremes","Dr. Althea 147 Barrier Repair Cream",["Céramides et 7 acides hyaluroniques, peau normale à sèche · 50 ml","كريم بالسيراميد للبشرة العادية والناشفة · 50 مل"],249,"k_147"],
  ["k7","kbeauty","solaire","Beauty of Joseon Relief Sun Rice + Probiotiques",["SPF 50+ PA++++, texture légère, sans traces blanches · 50 ml","واقي الشمس SPF 50+ خفيف بلا أثر أبيض · 50 مل"],209,"kb_bojrice"],
  ["k8","kbeauty","solaire","Beauty of Joseon Relief Sun Aqua-fresh",["Riz + B5, SPF 50+ PA++++, fini frais pour peau grasse et mixte · 50 ml","واقي الشمس SPF 50+ منعش للبشرة الدهنية والمختلطة · 50 مل"],209,"kb_bojaqua"],
- ["s1","visage","capsules","Balea Ampoules Beauty Hyaluron Lifting-Kur",["7 acides hyaluroniques + galanga, rides et ridules atténuées · 7 × 1 ml","7 أنواع ديال الهيالورون، كتنقص التجاعيد · 7 أمبولات"],89,"amp_hya"],
- ["cap1","visage","capsules","Balea Concentré Yeux & Lèvres",["Lisse le contour des yeux, regard lumineux, lèvres douces · 7 capsules","كينعم محيط العينين، نظرة مشرقة وشفاه ناعمة · 7 كبسولات"],18,"cap_aug"],
- ["cap2","visage","capsules","Balea Concentré Rétinol",["Effet lift : raffermit et lisse la peau, idéal la nuit · 7 capsules","تأثير الشد: كيشد وكينعم البشرة، مثالي فالليل · 7 كبسولات"],18,"cap_ret"],
- ["cap3","visage","capsules","Balea Concentré Q10 anti-rides",["Triple action : réduit les rides, raffermit les traits, effet jeunesse · 7 capsules","ضد التجاعيد، كيشد ملامح الوجه وكيعطي مظهر أصغر · 7 كبسولات"],18,"cap_q10"],
- ["cap4","visage","capsules","Balea Concentré Hyaluron",["Hydratation intense, atténue les ridules de déshydratation, peau douce comme de la soie · 7 capsules","ترطيب عميق، كينقص التجاعيد الصغيرة ديال الجفاف وكيخلي البشرة ناعمة · 7 كبسولات"],18,"cap_hya"],
- ["cap5","visage","capsules","Balea Concentré Vitamine C",["Éclat et teint uniforme, effet antioxydant · 7 capsules","إشراقة وتوحيد لون البشرة، مضاد للأكسدة · 7 كبسولات"],18,"cap_vitc"],
+ ["s1","visage","capsules","Balea Ampoules Beauty Hyaluron Lifting-Kur",["7 acides hyaluroniques + galanga, rides et ridules atténuées · 7 × 1 ml","7 أنواع ديال الهيالورون، كتنقص التجاعيد · 7 أمبولات"],95,"amp_hya"],
+ ["cap1","visage","capsules","Balea Concentré Yeux & Lèvres",["Lisse le contour des yeux, regard lumineux, lèvres douces · 7 capsules","كينعم محيط العينين، نظرة مشرقة وشفاه ناعمة · 7 كبسولات"],49,"cap_aug"],
+ ["cap2","visage","capsules","Balea Concentré Rétinol",["Effet lift : raffermit et lisse la peau, idéal la nuit · 7 capsules","تأثير الشد: كيشد وكينعم البشرة، مثالي فالليل · 7 كبسولات"],49,"cap_ret"],
+ ["cap3","visage","capsules","Balea Concentré Q10 anti-rides",["Triple action : réduit les rides, raffermit les traits, effet jeunesse · 7 capsules","ضد التجاعيد، كيشد ملامح الوجه وكيعطي مظهر أصغر · 7 كبسولات"],49,"cap_q10"],
+ ["cap4","visage","capsules","Balea Concentré Hyaluron",["Hydratation intense, atténue les ridules de déshydratation, peau douce comme de la soie · 7 capsules","ترطيب عميق، كينقص التجاعيد الصغيرة ديال الجفاف وكيخلي البشرة ناعمة · 7 كبسولات"],49,"cap_hya"],
+ ["cap5","visage","capsules","Balea Concentré Vitamine C",["Éclat et teint uniforme, effet antioxydant · 7 capsules","إشراقة وتوحيد لون البشرة، مضاد للأكسدة · 7 كبسولات"],49,"cap_vitc"],
  ["s3","visage","imperfections","Balea Patchs anti-boutons hydrocolloïdes",["Zinc et acide salicylique, sans parfum · 24 patchs","باتشات ضد الحبوب بالزنك، بلا عطر · 24 باتش"],45,"pt_pickel"],
  ["s4","visage","imperfections","Balea Patchs nez au charbon actif",["Contre les points noirs, aussi front et menton · 3 patchs","باتش الأنف بالفحم ضد النقط السوداء · 3 حبات"],45,"ns_charb"],
  ["s6","visage","nettoyants","Balea med Gel nettoyant Ultra Sensitive",["Sans parfum, peau très sensible · 150 ml","غسول للبشرة الحساسة بزاف، بلا عطر · 150 مل"],59,"wg_med"],
@@ -1060,7 +1060,7 @@ function totals(){
   let pdisc = 0, pstate = code ? "bad" : "", bdisc = 0;
   if (promoOn()) {
     const cnt = list => ids.reduce((s,id) => s + (list.includes(id.split("|")[0]) ? cart[id] : 0), 0);
-    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35) + Math.floor(cnt(CAP_IDS)/3) * (3*18 - 49) + Math.min(cnt(["ho1"]), cnt(["hm1"])) * (59 + 69 - 109);
+    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35) + Math.min(cnt(["ho1"]), cnt(["hm1"])) * (59 + 69 - 109);
     const gp = []; ids.forEach(id => { if (BOGO_IDS.includes(id.split("|")[0])) for (let k = 0; k < cart[id]; k++) gp.push(item(id).price); });
     bdisc += Math.floor(gp.length/3) * (3*29 - 75);
     const q = id => ids.reduce((s,k) => s + (k.split("|")[0] === id ? cart[k] : 0), 0);
@@ -1183,7 +1183,7 @@ $("sendOrder").onclick = () => {
   const lines = s.ids.map(id => `• ${item(id).fr} × ${cart[id]} = ${item(id).price*cart[id]} DH`).join("\n");
   const msg = `Bonjour SOKARA, nouvelle commande ✨\n\n${lines}\n\nSous-total : ${s.subtotal} DH` +
     (s.giftOn ? `\nBox cadeau : oui${s.disc?` (−${s.disc} DH)`:""}` : "") +
-    (s.bdisc ? `\nPromo d'hiver (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · 3 ampoules = 49 · huile + masque Oil Repair = 109 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
+    (s.bdisc ? `\nPromo d'hiver (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · huile + masque Oil Repair = 109 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
     (s.pdisc ? `\nCode promo ${s.code} : −${s.pdisc} DH` : (f.promo ? `\nCode promo : ${f.promo} (non appliqué)` : "")) +
     `\nLivraison : ${s.free ? "offerte (dès 350 DH)" : s.city==="other" ? "35 à 55 DH selon la ville" : s.del + " DH"} (${s.city==="agadir"?"Agadir":"Autre ville"})\nTotal : ${s.city==="other" && !s.free ? (s.total-s.del+35) + " à " + (s.total-s.del+55) : s.total} DH` +
     partRef(s) +
