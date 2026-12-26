@@ -698,6 +698,17 @@ html{scroll-behavior:auto!important}
 .bf-rail{scroll-behavior:auto!important;scroll-snap-type:none!important;-webkit-mask-image:none!important;mask-image:none!important}
 html[dir="rtl"] .bf-rail>*{direction:rtl}
 .rq-intro{font-family:var(--display);font-size:1.15rem;color:var(--wine);margin:4px 0 4px}
+
+.rq-pharma{color:var(--wine);font-size:.86rem;letter-spacing:.04em;margin-top:8px;font-weight:500}
+.rq-ph2{text-align:center;margin-top:16px;color:var(--muted);font-size:.8rem}
+.ab-teaser{background:var(--blush);text-align:center}.ab-t-in{max-width:620px;margin:0 auto}
+.ab-teaser h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:6px 0 8px}.ab-teaser p{color:var(--muted);margin-bottom:16px}
+.ab-wrap{max-width:680px;margin:0 auto}.ab-wrap h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:6px 0 16px}
+.ab-art{height:260px;border-radius:18px;overflow:hidden;margin-bottom:18px}.ab-art img{width:100%;height:100%;object-fit:cover}
+.ab-txt p{margin:0 0 12px;line-height:1.7}.ab-txt h3{font-family:var(--display);font-weight:500;font-size:1.5rem;margin:18px 0 8px;color:var(--wine)}
+.ab-txt ul{padding-inline-start:18px;margin:0 0 14px}.ab-txt li{margin-bottom:10px;line-height:1.6}
+.ab-cta{display:grid;gap:10px;margin:18px 0 10px}@media(min-width:640px){.ab-cta{grid-template-columns:1fr 1fr}}
+.ab-cta .btn{justify-content:center}.ab-note{color:var(--muted);font-size:.8rem;text-align:center}
 </style>
 </head>
 <body>
@@ -744,7 +755,7 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
 
     <section class="sec rq-band">
       <div class="wrap rq-band-in">
-        <div><p class="kicker" data-i="rqb_k"></p><h2 data-i="rqb_h"></h2><p data-i="rqb_p"></p></div>
+        <div><p class="kicker" data-i="rqb_k"></p><h2 data-i="rqb_h"></h2><p data-i="rqb_p"></p><p class="rq-pharma" data-i="rqb_ph"></p></div>
         <div class="rq-band-cards"><a href="#/routine/peau" class="rq-mini"><img src="hero/z_visage.webp" alt=""><span data-i="rqb_peau"></span></a><a href="#/routine/cheveux" class="rq-mini"><img src="hero/z_cheveux.webp" alt=""><span data-i="rqb_hair"></span></a></div>
       </div>
     </section>
@@ -789,6 +800,15 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
           <div><span class="big" data-i="i3big"></span><b data-i="i3"></b></div>
           <a href="https://wa.me/212662416680" target="_blank" rel="noopener" data-msg="wa_hi"><span class="big">WhatsApp</span><b>0662 416 680</b></a>
         </div>
+      </div>
+    </section>
+
+    <section class="sec ab-teaser">
+      <div class="wrap ab-t-in">
+        <p class="kicker" data-i="ab_k"></p>
+        <h2 data-i="ab_th"></h2>
+        <p data-i="ab_tp"></p>
+        <a class="btn btn-o" href="#/apropos" data-i="ab_more"></a>
       </div>
     </section>
   </div>
@@ -860,6 +880,20 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
     </div>
   </section>
 
+  <section id="apropos" data-view="apropos" hidden>
+    <div class="wrap page">
+      <a class="backlink" href="#/"><span class="flip">‹</span> <span data-i="back"></span></a>
+      <div class="ab-wrap">
+        <p class="kicker" data-i="ab_k"></p>
+        <h1 data-i="ab_h"></h1>
+        <div class="ab-art"><img src="hero/z_sante.webp" alt=""></div>
+        <div class="ab-txt" data-i="ab_body" data-html></div>
+        <div class="ab-cta"><a class="btn btn-wine" href="#/routine" data-i="ab_diag"></a><a class="btn btn-o" href="https://wa.me/212662416680" target="_blank" rel="noopener" data-msg="wa_hi" data-i="ab_wa"></a></div>
+        <p class="ab-note" data-i="ab_note"></p>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" data-view="contact" hidden>
     <div class="wrap page">
       <a class="backlink" href="#/"><span class="flip">‹</span> <span data-i="back"></span></a>
@@ -897,8 +931,8 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
   <div class="wrap ft-in">
     <div class="ft-brand"><b>SOKARA</b><small>BOUTIQUE</small><p data-i="foot"></p></div>
     <div><h4 data-i="f_shop"></h4><a href="#/catalogue" data-i="nav_cat"></a><a href="#/demande" data-i="nav_dem"></a><a href="#/fidelite" data-i="nav_fid"></a></div>
-    <div><h4 data-i="f_help"></h4><a href="#/contact" data-i="m_info"></a><a href="https://wa.me/212662416680" target="_blank" rel="noopener">WhatsApp · 0662 416 680</a></div>
-    <div><h4 data-i="f_follow"></h4><a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/Sokara.boutique" target="_blank" rel="noopener">Facebook</a></div>
+    <div><h4 data-i="f_help"></h4><a href="#/contact" data-i="m_info"></a><a href="#/apropos" data-i="m_ab"></a><a href="https://wa.me/212662416680" target="_blank" rel="noopener">WhatsApp · 0662 416 680</a></div>
+    <div><h4 data-i="f_follow"></h4><a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/1ACCRoSWqN/" target="_blank" rel="noopener">Facebook</a></div>
   </div>
   <div class="wrap ft-bot">© SOKARA Boutique · 2027</div>
 </footer>
@@ -1353,6 +1387,11 @@ const T = {
  u_ind:["Vos essentiels","الأساسيات"], u_all:["Tout voir","عرض الكل"],
  rqb_k:["Diagnostic SOKARA","تشخيص SOKARA"], rqb_h:["Votre routine en 1 minute","روتينك في دقيقة واحدة"], rqb_p:["Quelques questions sur votre peau ou vos cheveux, et on vous propose la routine qui vous va, avec nos produits.","بضعة أسئلة عن بشرتك أو شعرك، ونقترح عليكِ الروتين المناسب بمنتجاتنا."],
  rqb_peau:["Ma peau →","بشرتي ←"], rqb_hair:["Mes cheveux →","شعري ←"], m_rq:["Ma routine SOKARA","روتيني مع SOKARA"],
+ m_ab:["Notre histoire","قصتنا"], ab_k:["Notre histoire","قصتنا"], ab_h:["SOKARA, l'Europe jusqu'à chez vous","SOKARA، أوروبا حتى باب بيتك"],
+ ab_th:["Une boutique née entre Agadir et l'Allemagne","متجر وُلد بين أكادير وألمانيا"], ab_tp:["Des produits 100 % authentiques d'Europe, choisis avec soin et livrés partout au Maroc.","منتجات أصلية 100% من أوروبا، مختارة بعناية وتُوصَّل إلى جميع مدن المغرب."], ab_more:["Découvrir notre histoire","اكتشفي قصتنا"],
+ ab_body:["<p>Je m'appelle <b>Safia</b>, marocaine d'Agadir, installée en Allemagne et <b>docteur en pharmacie</b>.</p><p>En Europe, j'ai découvert des produits de grande qualité, souvent introuvables au Maroc ou vendus en contrefaçon. J'ai créé <b>SOKARA</b> pour vous les apporter : soins, beauté, bien-être, pyjamas et idées cadeaux, <b>100 % authentiques</b>, achetés directement en magasin en Allemagne et en France.</p><h3>Ce qui nous rend différentes</h3><ul><li><b>L'authentique, rien d'autre.</b> Chaque produit est acheté en magasin en Europe, jamais de copie.</li><li><b>Des conseils de pharmacienne pour vos soins.</b> Pour la peau, les cheveux et les vitamines, je lis chaque composition et je vous explique à quoi sert le produit, pour qui, et comment l'utiliser. Notre diagnostic en ligne vous propose la routine qui vous correspond.</li><li><b>De l'Europe jusqu'à chez vous.</b> Livraison partout au Maroc, paiement à la livraison, et des colis préparés avec soin.</li></ul><p>Une question sur un produit, votre peau ou une routine ? Écrivez-moi sur WhatsApp, je vous réponds personnellement.</p>","<p>اسمي <b>صفية</b>، مغربية من أكادير، أقيم في ألمانيا، و<b>دكتورة في الصيدلة</b>.</p><p>اكتشفتُ في أوروبا منتجات عالية الجودة، كثيرًا ما يصعب إيجادها في المغرب أو تُباع مقلَّدة. لذلك أسستُ <b>SOKARA</b> لأوصلها إليكِ: عناية وجمال وصحة وبيجامات وأفكار هدايا، <b>أصلية 100%</b>، مشتراة مباشرة من المتاجر في ألمانيا وفرنسا.</p><h3>ما يميزنا</h3><ul><li><b>الأصلي فقط.</b> كل منتج يُشترى من المتاجر في أوروبا، ولا نبيع أي تقليد.</li><li><b>نصائح صيدلانية لعنايتك.</b> في منتجات البشرة والشعر والفيتامينات، أقرأ تركيبة كل منتج وأشرح لكِ فائدته ولمن يناسب وكيف يُستعمل. ويقترح عليكِ تشخيصنا الإلكتروني الروتين الذي يناسبك.</li><li><b>من أوروبا إلى باب بيتك.</b> توصيل إلى جميع مدن المغرب، والدفع عند الاستلام، وطرود محضّرة بعناية.</li></ul><p>لديكِ سؤال عن منتج أو عن بشرتك أو روتينك؟ راسليني عبر واتساب، وسأجيبك شخصيًا.</p>"],
+ ab_diag:["Faire mon diagnostic","ابدئي التشخيص"], ab_wa:["M'écrire sur WhatsApp","راسليني عبر واتساب"], ab_note:["Les conseils SOKARA ne remplacent pas un avis médical.","نصائح SOKARA لا تعوّض استشارة الطبيب."],
+ rqb_ph:["✦ Conseils conçus par une docteur en pharmacie","✦ نصائح من إعداد دكتورة في الصيدلة"],
  need:["Ajoutez au moins un produit.","أضيفي منتجًا واحدًا على الأقل."]
 };
 
@@ -1809,7 +1848,7 @@ function renderMenu(){
     UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
       return `<details><summary>${ar?u[2]:u[1]}</summary>${cats.map(k => { const c = CATS.find(x => x[0] === k); return `<button type="button" data-c="${k}" data-go>${catLabel(c)}<span>${P.filter(p => p[1] === k).length}</span></button>`; }).join("")}</details>`; }).join("") +
     `<details class="m-brands" open><summary>${t("m_brands")}</summary><div class="m-logos">${(window._brs||[]).map(b => window._brandTile(b)).join("")}</div></details>` +
-    [["#/demande","nav_dem"],["#/fidelite","nav_fid"],["#/contact","m_info"]].map(link).join("") +
+    [["#/demande","nav_dem"],["#/fidelite","nav_fid"],["#/contact","m_info"],["#/apropos","m_ab"]].map(link).join("") +
     `<a class="m-wa" href="${wa(t("wa_hi"))}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>${t("m_wa")}</a>`;
 }
 function renderSearch(){
@@ -1834,6 +1873,7 @@ function route(){
   else if (/fidelite/.test(h)) v = "fidelite";
   else if (/routine/.test(h)) { v = "routine"; quizRoute(h); }
   else if (/contact|livraison/.test(h)) v = "contact";
+  else if (/apropos/.test(h)) v = "apropos";
   document.querySelectorAll("[data-view]").forEach(el => el.hidden = el.dataset.view !== v);
   openMenu(false); openSearch(false);
   if (h === "#blackfriday" || h === "#bf-grid") { setTimeout(() => { const el = $("bf-grid"); if (el && !$("blackfriday").hidden) el.scrollIntoView(); }, 60); return; }
@@ -2016,7 +2056,7 @@ function renderQuiz(){
   const back = `<button type="button" class="rq-back" data-rq="back"><span class="flip">‹</span> ${L2("Retour","رجوع")}</button>`;
   if (!rq.mode) {
     el.innerHTML = `<p class="kicker">${L2("Diagnostic SOKARA · 1 minute","تشخيص SOKARA · دقيقة واحدة")}</p><h1 class="rq-h">${L2("On s'occupe de <em>quoi</em> aujourd'hui ?","بماذا <em>سنهتم</em> اليوم؟")}</h1>
-      <p class="rq-lead">${L2("Répondez à quelques questions et recevez votre routine avec nos produits.","أجيبي عن بعض الأسئلة واحصلي على روتينك بمنتجاتنا.")}</p>
+      <p class="rq-lead">${L2("Répondez à quelques questions et recevez votre routine avec nos produits.","أجيبي عن بعض الأسئلة واحصلي على روتينك بمنتجاتنا.")}</p><p class="rq-pharma">${L2("✦ Conseils conçus par une docteur en pharmacie","✦ نصائح من إعداد دكتورة في الصيدلة")}</p>
       <div class="rq-start"><button type="button" class="rq-big" data-rq="peau"><img src="hero/z_visage.webp" alt=""><span>${L2("Ma peau","بشرتي")}<small>${L2("Type de peau · boutons · rides · taches","نوع البشرة · الحبوب · التجاعيد · البقع")}</small></span></button>
       <button type="button" class="rq-big" data-rq="cheveux"><img src="hero/z_cheveux.webp" alt=""><span>${L2("Mes cheveux","شعري")}<small>${L2("Chute · pellicules · pointes · volume","التساقط · القشرة · الأطراف · الكثافة")}</small></span></button></div>`;
     return;
@@ -2043,6 +2083,7 @@ function renderQuiz(){
     <div class="rq-tot"><span>${L2("Routine complète","الروتين كاملًا")}</span><span>${total} DH</span></div>
     <button type="button" class="btn btn-wine rq-add" data-rq="add">${L2("Ajouter toute la routine","أضيفي الروتين كاملًا إلى السلة")}</button>
     <a class="btn btn-o rq-wa" href="${wa(rq.msg)}" target="_blank" rel="noopener">${L2("Demander conseil sur WhatsApp","اسألي SOKARA عبر واتساب")}</a>
+    <p class="rq-pharma rq-ph2">${L2("Routine conseillée par une docteur en pharmacie. Ces conseils ne remplacent pas un avis médical.","روتين تنصح به دكتورة في الصيدلة. هذه النصائح لا تعوّض استشارة الطبيب.")}</p>
     <button type="button" class="rq-again" data-rq="reset">${L2("Refaire le diagnostic","إعادة التشخيص")}</button>`;
 }
 const goStep = i => { location.hash = "#/routine/" + rq.mode + "/" + i; };
