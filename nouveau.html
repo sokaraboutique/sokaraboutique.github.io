@@ -1661,8 +1661,11 @@ const UT = {
  corps: [["douche","Gels douche & savons","جيل الدوش والصابون",K("douche","duschgel","savon")],["packs","Packs","الپاكات",K("pack")],["deo","Déodorants","الديودوران",K("deo","roll-on","transpirant")],["brumes","Brumes parfumées","البرومات",K("brume")],["rasage","Rasage","الحلاقة",K("rasage","raser","rasoir","after-shave")],
    ["mains","Mains","اليدين",C("mainspieds") && K("mains")],["pieds","Pieds","الرجلين",K("pieds","chaussettes")],["lait","Laits & crèmes corps","لوسيون وكريمات الجسم",K("lotion","creme","baume","body","huile","gommage")],
    ["vitamines","Vitamines & bonbons","الفيتامينات",C("vitamines")],["tisanes","Tisanes","الأعشاب",C("tisanes")],["dentaire","Hygiène dentaire","الأسنان",C("dentaire")]],
- parfums: [["parfums","Parfums","العطور",C("parfums")],["rituals","Coffrets Rituals","كوفريات Rituals",C("rituals")]],
- sacs: [["pyjamas","Pyjamas & lingerie","البيجامات واللانجري",C("pyjamas")],["chaussures","Chaussons & chaussettes","الشوسون والتقاشر",C("chaussures")],["accessoires","Accessoires","الأكسسوارات",C("accessoires")]],
+ parfums: [["femme","Parfums femme","عطور النساء",p => p[1] === "parfums" && p[2] === "femme"],["homme","Parfums homme","عطور الرجال",p => p[1] === "parfums" && p[2] === "homme"],["coffret","Coffrets parfum","كوفريات العطور",p => p[1] === "parfums" && p[2] === "coffret"],
+   ["ritsets","Coffrets Rituals","كوفريات Rituals",p => p[1] === "rituals" && p[2] === "sets"],["ritautres","Soins Rituals","منتجات Rituals",p => p[1] === "rituals" && p[2] === "autres"],["parfums","Parfums","العطور",C("parfums")],["rituals","Rituals","Rituals",C("rituals")]],
+ sacs: [["pyjamas","Pyjamas","البيجامات",p => p[1] === "pyjamas" && p[2] === "pyjamas"],["chemises","Chemises de nuit","قمجان النوم",p => p[1] === "pyjamas" && p[2] === "chemises"],["soutiens","Soutiens-gorge","السوتيانات",p => p[1] === "pyjamas" && p[2] === "soutiens"],
+   ["culottes","Culottes","الكيلوطات",p => p[1] === "pyjamas" && p[2] === "culottes"],["ensembles","Ensembles lingerie","أطقم لانجري",p => p[1] === "pyjamas" && p[2] === "ensembles"],["thermique","Thermique","ملابس حرارية",p => p[1] === "pyjamas" && p[2] === "thermique"],
+   ["lingerie","Lingerie & nuit","لانجري وملابس النوم",C("pyjamas")],["chaussures","Chaussons & chaussettes","الشوسون والتقاشر",C("chaussures")],["accessoires","Accessoires","الأكسسوارات",C("accessoires")]],
  boxes: [["boxes","Boxes cadeaux","بوكسات الهدايا",C("boxes")],["maison","Maison","الدار",C("maison")]]
 };
 let univ = "", utype = "";
@@ -1680,8 +1683,8 @@ function renderTypeRail(groups, sel, title, count){
   $("catName").textContent = sel ? `${title} · ${tl(sel)}` : title;
   $("catCount").textContent = (sel ? sel[1].length : count) + " " + t("items");
   $("grid").innerHTML = ""; $("extra").innerHTML = "";
-  $("utypes").innerHTML = `<h2>${t("u_ind")}</h2>` + (groups.length > 3
-    ? `<div class="marquee tmq${sel ? " stopped" : ""}" dir="ltr"><div class="track">${tiles}${tiles.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div></div>`
+  $("utypes").innerHTML = `<h2>${t("u_ind")}</h2>` + (groups.length >= 3
+    ? `<div class="marquee tmq${sel ? " stopped" : ""}" dir="ltr"><div class="track">${(groups.length < 6 ? tiles + tiles.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ') : tiles)}${(groups.length < 6 ? tiles + tiles : tiles).replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div></div>`
     : `<div class="types-static">${tiles}</div>`) + (sel ? `<button type="button" class="ut-all" data-ut="">${t("u_all")}</button>` : "");
   $("utypes").hidden = false;
   if (sel) requestAnimationFrame(() => { const mq = $("utypes").querySelector(".marquee"), a = mq && mq.querySelector('.type-t[aria-pressed="true"]'); if (a) mq.scrollLeft = a.offsetLeft - (mq.clientWidth - a.offsetWidth) / 2; });
@@ -1775,7 +1778,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-brand]"); if (b) { univ = ""; utype = ""; brand = b.dataset.brand; bsub = ""; query = ""; $("q").value = ""; renderGrid(); go("catalogue"); return; }
   const bs = e.target.closest("[data-bs]"); if (bs) { bsub = bs.dataset.bs; renderGrid(); return; }
   const dc = e.target.closest("[data-c]"); if (dc) { const k = dc.dataset.c; brand = ""; query = "";
-    const u = UNIV.find(x => x[3].includes(k)); univ = u ? u[0] : ""; const ty = (UT[univ] || []).find(x => x[0] === k); utype = ty ? ty[0] : "";
+    const u = UNIV.find(x => x[3].includes(k)); univ = u ? u[0] : ""; const ty = (UT[univ] || []).find(x => x[0] === k && !["parfums","rituals","pyjamas"].includes(k)); utype = ty ? ty[0] : "";
     if (univ) { renderGrid(); if (dc.closest("#menu")) openMenu(false); go("catalogue"); return; } $("chips").hidden = false; }
   if (e.target.closest("#menu [data-brand]")) openMenu(false);
   const w = e.target.closest("[data-qw]"); if (w) { runQuery(w.dataset.qw); return; }
