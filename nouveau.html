@@ -1645,6 +1645,7 @@ cart = store.get("sk_cart") || {};
 Object.keys(cart).forEach(id => { if (!item(id)) delete cart[id]; });
 lang = store.get("sk_lang") === "ar" ? "ar" : "fr";
 /* ===== NOUVEAU DESIGN : accueil, univers, recherche, menu, navigation ===== */
+const toTop = () => { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 0); requestAnimationFrame(() => { window.scrollTo(0, 0); document.documentElement.style.scrollBehavior = ""; }); };
 const UNIV = [
  ["visage","Visage & skincare","الوجه والسكين كير",["visage","kbeauty","makeup"],"kb"],
  ["cheveux","Cheveux","الشعر",["cheveux","aromazone"],"ch"],
@@ -1826,14 +1827,14 @@ function route(){
   document.querySelectorAll("[data-view]").forEach(el => el.hidden = el.dataset.view !== v);
   openMenu(false); openSearch(false);
   if (h === "#blackfriday" || h === "#bf-grid") { setTimeout(() => { const el = $("bf-grid"); if (el && !$("blackfriday").hidden) el.scrollIntoView(); }, 60); return; }
-  scrollTo({top:0});
+  toTop();
   if (v === "catalogue") requestAnimationFrame(() => { const ch = $("chips"), a = ch.querySelector('.chip[aria-pressed="true"]'); if (a) { const r = a.getBoundingClientRect(), c = ch.getBoundingClientRect(); ch.scrollBy({left: (r.left + r.width/2) - (c.left + c.width/2)}); } });
 }
 addEventListener("hashchange", route);
 document.addEventListener("click", e => {
   const d = e.target.closest("[data-dot]"); if (d) { showSlide(+d.dataset.dot); autoSlide(); return; }
   const uv = e.target.closest("[data-univ]"); if (uv) { univ = uv.dataset.univ; utype = ""; brand = ""; query = ""; $("q").value = ""; renderGrid(); go("catalogue"); return; }
-  const ut = e.target.closest("[data-ut]"); if (ut) { utype = ut.dataset.ut; renderGrid(); scrollTo({top:0}); return; }
+  const ut = e.target.closest("[data-ut]"); if (ut) { utype = ut.dataset.ut; renderGrid(); toTop(); return; }
   const b = e.target.closest("[data-brand]"); if (b) { univ = ""; utype = ""; brand = b.dataset.brand; bsub = ""; query = ""; $("q").value = ""; renderGrid(); go("catalogue"); return; }
   const bs = e.target.closest("[data-bs]"); if (bs) { bsub = bs.dataset.bs; renderGrid(); return; }
   const dc = e.target.closest("[data-c]"); if (dc) { const k = dc.dataset.c; brand = ""; query = "";
@@ -2022,13 +2023,13 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-rq]"), v = e.target.closest("[data-rv]");
   if (v && rq.mode) { const q = QZ[rq.mode][rq.i];
     if (q.multi) { const a = rq.ans[q.id] = rq.ans[q.id] || [], x = v.dataset.rv; if (a.includes(x)) a.splice(a.indexOf(x), 1); else { a.push(x); if (a.length > q.multi) a.shift(); } renderQuiz(); }
-    else { rq.ans[q.id] = v.dataset.rv; renderQuiz(); setTimeout(() => { rq.i++; renderQuiz(); scrollTo({top:0}); }, 220); }
+    else { rq.ans[q.id] = v.dataset.rv; renderQuiz(); setTimeout(() => { rq.i++; renderQuiz(); toTop(); }, 220); }
     return; }
   if (!b) return; const a = b.dataset.rq;
-  if (a === "peau" || a === "cheveux") { rq = {mode:a, i:0, ans:{}}; renderQuiz(); scrollTo({top:0}); }
-  else if (a === "next") { rq.i++; renderQuiz(); scrollTo({top:0}); }
-  else if (a === "back") { if (rq.i > 0) rq.i--; else rq.mode = ""; renderQuiz(); scrollTo({top:0}); }
-  else if (a === "reset") { rq = {mode:"", i:0, ans:{}}; renderQuiz(); scrollTo({top:0}); }
+  if (a === "peau" || a === "cheveux") { rq = {mode:a, i:0, ans:{}}; renderQuiz(); toTop(); }
+  else if (a === "next") { rq.i++; renderQuiz(); toTop(); }
+  else if (a === "back") { if (rq.i > 0) rq.i--; else rq.mode = ""; renderQuiz(); toTop(); }
+  else if (a === "reset") { rq = {mode:"", i:0, ans:{}}; renderQuiz(); toTop(); }
   else if (a === "add") { (rq.keys || []).forEach(k => cart[k] = (cart[k]||0) + 1); save(); renderGrid(); toast(t("toast")); openCart(true); }
 });
 
