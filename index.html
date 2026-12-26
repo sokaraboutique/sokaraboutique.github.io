@@ -694,6 +694,10 @@ html[dir="rtl"] .marquee .track{animation-name:mqr}
 .rq-mini span{position:absolute;inset:auto 0 0 0;padding:12px 14px;background:linear-gradient(transparent,rgba(28,11,18,.75));color:#fff;font-family:var(--display);font-size:1.25rem}
 
 html{scroll-behavior:auto!important}
+
+.bf-rail{scroll-behavior:auto!important;scroll-snap-type:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+html[dir="rtl"] .bf-rail>*{direction:rtl}
+.rq-intro{font-family:var(--display);font-size:1.15rem;color:var(--wine);margin:4px 0 4px}
 </style>
 </head>
 <body>
@@ -752,6 +756,14 @@ html{scroll-behavior:auto!important}
       </div>
     </section>
 
+    <section id="blackfriday" class="sec" hidden>
+      <div class="wrap">
+        <div class="sec-h" id="bf-grid"><div><p class="kicker" data-i="bf_eye"></p><h2 data-i="bf_h"></h2></div></div>
+        <div class="rail marquee bf-rail" id="bfGrid" dir="ltr"></div>
+        <div class="center"><button type="button" class="btn btn-o" id="bfMore" hidden></button></div>
+      </div>
+    </section>
+
     <section class="sec sec-tint">
       <div class="wrap">
         <div class="sec-h"><div><p class="kicker">SOKARA</p><h2 data-i="new_h"></h2></div><a class="more" href="#/catalogue" data-i="see_all"></a></div>
@@ -759,13 +771,6 @@ html{scroll-behavior:auto!important}
       </div>
     </section>
 
-    <section id="blackfriday" class="sec" hidden>
-      <div class="wrap">
-        <div class="sec-h" id="bf-grid"><div><p class="kicker" data-i="bf_eye"></p><h2 data-i="bf_h"></h2></div></div>
-        <div class="grid" id="bfGrid"></div>
-        <div class="center"><button type="button" class="btn btn-o" id="bfMore"></button></div>
-      </div>
-    </section>
 
 
     <section class="sec">
@@ -1445,7 +1450,7 @@ function cardHTML(p){
   const ph = img && IMG[img] ? `<img src="${IMG[img]}" alt="${name}" loading="lazy"${PACK.has(img)?' class="pack"':''}>` : `<i>${name.trim()[0]}</i>`;
   const inCart = cart[id], so = SOLD_OUT.has(id);
   return `<article class="card${so ? " sold" : ""}"><div class="ph">${so ? `<span class="so">${t("rupt")}</span>` : promoOn() && PROMO[id] && PROMO[id][0] && (1 - price/PROMO[id][0]) >= .05 ? `<span class="off">−${Math.round((1 - price/PROMO[id][0])*100)} %</span>` : promoOn() && PROMO[id] && PROMO[id][1] ? `<span class="off">2 = ${PROMO[id][1]} DH</span>` : promoOn() && (id==="kb4"||id==="kb5") ? `<span class="off">4 = 199 DH</span>` : promoOn() && BOGO_IDS.includes(id) ? `<span class="off">3 = 75 DH</span>` : ""}${ph}</div><div class="body"><h3>${name}</h3><p class="note">${Array.isArray(note) ? (lang==="ar" ? note[1] : note[0]) : note}</p>
-    ${promoOn() && PROMO[id] && PROMO[id][1] ? `<div class="pr-badge">🔥 ${t("two_for")} ${PROMO[id][1]} DH</div>` : promoOn() && (id==="kb4"||id==="kb5") ? `<div class="pr-badge">🎁 ${t("four_for")}</div>` : promoOn() && BOGO_IDS.includes(id) ? `<div class="pr-badge">🎁 ${t("bogo")}</div>` : promoOn() && PROMO[id] ? `<div class="pr-badge">❄ ${t("bf_eye")}</div>` : ""}
+    ${promoOn() && PROMO[id] && PROMO[id][1] ? `<div class="pr-badge">🔥 ${t("two_for")} ${PROMO[id][1]} DH</div>` : promoOn() && (id==="kb4"||id==="kb5") ? `<div class="pr-badge">🎁 ${t("four_for")}</div>` : promoOn() && BOGO_IDS.includes(id) ? `<div class="pr-badge">🎁 ${t("bogo")}</div>` : ""}
     <div class="foot"><span class="price">${promoOn() && PROMO[id] && PROMO[id][0] ? `<s class="old">${PROMO[id][0]} DH</s> <span class="new">${price} DH</span>` : price + " DH"}</span>${so ? `<a class="add" target="_blank" rel="noopener" href="${wa("Bonjour SOKARA, prévenez-moi quand le " + name + " revient en stock 🙏")}">${t("rupt")}</a>` : `<button type="button" class="add${inCart?" done":""}" data-add="${id}">${inCart?t("added"):t("add")}</button>`}</div></div></article>`;
 }
 
@@ -1882,6 +1887,12 @@ $("ctForm").addEventListener("submit", e => { e.preventDefault();
   requestAnimationFrame(tick);
 })();
 
+/* Offres d'hiver : bande défilante (toutes les offres, en boucle) */
+bfAll = true;
+const _renderBF = renderBF;
+renderBF = function(){ _renderBF(); const g = $("bfGrid"); if (!g || $("blackfriday").hidden) return; const m = $("bfMore"); if (m) m.hidden = true;
+  g.innerHTML += g.innerHTML.replace(/<(a|button) /g, '<$1 tabindex="-1" ').replace(/<article /g, '<article aria-hidden="true" '); };
+
 /* ===== Diagnostic SOKARA : quiz peau / cheveux -> routine ===== */
 const QI = "hero/q/";
 const L2 = (fr, ar) => lang === "ar" ? ar : fr;
@@ -2015,6 +2026,7 @@ function renderQuiz(){
   const total = rq.keys.reduce((t,k) => t + item(k).price, 0);
   rq.msg = `${L2("Bonjour SOKARA 👋 Mon diagnostic","مرحبًا SOKARA 👋 نتيجة تشخيصي")} : ${r.title}\n` + steps.map((s,i) => `• ${byId[s[1]][3]} (${item(rq.keys[i]).price} DH)`).join("\n") + `\n${L2("Pouvez-vous me conseiller ?","هل يمكنكِ نصحي؟")}`;
   el.innerHTML = `${back}<div class="rq-res"><p class="kicker">${L2("Votre résultat","نتيجتك")}</p><h2>${r.title}</h2><p>${r.desc}</p><div class="rq-tags">${r.tags.map(x => `<span>${x}</span>`).join("")}</div></div>
+    <p class="rq-intro">${L2("D'après vos réponses, voici la routine que nous vous conseillons, avec nos produits :","بناءً على إجاباتك، إليكِ الروتين الذي ننصحك به من منتجاتنا:")}</p>
     <div class="rq-list">${steps.map((s,i) => { const p = byId[s[1]]; return `<div class="rq-row"><img src="${pImg(p) || ""}" alt="" loading="lazy"><div class="rq-n"><small>${L2(...STEP_L[s[0]])}</small>${p[3]}</div><span class="rq-p">${item(rq.keys[i]).price} DH</span></div>`; }).join("")}</div>
     <div class="rq-tot"><span>${L2("Routine complète","الروتين كاملًا")}</span><span>${total} DH</span></div>
     <button type="button" class="btn btn-wine rq-add" data-rq="add">${L2("Ajouter toute la routine","أضيفي الروتين كاملًا إلى السلة")}</button>
