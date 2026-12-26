@@ -1595,8 +1595,8 @@ lang = store.get("sk_lang") === "ar" ? "ar" : "fr";
 const UNIV = [
  ["visage","Visage & skincare","الوجه والسكين كير",["visage","kbeauty","makeup"],"kb"],
  ["cheveux","Cheveux","الشعر",["cheveux","aromazone"],"ch"],
- ["corps","Corps & soins","الجسم",["corps","mainspieds"],"co"],
- ["sante","Santé & bien-être","الصحة والراحة",["vitamines","tisanes","dentaire"],"sa"],
+ ["corps","Corps & soins","الجسم والعناية",["corps","mainspieds","dentaire"],"co"],
+ ["sante","Santé","الصحة",["vitamines","tisanes"],"sa"],
  ["parfums","Parfums & coffrets","العطور والكوفريات",["parfums","rituals"],"pa"],
  ["sacs","Lingerie & pyjamas","اللانجري والبيجامات",["sacs","pyjamas","chaussures","accessoires"],"mo"],
  ["boxes","Cadeaux & maison","هدايا والدار",["boxes","maison"],"ca"]];
@@ -1660,10 +1660,9 @@ const UT = {
    ["masques","Masques","الماسكات",K("masque")],["huiles","Huiles & macérats","الزيوت",K("huile","macerat","oil")],
    ["soins","Sérums, sprays & parfums","سيروم وسپراي وعطر",K("serum","spray","parfum")],["henne","Henné & soins naturels","الحنة والطبيعي",K("henne","vinaigre")]],
  corps: [["douche","Gels douche & savons","جيل الدوش والصابون",K("douche","duschgel","savon")],["packs","Packs","الپاكات",K("pack")],["deo","Déodorants","الديودوران",K("deo","roll-on","transpirant")],["brumes","Brumes parfumées","البرومات",K("brume")],["rasage","Rasage","الحلاقة",K("rasage","raser","rasoir","after-shave")],
-   ["mains","Mains","اليدين",C("mainspieds") && K("mains")],["pieds","Pieds","الرجلين",K("pieds","chaussettes")],["lait","Laits & crèmes corps","لوسيون وكريمات الجسم",K("lotion","creme","baume","body","huile","gommage")] ],
+   ["mains","Mains","اليدين",C("mainspieds") && K("mains")],["pieds","Pieds","الرجلين",K("pieds","chaussettes")],["dentaire","Hygiène dentaire","نظافة الأسنان",C("dentaire")],["lait","Laits & crèmes corps","لوسيون وكريمات الجسم",K("lotion","creme","baume","body","huile","gommage")] ],
  sante: [["effervescents","Vitamines effervescentes","فيتامينات فوارة",p => p[1] === "vitamines" && p[2] === "effervescents"],["gelules","Gélules & compléments","كبسولات ومكملات",p => p[1] === "vitamines" && p[2] === "gelules"],
-   ["bonbons","Bonbons gorge","حلوى الحلق",p => p[1] === "vitamines" && p[2] === "bonbons"],["tisanes","Tisanes","التيزانات",p => p[1] === "tisanes" && p[2] !== "enfants"],["tisenf","Tisanes enfants","تيزانات الأطفال",p => p[1] === "tisanes" && p[2] === "enfants"],
-   ["dentaire","Hygiène dentaire","نظافة الأسنان",C("dentaire")],["vitamines","Vitamines","الفيتامينات",C("vitamines")]],
+   ["bonbons","Bonbons gorge","حلوى الحلق",p => p[1] === "vitamines" && p[2] === "bonbons"],["tisanes","Tisanes","التيزانات",p => p[1] === "tisanes" && p[2] !== "enfants"],["tisenf","Tisanes enfants","تيزانات الأطفال",p => p[1] === "tisanes" && p[2] === "enfants"],["vitamines","Vitamines","الفيتامينات",C("vitamines")]],
  parfums: [["femme","Parfums femme","عطور النساء",p => p[1] === "parfums" && p[2] === "femme"],["homme","Parfums homme","عطور الرجال",p => p[1] === "parfums" && p[2] === "homme"],["coffret","Coffrets parfum","كوفريات العطور",p => p[1] === "parfums" && p[2] === "coffret"],
    ["ritsets","Coffrets Rituals","كوفريات Rituals",p => p[1] === "rituals" && p[2] === "sets"],["ritautres","Soins Rituals","منتجات Rituals",p => p[1] === "rituals" && p[2] === "autres"],["parfums","Parfums","العطور",C("parfums")],["rituals","Rituals","Rituals",C("rituals")]],
  sacs: [["pyjamas","Pyjamas","البيجامات",p => p[1] === "pyjamas" && p[2] === "pyjamas"],["chaussettes","Chaussettes","التقاشر",p => p[1] === "chaussures" && inName(p,"chaussettes")],
