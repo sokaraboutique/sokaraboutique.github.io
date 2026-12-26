@@ -613,6 +613,16 @@ html[dir="rtl"] .marquee .track{animation-name:mqr}
 .ct-form .btn{justify-self:start}
 .ct-soc{margin-top:26px}
 @media (max-width:640px){.marquee .logo-t{width:124px;height:74px;padding:12px 14px;border-radius:12px}.marquee .logo-t img{max-height:38px}.marquee .logo-t.sq img{max-height:58px}.marquee .lt-txt{font-size:1.05rem}.marquee .lt-sok b{font-size:1rem}.brandband{padding:26px 0 22px}}
+
+/* univers en dessin au trait */
+.zone.line{aspect-ratio:auto;background:transparent;color:var(--ink);display:flex;flex-direction:column}
+.zone.line::after{display:none}
+.zone.line .z-img{position:relative;inset:auto;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:14px}
+.zone.line .z-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.zone.line .z-txt{position:static;padding:12px 2px 4px;background:none;color:var(--ink)}
+.zone.line .z-txt b{color:var(--wine);font-size:1.35rem}
+.zone.line .z-txt small{color:var(--muted);opacity:1}
+@media (min-width:761px){.zone.line{aspect-ratio:auto}.zone.line .z-img{aspect-ratio:1/1}}
 </style>
 </head>
 <body>
@@ -1605,8 +1615,8 @@ function renderSearchGrid(){
 function renderTiles(){
   const ar = lang === "ar";
   $("tiles").innerHTML = UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
-    const im = pickImgs(cats, 1)[0];
-    return `<button type="button" class="zone" data-c="${cats[0]}" data-go><span class="z-img">${im ? `<img src="${im}" alt="" loading="lazy">` : ""}</span><span class="z-txt"><b>${ar?u[2]:u[1]}</b><small>${cats.map(k => catLabel(CATS.find(c => c[0] === k))).join(" · ")}</small></span></button>`; }).join("");
+    const LN = {visage:"visage",cheveux:"cheveux",corps:"corps",parfums:"parfums",sacs:"mode",boxes:"cadeaux"};
+    return `<button type="button" class="zone line" data-c="${cats[0]}" data-go><span class="z-img"><img src="hero/line_${LN[u[0]]}.svg" alt="" loading="lazy"></span><span class="z-txt"><b>${ar?u[2]:u[1]}</b><small>${cats.map(k => catLabel(CATS.find(c => c[0] === k))).join(" · ")}</small></span></button>`; }).join("");
   renderMenu();
 }
 let slide = 0, slTimer;
