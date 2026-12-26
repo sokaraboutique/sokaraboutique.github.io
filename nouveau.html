@@ -586,6 +586,33 @@ html[lang="ar"] .bc-txt em{letter-spacing:0;font-size:.78rem}
 .lt-sok b{font-family:var(--display);font-size:1.3rem;letter-spacing:.28em;padding-inline-start:.28em;font-weight:600}
 .lt-sok small{font-size:.55rem;letter-spacing:.45em;color:var(--gold);margin-top:4px;padding-inline-start:.45em}
 @media (min-width:1100px){.brands{justify-content:center;flex-wrap:wrap}}
+
+/* bande des marques défilante */
+.brandband{background:var(--blush);padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.brandband h2{text-align:center;font-size:clamp(1.6rem,3.6vw,2.2rem);margin-bottom:18px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee .track{display:flex!important;gap:14px;width:max-content;flex-wrap:nowrap!important;overflow:visible;padding:6px 0;animation:mq 32s linear infinite}
+.marquee:hover .track,.marquee:active .track{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+html[dir="rtl"] .marquee .track{animation-name:mqr}
+@keyframes mqr{from{transform:translateX(0)}to{transform:translateX(calc(50% + 7px))}}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}.marquee{overflow-x:auto}}
+.marquee .logo-t{box-shadow:0 2px 8px rgba(28,11,18,.05)}
+/* menu logos */
+.m-logos{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 22px 16px;background:var(--blush)}
+.m-logos .logo-t{width:auto;height:72px;padding:10px 12px;border-radius:12px}
+.m-logos .logo-t img{max-height:36px}.m-logos .logo-t.sq img{max-height:54px}
+.m-logos .lt-txt{font-size:1.05rem}.m-logos .lt-sok b{font-size:1rem}
+/* contact */
+.ct-wrap{max-width:720px;margin:0 auto}
+.ct-intro{color:var(--muted);margin:8px 0 22px;max-width:52ch}
+.ct-form{display:grid;gap:12px}
+.ct-form input,.ct-form textarea{width:100%;border:1px solid rgba(114,29,53,.35);background:#fff;padding:15px 16px;font:inherit;font-size:1rem;border-radius:0;color:var(--ink)}
+.ct-form input:focus,.ct-form textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(114,29,53,.08)}
+.ct-form input::placeholder,.ct-form textarea::placeholder{color:#9B7F85}
+.ct-form .btn{justify-self:start}
+.ct-soc{margin-top:26px}
+@media (max-width:640px){.marquee .logo-t{width:124px;height:74px;padding:12px 14px;border-radius:12px}.marquee .logo-t img{max-height:38px}.marquee .logo-t.sq img{max-height:58px}.marquee .lt-txt{font-size:1.05rem}.marquee .lt-sok b{font-size:1rem}.brandband{padding:26px 0 22px}}
 </style>
 </head>
 <body>
@@ -625,6 +652,11 @@ html[lang="ar"] .bc-txt em{letter-spacing:0;font-size:.78rem}
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><b data-i="tr4"></b></span>
     </div></div>
 
+    <section class="brandband">
+      <div class="wrap"><h2 data-i="h_brands"></h2></div>
+      <div class="marquee"><div class="track" id="brands"></div></div>
+    </section>
+
     <section class="sec">
       <div class="wrap">
         <div class="sec-h"><div><p class="kicker" data-i="h_univ_p"></p><h2 data-i="h_univ"></h2></div></div>
@@ -647,12 +679,6 @@ html[lang="ar"] .bc-txt em{letter-spacing:0;font-size:.78rem}
       </div>
     </section>
 
-    <section class="sec">
-      <div class="wrap">
-        <div class="sec-h"><div><p class="kicker">Europe · Corée · France</p><h2 data-i="h_brands"></h2></div></div>
-        <div class="brands" id="brands"></div>
-      </div>
-    </section>
 
     <section class="sec">
       <div class="wrap duo">
@@ -738,32 +764,31 @@ html[lang="ar"] .bc-txt em{letter-spacing:0;font-size:.78rem}
   <section id="contact" data-view="contact" hidden>
     <div class="wrap page">
       <a class="backlink" href="#/"><span class="flip">‹</span> <span data-i="back"></span></a>
-      <p class="kicker" data-i="inf_eye"></p>
-      <h1 data-i="inf_h"></h1>
-      <div class="info-grid">
-        <div class="box-i"><span class="big">15 DH</span><b data-i="i1"></b><p data-i="i1p"></p></div>
-        <div class="box-i"><span class="big">35–55 DH</span><b data-i="i2"></b><p data-i="i2p"></p></div>
-        <div class="box-i"><span class="big" data-i="i3big"></span><b data-i="i3"></b><p data-i="i3p"></p></div>
-        <div class="box-i"><span class="big">50%</span><b data-i="i4"></b><p data-i="i4p"></p></div>
-      </div>
-      <div class="two" style="margin-top:28px">
-        <div class="panel">
-          <p class="kicker" data-i="con_eye"></p>
-          <h2 data-i="con_h"></h2>
-          <div class="socials">
-            <div><b>WhatsApp</b><span style="display:flex;gap:8px;align-items:center"><span id="phone" style="user-select:all;font-weight:600">0662 416 680</span><button class="copy" type="button" id="copyBtn" data-i="copy"></button></span></div>
-            <div><b>Email</b><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="mailto:pharmawithsafira@gmail.com" target="_blank" rel="noopener" class="mail-l" id="email" style="font-weight:600;word-break:break-all;border:0;padding:0;background:none;display:inline;text-decoration:underline;text-underline-offset:3px">pharmawithsafira@gmail.com</a><button class="copy" type="button" id="copyEm" data-i="copy"></button></span></div>
-            <a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener"><b>Instagram</b><span>@sokara.boutique</span></a>
-            <a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener"><b>TikTok</b><span>@sokara.boutique</span></a>
-            <a href="https://www.facebook.com/Sokara.boutique" target="_blank" rel="noopener"><b>Facebook</b><span>Sokara.boutique</span></a>
-          </div>
+      <div class="ct-wrap">
+        <p class="kicker" data-i="con_eye"></p>
+        <h1 data-i="con_h"></h1>
+        <p class="ct-intro" data-i="ct_intro"></p>
+        <form class="ct-form" id="ctForm">
+          <input id="ct-name" type="text" autocomplete="name">
+          <input id="ct-phone" type="tel" inputmode="tel" autocomplete="tel">
+          <textarea id="ct-msg" rows="6"></textarea>
+          <button class="btn btn-wine" type="submit"><svg class="ico"><use href="#wa"/></svg><span data-i="ct_send"></span></button>
+        </form>
+        <div class="socials ct-soc">
+          <div><b>WhatsApp</b><span style="display:flex;gap:8px;align-items:center"><span id="phone" style="user-select:all;font-weight:600">0662 416 680</span><button class="copy" type="button" id="copyBtn" data-i="copy"></button></span></div>
+          <div><b>Email</b><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="mailto:pharmawithsafira@gmail.com" target="_blank" rel="noopener" class="mail-l" id="email" style="font-weight:600;word-break:break-all;border:0;padding:0;background:none;display:inline;text-decoration:underline;text-underline-offset:3px">pharmawithsafira@gmail.com</a><button class="copy" type="button" id="copyEm" data-i="copy"></button></span></div>
+          <a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener"><b>Instagram</b><span>@sokara.boutique</span></a>
+          <a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener"><b>TikTok</b><span>@sokara.boutique</span></a>
+          <a href="https://www.facebook.com/share/1ACCRoSWqN/" target="_blank" rel="noopener"><b>Facebook</b><span>SOKARA Boutique</span></a>
         </div>
-        <div class="panel">
-          <p class="kicker" data-i="rev_eye"></p>
-          <h2 data-i="rev_h"></h2>
-          <p data-i="rev_p"></p>
-          <a class="btn btn-o" style="justify-self:start" href="https://wa.me/212662416680" target="_blank" rel="noopener" data-msg="rev_msg" data-i="rev_b"></a>
+        <p class="kicker" style="margin-top:34px" data-i="inf_eye"></p>
+        <div class="info-grid">
+          <div class="box-i"><span class="big">15 DH</span><b data-i="i1"></b><p data-i="i1p"></p></div>
+          <div class="box-i"><span class="big">35–55 DH</span><b data-i="i2"></b><p data-i="i2p"></p></div>
+          <div class="box-i"><span class="big" data-i="i3big"></span><b data-i="i3"></b><p data-i="i3p"></p></div>
+          <div class="box-i"><span class="big">50%</span><b data-i="i4"></b><p data-i="i4p"></p></div>
         </div>
+        <div class="panel" style="margin-top:22px"><p class="kicker" data-i="rev_eye"></p><h2 data-i="rev_h"></h2><p data-i="rev_p"></p><a class="btn btn-o" style="justify-self:start" href="https://wa.me/212662416680" target="_blank" rel="noopener" data-msg="rev_msg" data-i="rev_b"></a></div>
       </div>
     </div>
   </section>
@@ -1227,6 +1252,8 @@ const T = {
  dcta_e:["Sur demande","طلب خاص"], dcta_h:["Un produit d'Europe ? <em>Envoyez le lien.</em>","بغيتي شي منتوج من أوروبا؟ <em>صيفطي اللينك.</em>"], dcta_p:["dm, Rossmann, Douglas, Sephora, Primark, Zara… on l'achète pour vous.","dm، Rossmann، Douglas، Sephora، Primark، Zara… كنشريوه ليك."], dcta_b:["Commander sur demande","طلب خاص"],
  fcta_h:["Votre carte fidélité","بطاقة الوفاء ديالك"], fcta_p:["5 commandes = un cadeau · 10 commandes = −10 %","5 طلبيات = هدية · 10 طلبيات = −10%"], fcta_b:["Voir ma carte","شوفي البطاقة"],
  f_shop:["Boutique","المتجر"], f_help:["Aide","المساعدة"], f_follow:["Suivez-nous","تابعينا"],
+ ct_intro:["Une question sur une commande ou un produit ? Écrivez-nous ici, votre message arrive directement sur notre WhatsApp. Ou sur Instagram : @sokara.boutique","عندك سؤال على شي طلبية ولا منتوج؟ كتبي لينا هنا والميساج كيوصلنا نيشان فالواتساب. ولا فالإنستغرام: @sokara.boutique"],
+ ct_name:["Nom","الاسم"], ct_phone:["Téléphone","رقم الهاتف"], ct_msg:["Votre message","الرسالة ديالك"], ct_send:["Envoyer sur WhatsApp","صيفطي فالواتساب"],
  need:["Ajoutez au moins un produit.","زيدي منتوج واحد على الأقل."]
 };
 
@@ -1590,8 +1617,12 @@ function renderHome(){
   const ar = lang === "ar";
   const LOGO = {kskin:"logo_kbeauty",balea:"logo_dm",primark:"logo_primark",rituals:"logo_rituals",az:"logo_az"};
   const order = ["kskin","balea","primark","rituals","az","vit","box"];
-  $("brands").innerHTML = order.map(k => BR.find(b => b[0] === k)).filter(b => b && P.some(p => !HIDE.has(p[1]) && b[5](p))).map(b =>
-    `<button type="button" class="logo-t${b[0]==="rituals"?" sq":""}" data-brand="${b[0]}" aria-label="${b[1]}">${LOGO[b[0]] ? `<img src="hero/${LOGO[b[0]]}.webp" alt="${b[1]}" loading="lazy">` : b[0]==="box" ? `<span class="lt-sok"><b>SOKARA</b><small>BOXES</small></span>` : `<span class="lt-txt">${ar?b[2]:b[1]}</span>`}</button>`).join("");
+  const tile = b =>
+    `<button type="button" class="logo-t${b[0]==="rituals"?" sq":""}" data-brand="${b[0]}" aria-label="${b[1]}">${LOGO[b[0]] ? `<img src="hero/${LOGO[b[0]]}.webp" alt="${b[1]}" loading="lazy">` : b[0]==="box" ? `<span class="lt-sok"><b>SOKARA</b><small>BOXES</small></span>` : `<span class="lt-txt">${ar?b[2]:b[1]}</span>`}</button>`;
+  const brs = order.map(k => BR.find(b => b[0] === k)).filter(b => b && P.some(p => !HIDE.has(p[1]) && b[5](p)));
+  $("brands").innerHTML = brs.map(tile).join("") + brs.map(tile).join("").replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ');
+  window._brandTile = tile; window._brs = brs;
+  $("ct-name").placeholder = t("ct_name"); $("ct-phone").placeholder = t("ct_phone"); $("ct-msg").placeholder = t("ct_msg"); renderMenu();
   $("q").placeholder = t("q_ph"); $("waFloat").href = wa(t("wa_hi"));
 }
 function showSlide(i){ const n = $("slides").children.length; if (!n) return; slide = (i + n) % n;
@@ -1604,7 +1635,7 @@ function renderMenu(){
   $("mBody").innerHTML = [["#/","m_home"],["#/catalogue","m_new"]].map(link).join("") +
     UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
       return `<details><summary>${ar?u[2]:u[1]}</summary>${cats.map(k => { const c = CATS.find(x => x[0] === k); return `<button type="button" data-c="${k}" data-go>${catLabel(c)}<span>${P.filter(p => p[1] === k).length}</span></button>`; }).join("")}</details>`; }).join("") +
-    `<details><summary>${t("m_brands")}</summary>${BR.map(b => `<button type="button" data-brand="${b[0]}">${ar?b[2]:b[1]}<span>${P.filter(p => !HIDE.has(p[1]) && b[5](p)).length}</span></button>`).join("")}</details>` +
+    `<details class="m-brands" open><summary>${t("m_brands")}</summary><div class="m-logos">${(window._brs||[]).map(b => window._brandTile(b)).join("")}</div></details>` +
     [["#/demande","nav_dem"],["#/fidelite","nav_fid"],["#/contact","m_info"]].map(link).join("") +
     `<a class="m-wa" href="${wa(t("wa_hi"))}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>${t("m_wa")}</a>`;
 }
@@ -1652,6 +1683,10 @@ const setHH = () => document.documentElement.style.setProperty("--hh", document.
 let tx = 0; $("slides").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive:true});
 $("slides").addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) { showSlide(slide + ((dx < 0) !== (document.documentElement.dir === "rtl") ? 1 : -1)); autoSlide(); } });
 autoSlide();
+
+$("ctForm").addEventListener("submit", e => { e.preventDefault();
+  const msg = `Bonjour SOKARA 👋\n${$("ct-msg").value || ""}` + ($("ct-name").value ? `\nNom : ${$("ct-name").value}` : "") + ($("ct-phone").value ? `\nTél : ${$("ct-phone").value}` : "");
+  window.open(wa(msg), "_blank", "noopener") || (location.href = wa(msg)); });
 
 applyLang();
 route();
