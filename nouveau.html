@@ -623,6 +623,23 @@ html[dir="rtl"] .marquee .track{animation-name:mqr}
 .zone.line .z-txt b{color:var(--wine);font-size:1.35rem}
 .zone.line .z-txt small{color:var(--muted);opacity:1}
 @media (min-width:761px){.zone.line{aspect-ratio:auto}.zone.line .z-img{aspect-ratio:1/1}}
+
+/* univers : rail de types */
+.utypes{margin:6px 0 22px}
+.utypes h2{text-align:center;font-size:clamp(1.5rem,3.4vw,2rem);margin:0 0 14px}
+.tmq .track{gap:6px;animation-duration:28s}
+.types-static{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.type-t{border:0;background:none;padding:4px;width:112px;display:grid;justify-items:center;gap:8px;cursor:pointer;color:var(--ink)}
+.tt-img{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0,#F7ECE6 60%,#EFDCD3 100%);display:grid;place-items:center;overflow:hidden;box-shadow:0 4px 14px rgba(114,29,53,.10);transition:transform .25s}
+.tt-img img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply}
+.type-t:hover .tt-img{transform:translateY(-3px)}
+.tt-l{font-size:.86rem;line-height:1.2;text-align:center;font-weight:500}
+.type-t[aria-pressed="true"] .tt-img{box-shadow:0 0 0 2px var(--wine)}
+.type-t[aria-pressed="true"] .tt-l{color:var(--wine);font-weight:700}
+.ut-all{display:block;margin:12px auto 0;border:1px solid var(--wine);background:none;color:var(--wine);padding:9px 18px;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;cursor:pointer}
+.ugroup{margin:0 0 34px}
+.ugroup>h3{font-family:var(--display);font-weight:500;font-size:1.55rem;margin:0 0 14px;display:flex;align-items:baseline;gap:10px}
+.ugroup>h3 span{font-family:inherit;font-size:.8rem;color:var(--muted);font-weight:400}
 </style>
 </head>
 <body>
@@ -715,7 +732,9 @@ html[dir="rtl"] .marquee .track{animation-name:mqr}
       <a class="backlink" href="#/"><span class="flip">‹</span> <span data-i="back"></span></a>
       <div class="chips-sticky"><div class="chips" id="chips" role="group" aria-label="Catégories"></div><div class="chips subchips" id="subchips" role="group" aria-label="Sous-catégories"></div></div>
       <div class="cat-title"><h1 id="catName"></h1><span id="catCount"></span></div>
+      <div class="utypes" id="utypes" hidden></div>
       <div class="grid" id="grid"></div>
+      <div id="ugroups" hidden></div>
       <div id="extra"></div>
     </div>
   </section>
@@ -1264,6 +1283,7 @@ const T = {
  f_shop:["Boutique","المتجر"], f_help:["Aide","المساعدة"], f_follow:["Suivez-nous","تابعينا"],
  ct_intro:["Une question sur une commande ou un produit ? Écrivez-nous ici, votre message arrive directement sur notre WhatsApp. Ou sur Instagram : @sokara.boutique","عندك سؤال على شي طلبية ولا منتوج؟ كتبي لينا هنا والميساج كيوصلنا نيشان فالواتساب. ولا فالإنستغرام: @sokara.boutique"],
  ct_name:["Nom","الاسم"], ct_phone:["Téléphone","رقم الهاتف"], ct_msg:["Votre message","الرسالة ديالك"], ct_send:["Envoyer sur WhatsApp","صيفطي فالواتساب"],
+ u_ind:["Les indispensables","الأساسيات"], u_all:["Tout voir","شوفي كلشي"],
  need:["Ajoutez au moins un produit.","زيدي منتوج واحد على الأقل."]
 };
 
@@ -1366,6 +1386,9 @@ function cardHTML(p){
 }
 
 function renderGrid(){
+  const UG = document.getElementById("ugroups"), UTp = document.getElementById("utypes"); if (UG) { UG.hidden = true; UG.innerHTML = ""; UTp.hidden = true; }
+  document.getElementById("grid").hidden = false;
+  if (typeof univ !== "undefined" && univ && !query.trim()) { renderUnivGrid(); document.getElementById("grid").hidden = true; return; }
   if (typeof brand !== "undefined" && brand && !query.trim()) { renderBrandGrid(); return; }
   if (query.trim()) { renderSearchGrid(); return; }
   const c = CATS.find(x => x[0] === cat);
@@ -1612,11 +1635,58 @@ function renderSearchGrid(){
   $("extra").innerHTML = list.length ? "" : `<div class="empty"><p>${t("q_none")}</p><a class="btn btn-wine" href="#/demande">${t("empty_b")}</a></div>`;
   document.querySelectorAll("#chips .chip").forEach(b => b.setAttribute("aria-pressed","false")); $("subchips").hidden = true;
 }
+
+/* ===== Univers : rail "Les indispensables" + produits groupés par type ===== */
+const K = (...w) => p => { const n = norm(p[3] + " " + (p[2]||"")); return w.some(x => n.includes(norm(x))); };
+const C = k => p => p[1] === k;
+const UT = {
+ visage: [["routines","Routines complètes","روتينات كاملة",K("routine")],["yeux","Contour des yeux","محيط العين",K("yeux","eye","eyes")],["levres","Lèvres","الشفايف",K("levres","lip")],["spf","SPF & solaires","واقي الشمس",K("sun","uv fluid","solaire")],
+   ["masques","Masques & patchs","الماسكات والباتشات",K("masque","mask","patch","peel")],["nettoyants","Nettoyants","المنظفات",K("nettoyant","cleanser","foam","lingette","micell","mochi","cleansing")],
+   ["toniques","Toniques & pads","التونيك والپادز",K("toner","tonique","pad","first spray")],["serums","Sérums & ampoules","السيروم والأمپول",K("serum","ampoule","concentre","shot","mucin","azelaic","essence","correcting")],
+   ["cremes","Crèmes","الكريمات",K("creme","cream","jelly","gel")]],
+ cheveux: [["boxes","Box cheveux","بوكسات الشعر",K("box")],["sec","Shampoings secs","شامبو ناشف",K("shampoing sec")],["shampoings","Shampoings","الشامبو",K("shampoing")],
+   ["apres","Après-shampoings","البلسم",K("apres")],["masques","Masques","الماسكات",K("masque")],["huiles","Huiles & macérats","الزيوت",K("huile","macerat","oil")],
+   ["soins","Sérums, sprays & parfums","سيروم وسپراي وعطر",K("serum","spray","parfum")],["henne","Henné & soins naturels","الحنة والطبيعي",K("henne","vinaigre")]],
+ corps: [["douche","Gels douche & savons","جيل الدوش والصابون",K("douche","duschgel","savon")],["packs","Packs","الپاكات",K("pack")],["deo","Déodorants","الديودوران",K("deo","roll-on","transpirant")],["brumes","Brumes parfumées","البرومات",K("brume")],["rasage","Rasage","الحلاقة",K("rasage","raser","rasoir","after-shave")],
+   ["mains","Mains","اليدين",C("mainspieds") && K("mains")],["pieds","Pieds","الرجلين",K("pieds","chaussettes")],["lait","Laits & crèmes corps","لوسيون وكريمات الجسم",K("lotion","creme","baume","body","huile","gommage")],
+   ["vitamines","Vitamines & bonbons","الفيتامينات",C("vitamines")],["tisanes","Tisanes","الأعشاب",C("tisanes")],["dentaire","Hygiène dentaire","الأسنان",C("dentaire")]],
+ parfums: [["parfums","Parfums","العطور",C("parfums")],["rituals","Coffrets Rituals","كوفريات Rituals",C("rituals")]],
+ sacs: [["pyjamas","Pyjamas & lingerie","البيجامات واللانجري",C("pyjamas")],["chaussures","Chaussons & chaussettes","الشوسون والتقاشر",C("chaussures")],["accessoires","Accessoires","الأكسسوارات",C("accessoires")]],
+ boxes: [["boxes","Boxes cadeaux","بوكسات الهدايا",C("boxes")],["maison","Maison","الدار",C("maison")]]
+};
+let univ = "", utype = "";
+const uObj = () => UNIV.find(u => u[0] === univ);
+function univList(){ const u = uObj(); return P.filter(p => u[3].includes(p[1]) && !HIDE.has(p[1]) && !(univ === "visage" && (inName(p,"Fino") || inName(p,"Body")))); }
+function typeOf(p){ for (const ty of UT[univ] || []) if (ty[3](p)) return ty[0]; return "autres"; }
+function renderUnivGrid(){
+  const u = uObj(), ar = lang === "ar", all = univList();
+  const groups = (UT[univ] || []).map(ty => [ty, all.filter(p => typeOf(p) === ty[0])]).filter(g => g[1].length);
+  const rest = all.filter(p => typeOf(p) === "autres"); if (rest.length) groups.push([["autres","Autres","أخرى"], rest]);
+  const tl = ty => ar ? ty[2] : ty[1];
+  const img = list => { const p = list.find(x => !SOLD_OUT.has(x[0]) && pImg(x)) || list.find(x => pImg(x)); return p ? pImg(p) : ""; };
+  const tile = g => `<button type="button" class="type-t" data-ut="${g[0][0]}" aria-pressed="${utype===g[0][0]}"><span class="tt-img"><img src="${img(g[1])}" alt="" loading="lazy"></span><span class="tt-l">${tl(g[0])}</span></button>`;
+  const tiles = groups.map(tile).join("");
+  const many = groups.length > 3;
+  $("chips").hidden = true; $("subchips").hidden = true;
+  const sel = groups.find(g => g[0][0] === utype);
+  $("catName").textContent = sel ? `${ar?u[2]:u[1]} · ${tl(sel[0])}` : (ar?u[2]:u[1]);
+  const n = sel ? sel[1].length : all.length; $("catCount").textContent = n + " " + t("items");
+  const so = l => l.slice().sort((a,b) => SOLD_OUT.has(a[0]) - SOLD_OUT.has(b[0]));
+  $("grid").innerHTML = ""; 
+  $("extra").innerHTML = "";
+  $("utypes").innerHTML = `<h2>${t("u_ind")}</h2>` + (many
+    ? `<div class="marquee tmq"><div class="track">${tiles}${tiles.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div></div>`
+    : `<div class="types-static">${tiles}</div>`) + (utype ? `<button type="button" class="ut-all" data-ut="">${t("u_all")}</button>` : "");
+  $("utypes").hidden = false;
+  $("ugroups").innerHTML = (sel ? [sel] : groups).map(g => `<section class="ugroup"><h3>${tl(g[0])}<span>${g[1].length}</span></h3><div class="grid">${so(g[1]).map(cardHTML).join("")}</div></section>`).join("");
+  $("ugroups").hidden = false;
+}
+
 function renderTiles(){
   const ar = lang === "ar";
   $("tiles").innerHTML = UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
     const LN = {visage:"visage",cheveux:"cheveux",corps:"corps",parfums:"parfums",sacs:"nuit",boxes:"cadeaux"};
-    return `<button type="button" class="zone line" data-c="${cats[0]}" data-go><span class="z-img"><img src="hero/${["visage","cheveux","corps","nuit"].includes(LN[u[0]]) ? "z_"+LN[u[0]]+".webp" : "line_"+LN[u[0]]+".svg"}" alt="" loading="lazy"></span><span class="z-txt"><b>${ar?u[2]:u[1]}</b><small>${cats.map(k => catLabel(CATS.find(c => c[0] === k))).join(" · ")}</small></span></button>`; }).join("");
+    return `<button type="button" class="zone line" data-univ="${u[0]}"><span class="z-img"><img src="hero/${["visage","cheveux","corps","nuit"].includes(LN[u[0]]) ? "z_"+LN[u[0]]+".webp" : "line_"+LN[u[0]]+".svg"}" alt="" loading="lazy"></span><span class="z-txt"><b>${ar?u[2]:u[1]}</b><small>${cats.map(k => catLabel(CATS.find(c => c[0] === k))).join(" · ")}</small></span></button>`; }).join("");
   renderMenu();
 }
 let slide = 0, slTimer;
@@ -1657,7 +1727,7 @@ function renderSearch(){
   $("sRes").innerHTML = list.length ? `<div class="s-list">${list.slice(0,8).map(p => `<button type="button" class="s-item" data-qw="${p[3].replace(/"/g,"&quot;")}"><span>${pImg(p) ? `<img src="${pImg(p)}" alt="" loading="lazy">` : ""}</span><span><b>${p[3]}</b><small>${SOLD_OUT.has(p[0]) ? t("rupt") : (p[5] ? p[5] + " DH" : "")}</small></span></button>`).join("")}</div><button type="button" class="btn btn-wine s-all" data-qall>${t("q_all")} (${list.length})</button>`
     : `<div class="empty"><p>${t("q_none")}</p><a class="btn btn-wine" href="#/demande">${t("empty_b")}</a></div>`;
 }
-function runQuery(q){ brand = ""; query = q; $("q").value = q; renderChips(); renderGrid(); openSearch(false); go("catalogue"); }
+function runQuery(q){ brand = ""; univ = ""; query = q; $("q").value = q; renderChips(); renderGrid(); openSearch(false); go("catalogue"); }
 function openSearch(o){ $("search").hidden = !o; document.body.classList.toggle("lock", o || !$("menu").hidden); if (o) { renderSearch(); setTimeout(() => $("q").focus(), 30); } }
 function openMenu(o){ $("menu").hidden = !o; $("mScrim").hidden = !o; document.body.classList.toggle("lock", o); }
 function go(v){ const h = "#/" + v; if (location.hash === h) route(); else location.hash = h; }
@@ -1677,9 +1747,11 @@ function route(){
 addEventListener("hashchange", route);
 document.addEventListener("click", e => {
   const d = e.target.closest("[data-dot]"); if (d) { showSlide(+d.dataset.dot); autoSlide(); return; }
-  const b = e.target.closest("[data-brand]"); if (b) { brand = b.dataset.brand; bsub = ""; query = ""; $("q").value = ""; renderGrid(); go("catalogue"); return; }
+  const uv = e.target.closest("[data-univ]"); if (uv) { univ = uv.dataset.univ; utype = ""; brand = ""; query = ""; $("q").value = ""; renderGrid(); go("catalogue"); return; }
+  const ut = e.target.closest("[data-ut]"); if (ut) { utype = ut.dataset.ut; renderGrid(); scrollTo({top:0}); return; }
+  const b = e.target.closest("[data-brand]"); if (b) { univ = ""; brand = b.dataset.brand; bsub = ""; query = ""; $("q").value = ""; renderGrid(); go("catalogue"); return; }
   const bs = e.target.closest("[data-bs]"); if (bs) { bsub = bs.dataset.bs; renderGrid(); return; }
-  if (e.target.closest("[data-c]")) { brand = ""; $("chips").hidden = false; }
+  if (e.target.closest("[data-c]")) { brand = ""; univ = ""; $("chips").hidden = false; }
   if (e.target.closest("#menu [data-brand]")) openMenu(false);
   const w = e.target.closest("[data-qw]"); if (w) { runQuery(w.dataset.qw); return; }
   if (e.target.closest("[data-qall]")) { runQuery($("q").value.trim()); return; }
