@@ -1565,7 +1565,7 @@ const UNIV = [
  ["cheveux","Cheveux","الشعر",["cheveux","aromazone"],"ch"],
  ["corps","Corps & bien-être","الجسم والصحة",["corps","mainspieds","vitamines","tisanes","dentaire"],"co"],
  ["parfums","Parfums & coffrets","العطور والكوفريات",["parfums","rituals"],"pa"],
- ["sacs","Mode","الموضة",["sacs","pyjamas","chaussures","accessoires"],"mo"],
+ ["sacs","Lingerie & pyjamas","اللانجري والبيجامات",["sacs","pyjamas","chaussures","accessoires"],"mo"],
  ["boxes","Cadeaux & maison","هدايا والدار",["boxes","maison"],"ca"]];
 const HIDE = new Set(["sacs"]);
 const hasCat = k => !HIDE.has(k) && P.some(p => p[1] === k);
@@ -1615,7 +1615,7 @@ function renderSearchGrid(){
 function renderTiles(){
   const ar = lang === "ar";
   $("tiles").innerHTML = UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
-    const LN = {visage:"visage",cheveux:"cheveux",corps:"corps",parfums:"parfums",sacs:"mode",boxes:"cadeaux"};
+    const LN = {visage:"visage",cheveux:"cheveux",corps:"corps",parfums:"parfums",sacs:"nuit",boxes:"cadeaux"};
     return `<button type="button" class="zone line" data-c="${cats[0]}" data-go><span class="z-img"><img src="hero/line_${LN[u[0]]}.svg" alt="" loading="lazy"></span><span class="z-txt"><b>${ar?u[2]:u[1]}</b><small>${cats.map(k => catLabel(CATS.find(c => c[0] === k))).join(" · ")}</small></span></button>`; }).join("");
   renderMenu();
 }
