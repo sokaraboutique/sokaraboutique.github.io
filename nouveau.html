@@ -330,16 +330,16 @@ html[lang="ar"] .topbar{letter-spacing:0;font-size:.8rem}
 html[lang="ar"] .sl-txt h2{text-transform:none;font-weight:700;line-height:1.25}
 .sl-txt h2 em{text-transform:none;font-style:italic;color:#E7C3B9}
 .sl-art{position:relative;height:100%;min-height:300px;display:grid;place-items:center}
-.sl-art img.scene{width:100%;max-width:620px;aspect-ratio:1200/750;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.32);display:block}
+.sl-art img.scene{width:auto;max-width:100%;max-height:420px;height:auto;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.32);display:block;margin-inline:auto}
 .sl-dots{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3}
 .sl-dots button{width:26px;height:3px;border:0;padding:0;background:rgba(239,225,206,.35);cursor:pointer}
 .sl-dots button[aria-pressed="true"]{background:var(--cream)}
 @media (max-width:760px){
  .slides,.sl-in{min-height:0;height:auto}
- .slides{height:470px}
- .sl-in{grid-template-columns:1fr;height:470px;align-content:start;padding-top:20px;gap:6px}
+ .slides{height:520px}
+ .sl-in{grid-template-columns:1fr;height:520px;align-content:start;padding-top:20px;gap:6px}
  .sl-art{order:-1;min-height:0}
- .sl-art{height:auto;padding-top:4px} .sl-art img.scene{width:100%}
+ .sl-art{height:270px;padding-top:4px} .sl-art img.scene{max-height:260px}
  .sl-txt{text-align:center;padding-top:8px}
  .sl-txt h2{font-size:2.3rem;margin-bottom:18px}
 }
@@ -563,6 +563,8 @@ html[lang="ar"] .bc-txt em{letter-spacing:0;font-size:.78rem}
 @media (max-width:640px){.bcard-box{flex-direction:column}.bcard-box .bc-img{flex:none;width:100%}.bcard-box .bc-txt b{font-size:1.5rem}.bc-txt b{font-size:1.1rem}.bc-txt small{font-size:.68rem}}
 @media (min-width:901px){.brands{grid-template-columns:repeat(3,1fr)}}
 .sl-art img.scene{background:#fff}
+
+.bcard .bc-img img[src*="u_dm"],.bcard .bc-img img[src*="u_primark"]{object-fit:contain;background:#fff}
 </style>
 </head>
 <body>
@@ -1561,11 +1563,11 @@ function renderTiles(){
 }
 let slide = 0, slTimer;
 function renderHome(){
-  const S = [["kskin","sl1","hero/s_kskin.webp"],["balea","sl2","hero/s_dm.webp"],["primark","sl3","hero/s_primark.webp"]];
+  const S = [["kskin","sl1","hero/u_kskin.webp"],["balea","sl2","hero/u_dm.webp"],["primark","sl3","hero/u_primark.webp"]];
   $("slides").innerHTML = S.map((x,i) => `<div class="slide${i===slide?" on":""}"><div class="wrap sl-in"><div class="sl-txt"><p class="kicker">${t(x[1]+"_e")}</p><h2>${t(x[1]+"_h")}</h2><button type="button" class="btn btn-light" data-brand="${x[0]}">${t(x[1]+"_b")} <span class="flip">→</span></button></div><div class="sl-art"><img class="scene" src="${x[2]}" alt="" ${i===0?'fetchpriority="high"':'loading="lazy"'}></div></div></div>`).join("");
   $("dots").innerHTML = S.map((_,i) => `<button type="button" data-dot="${i}" aria-label="Slide ${i+1}" aria-pressed="${i===slide}"></button>`).join("");
   const ar = lang === "ar";
-  const COL = {kskin:"c_kskin",box:"c_box",balea:"c_dm",primark:"c_primark",rituals:"c_rituals",az:"c_az",vit:"c_vit"};
+  const COL = {kskin:"u_kskin2",box:"c_box",balea:"u_dm",primark:"u_primark",rituals:"c_rituals",az:"c_az",vit:"c_vit"};
   $("brands").innerHTML = BR.map(b => { const list = P.filter(p => !HIDE.has(p[1]) && b[5](p)); if (!list.length) return "";
     return `<button type="button" class="bcard${b[0]==="box"?" bcard-box":""}" data-brand="${b[0]}"><span class="bc-img"><img src="hero/${COL[b[0]]}.webp" alt="" loading="lazy"></span><span class="bc-txt"><b>${ar?b[2]:b[1]}</b><small>${ar?b[4]:b[3]}</small><em>${list.length} ${t("items")} →</em></span></button>`; }).join("");
   $("q").placeholder = t("q_ph"); $("waFloat").href = wa(t("wa_hi"));
