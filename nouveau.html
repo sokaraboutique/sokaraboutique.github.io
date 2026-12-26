@@ -652,6 +652,46 @@ html[dir="rtl"] .marquee .track{animation-name:mqr}
 
 .tt-img{position:relative}
 .tt-badge{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--wine);color:#F7EDE6;font-size:.5rem;letter-spacing:.16em;padding:3px 6px;font-weight:600;white-space:nowrap}
+
+/* ===== Diagnostic ===== */
+.rq{max-width:640px;margin:0 auto}
+.rq-h{font-size:clamp(1.9rem,5vw,2.6rem);margin:8px 0 10px}.rq-h em{color:var(--gold);font-style:italic}
+.rq-lead{color:var(--muted);margin-bottom:18px}
+.rq-start{display:grid;gap:14px}@media(min-width:700px){.rq-start{grid-template-columns:1fr 1fr}}
+.rq-big{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;height:250px;cursor:pointer;text-align:start}
+.rq-big img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.rq-big:hover img{transform:scale(1.04)}
+.rq-big span{position:absolute;inset:auto 0 0 0;padding:16px 18px;background:linear-gradient(transparent,rgba(28,11,18,.78));color:#fff;font-family:var(--display);font-size:1.6rem}
+.rq-big small{display:block;font-family:var(--sans,inherit);font-size:.8rem;opacity:.9;margin-top:2px}
+.rq-back{border:0;background:none;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;cursor:pointer;padding:0;margin-bottom:14px}
+.rq-bar{height:4px;background:#EADBD2;border-radius:4px;margin:6px 0 18px}.rq-bar i{display:block;height:100%;background:var(--wine);border-radius:4px;transition:width .3s}
+.rq-q{font-size:clamp(1.4rem,4vw,1.8rem);line-height:1.25;margin:0 0 6px}.rq-hint{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.rq-img{height:220px;border-radius:16px;overflow:hidden;margin:6px 0 14px}.rq-img img{width:100%;height:100%;object-fit:cover}
+.rq-opts{display:grid;gap:9px}
+.rq-o{border:1px solid #E2CFC5;background:#fff;border-radius:12px;padding:14px 16px;text-align:start;cursor:pointer;font:inherit;color:var(--ink)}
+.rq-o b{display:block;font-weight:600}.rq-o small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.rq-o[aria-pressed="true"],.rq-t[aria-pressed="true"]{border:2px solid var(--wine);background:#FBF0EE}
+.rq-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}@media(min-width:700px){.rq-grid{grid-template-columns:repeat(3,1fr)}}
+.rq-t{position:relative;border:1px solid #E2CFC5;background:#fff;border-radius:12px;overflow:hidden;padding:0;cursor:pointer;text-align:start;font:inherit;color:var(--ink)}
+.rq-t img{width:100%;height:96px;object-fit:cover;display:block}.rq-t b{display:block;font-size:.84rem;padding:8px 10px 9px;line-height:1.2}
+.rq-t[aria-pressed="true"]::after{content:"✓";position:absolute;top:7px;inset-inline-end:7px;width:22px;height:22px;border-radius:50%;background:var(--wine);color:#fff;font-size:.8rem;display:grid;place-items:center}
+.rq-next{width:100%;margin-top:14px}.rq-next[disabled]{opacity:.4;pointer-events:none}
+.rq-res{background:linear-gradient(160deg,#F3E1D8,#EFE1CE);padding:18px;border-radius:16px;margin-bottom:12px}
+.rq-res h2{font-size:1.7rem;margin:4px 0 6px}.rq-res p{color:var(--muted);font-size:.92rem}
+.rq-tags span{display:inline-block;font-size:.72rem;background:#fff;color:var(--wine);padding:4px 10px;border-radius:20px;margin:8px 6px 0 0}
+.rq-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #EEE2DA}
+.rq-row img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px;flex:none}
+.rq-n{flex:1;font-size:.9rem;line-height:1.3}.rq-n small{display:block;color:var(--gold);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.rq-p{font-weight:700;font-size:.9rem;white-space:nowrap}
+.rq-tot{display:flex;justify-content:space-between;font-weight:700;margin:14px 0 4px;font-size:1.05rem}
+.rq-add,.rq-wa{width:100%;margin-top:10px;justify-content:center}
+.rq-again{display:block;margin:16px auto 0;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem}
+.rq-band{background:var(--blush)}
+.rq-band-in{display:grid;gap:18px;align-items:center}@media(min-width:800px){.rq-band-in{grid-template-columns:1.1fr 1fr}}
+.rq-band h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:6px 0 8px}.rq-band p{color:var(--muted)}
+.rq-band-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rq-mini{position:relative;display:block;border-radius:16px;overflow:hidden;height:190px;border:0}
+.rq-mini img{width:100%;height:100%;object-fit:cover}
+.rq-mini span{position:absolute;inset:auto 0 0 0;padding:12px 14px;background:linear-gradient(transparent,rgba(28,11,18,.75));color:#fff;font-family:var(--display);font-size:1.25rem}
 </style>
 </head>
 <body>
@@ -703,6 +743,13 @@ html[dir="rtl"] .marquee .track{animation-name:mqr}
       </div>
     </section>
 
+    <section class="sec rq-band">
+      <div class="wrap rq-band-in">
+        <div><p class="kicker" data-i="rqb_k"></p><h2 data-i="rqb_h"></h2><p data-i="rqb_p"></p></div>
+        <div class="rq-band-cards"><a href="#/routine/peau" class="rq-mini"><img src="hero/z_visage.webp" alt=""><span data-i="rqb_peau"></span></a><a href="#/routine/cheveux" class="rq-mini"><img src="hero/z_cheveux.webp" alt=""><span data-i="rqb_hair"></span></a></div>
+      </div>
+    </section>
+
     <section class="sec sec-tint">
       <div class="wrap">
         <div class="sec-h"><div><p class="kicker">SOKARA</p><h2 data-i="new_h"></h2></div><a class="more" href="#/catalogue" data-i="see_all"></a></div>
@@ -749,6 +796,10 @@ html[dir="rtl"] .marquee .track{animation-name:mqr}
       <div id="ugroups" hidden></div>
       <div id="extra"></div>
     </div>
+  </section>
+
+  <section id="routine" data-view="routine" hidden>
+    <div class="wrap page"><div class="rq" id="rq"></div></div>
   </section>
 
   <section id="demande" data-view="demande" hidden>
@@ -1293,6 +1344,8 @@ const T = {
  ct_intro:["Une question sur une commande ou un produit ? Écrivez-nous ici, votre message arrive directement sur notre WhatsApp. Ou sur Instagram : @sokara.boutique","عندك سؤال على شي طلبية ولا منتوج؟ كتبي لينا هنا والميساج كيوصلنا نيشان فالواتساب. ولا فالإنستغرام: @sokara.boutique"],
  ct_name:["Nom","الاسم"], ct_phone:["Téléphone","رقم الهاتف"], ct_msg:["Votre message","الرسالة ديالك"], ct_send:["Envoyer sur WhatsApp","صيفطي فالواتساب"],
  u_ind:["Vos essentiels","الأساسيات"], u_all:["Tout voir","شوفي كلشي"],
+ rqb_k:["Diagnostic SOKARA","تشخيص SOKARA"], rqb_h:["Votre routine en 1 minute","الروتين ديالك فدقيقة"], rqb_p:["Quelques questions sur votre peau ou vos cheveux, et on vous propose la routine qui vous va, avec nos produits.","شي أسئلة على البشرة ولا الشعر، ونقترحو عليك الروتين اللي مناسب ليك بالمنتوجات ديالنا."],
+ rqb_peau:["Ma peau →","البشرة ديالي ←"], rqb_hair:["Mes cheveux →","الشعر ديالي ←"], m_rq:["Ma routine SOKARA","الروتين ديالي"],
  need:["Ajoutez au moins un produit.","زيدي منتوج واحد على الأقل."]
 };
 
@@ -1743,7 +1796,7 @@ function autoSlide(){ clearInterval(slTimer); if (matchMedia("(prefers-reduced-m
 function renderMenu(){
   const ar = lang === "ar";
   const link = n => `<a href="${n[0]}">${t(n[1])}<span class="flip">›</span></a>`;
-  $("mBody").innerHTML = [["#/","m_home"],["#/catalogue","m_new"]].map(link).join("") +
+  $("mBody").innerHTML = [["#/","m_home"],["#/routine","m_rq"],["#/catalogue","m_new"]].map(link).join("") +
     UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
       return `<details><summary>${ar?u[2]:u[1]}</summary>${cats.map(k => { const c = CATS.find(x => x[0] === k); return `<button type="button" data-c="${k}" data-go>${catLabel(c)}<span>${P.filter(p => p[1] === k).length}</span></button>`; }).join("")}</details>`; }).join("") +
     `<details class="m-brands" open><summary>${t("m_brands")}</summary><div class="m-logos">${(window._brs||[]).map(b => window._brandTile(b)).join("")}</div></details>` +
@@ -1768,6 +1821,7 @@ function route(){
   if (/^#\/catalogue/.test(h) || h === "#catalogue") v = "catalogue";
   else if (/demande/.test(h)) v = "demande";
   else if (/fidelite/.test(h)) v = "fidelite";
+  else if (/routine/.test(h)) { v = "routine"; const m = h.match(/routine\/(peau|cheveux)/); if (m && rq.mode !== m[1]) rq = {mode:m[1], i:0, ans:{}}; else if (!m && rq.i === 0) rq.mode = ""; renderQuiz(); }
   else if (/contact|livraison/.test(h)) v = "contact";
   document.querySelectorAll("[data-view]").forEach(el => el.hidden = el.dataset.view !== v);
   openMenu(false); openSearch(false);
@@ -1824,6 +1878,159 @@ $("ctForm").addEventListener("submit", e => { e.preventDefault();
   }
   requestAnimationFrame(tick);
 })();
+
+/* ===== Diagnostic SOKARA : quiz peau / cheveux -> routine ===== */
+const QI = "hero/q/";
+const L2 = (fr, ar) => lang === "ar" ? ar : fr;
+const QZ = {
+ peau: [
+  {id:"wash", q:["Une heure après avoir lavé votre visage (sans crème), il est…","ساعة من بعد ما كتغسلي وجهك (بلا كريم)، كيف كيكون؟"], hint:["Choisissez ce qui vous ressemble le plus.","ختاري اللي كيشبه ليك كثر."],
+   o:[["sec","Tiraillé, il me gratte","مزيّر وكينغزني","La peau tire, parfois des petites peaux","الجلدة كتزيّر، وشي مرات كتقشر"],["mixte","Brillant sur le front et le nez","كيلمع فالجبهة والنيف","Les joues restent normales","والخدود عاديين"],["gras","Brillant partout","كيلمع فكلشي","Front, nez, joues et menton","الجبهة، النيف، الخدود والدقن"],["normal","Confortable","مرتاح","Ni sec, ni gras","لا ناشف لا مدهن"],["sens","Rouge ou ça picote","كيحمار ولا كينغزني","Ma peau réagit vite","البشرة ديالي كتقلق بالزربة"]]},
+  {id:"midi", q:["En fin de journée, sans maquillage, votre visage…","فالعشية، بلا ماكياج، وجهك…"], img:"tzone",
+   o:[["gras","Brille beaucoup, je dois l'essuyer","كيلمع بزاف وخاصني نمسحو"],["mixte","Brille seulement au milieu (front, nez, menton)","كيلمع غير فالوسط (الجبهة، النيف، الدقن)"],["sec","Est terne, avec des petites peaux","مطفي وفيه جليدات"],["normal","Est comme le matin","بحال الصباح"]]},
+  {id:"pores", q:["Vos pores sont…","المسام ديالك…"], img:"pores",
+   o:[["gras","Très visibles sur tout le visage","باينين بزاف فالوجه كامل"],["mixte","Visibles surtout sur le nez","باينين غير فالنيف"],["fin","Petits, presque invisibles","صغار، ما كيبانوش"]]},
+  {id:"acne", q:["Avez-vous des boutons ou des points noirs ?","واش كيطلعو ليك الحبوب ولا النقط الكحلة؟"], hint:["Front, menton, joues…","الجبهة، الدقن، الخدود…"], img:"acne2",
+   o:[["0","Jamais ou presque","تقريبا عمرهم"],["1","Parfois (règles, stress)","مرة مرة (العادة، الستريس)"],["2","Souvent","غالبا"],["3","Tout le temps","ديما"]]},
+  {id:"sens", q:["Votre peau rougit, picote ou gratte (nouveaux produits, soleil, froid) ?","واش بشرتك كتحمار، كتنغزك ولا كتحكّك (منتوج جديد، الشمس، البرد)؟"], img:"rougeurs",
+   o:[["2","Souvent","غالبا"],["1","Parfois","مرة مرة"],["0","Jamais","عمرها"]]},
+  {id:"concern", multi:2, q:["Qu'est-ce qui vous dérange le plus ?","شنو اللي كيقلقك كثر؟"], hint:["Jusqu'à 2 choix","حتى لجوج اختيارات"],
+   o:[["boutons","Boutons","الحبوب"],["souspeau","Petits boutons sous la peau","حبوب صغار تحت الجلدة"],["pointsnoirs","Points noirs","النقط الكحلة"],["taches","Taches & marques","البقع والآثار"],["rides","Rides & ridules","التجاعيد"],["cernes","Cernes & poches","السواد والنفخة تحت العين"],["rougeurs","Rougeurs","الحمورية"],["pele","Peau qui pèle","البشرة كتقشر"],["pores","Pores dilatés","المسام الكبار"],["levres","Lèvres sèches","الشفايف ناشفين"]],
+   img:{boutons:"boutons",souspeau:"souspeau",pointsnoirs:"pointsnoirs",taches:"taches",rides:"rides",cernes:"poches",rougeurs:"rougeurs",pele:"pele",pores:"pores",levres:"levres"}},
+  {id:"age", q:["Votre âge ?","شحال فعمرك؟"], o:[["a","Moins de 25 ans","قل من 25 عام"],["b","25 – 35 ans","25 – 35 عام"],["c","Plus de 35 ans","كثر من 35 عام"]]},
+  {id:"budget", q:["Votre budget routine ?","شحال بغيتي تخلصي فالروتين؟"], o:[["eco","Économique","اقتصادي","Petits prix, surtout Balea","أثمنة صغار، غالبا Balea"],["mid","Équilibré","متوازن","Balea + coréen","Balea + كوري"],["prem","Premium","پريميوم","Le meilleur du coréen","أحسن الكوري"]]}
+ ],
+ cheveux: [
+  {id:"type", q:["Vos cheveux sont…","الشعر ديالك…"], o:[["lisse","Lisses","سبيبي (lisse)"],["ondule","Ondulés","مموج"],["boucle","Bouclés","كيرلي (bouclé)"],["crepu","Crépus","مكرد (crépu)"]]},
+  {id:"scalp", q:["Votre cuir chevelu…","فروة الراس ديالك…"], o:[["gras","Graisse vite (2 jours après le lavage)","كتدهن بالزربة (يومين من بعد الغسيل)"],["normal","Normal","عادية"],["sec","Sec, il gratte","ناشفة وكتحكّك"]]},
+  {id:"pb", multi:2, q:["Votre problème principal ?","شنو المشكل الكبير؟"], hint:["Jusqu'à 2 choix","حتى لجوج اختيارات"],
+   o:[["pellicules","Pellicules","القشرة"],["chute","Chute de cheveux","طيحان الشعر"],["pointes","Pointes sèches & fourchues","الأطراف ناشفين ومقسومين"],["fins","Cheveux fins, sans volume","شعر رقيق بلا حجم"],["gras","Cuir chevelu gras, qui gratte","فروة دهنية وكتحكّك"],["frisottis","Frisottis, cheveux ternes","الشعر منفوش وبلا لمعان"]],
+   img:{pellicules:"pellicules",chute:"chute",pointes:"pointes",fins:"fins",gras:"gras",frisottis:"frisottis"}},
+  {id:"color", q:["Vos cheveux sont colorés, décolorés ou lissés ?","واش الشعر ديالك مصبوغ، ديكولوري ولا ليسي؟"], hint:["Coloration, mèches, balayage, lissage, kératine…","صباغة، ميش، بالاياج، ليساج، كيراتين…"], img:"deco",
+   o:[["color","Oui, colorés ou décolorés","إيه، مصبوغ ولا ديكولوري"],["liss","Oui, lissés (brushing, kératine)","إيه، ليسي (براشينغ، كيراتين)"],["nat","Non, naturels","لا، طبيعي"]]},
+  {id:"budget", q:["Votre budget routine ?","شحال بغيتي تخلصي فالروتين؟"], o:[["eco","Économique","اقتصادي","Produits Balea à petit prix","منتوجات Balea بثمن صغير"],["mid","Équilibré","متوازن","Soins + une huile Aroma-Zone","عناية + زيت Aroma-Zone"],["prem","Premium","پريميوم","Box complète + huiles Aroma-Zone","بوكس كاملة + زيوت Aroma-Zone"]]}
+ ]
+};
+let rq = {mode:"", i:0, ans:{}};
+const okP = id => byId[id] && !SOLD_OUT.has(id);
+const pick = (lists, used) => { for (const id of lists) if (okP(id) && !used.has(id)) { used.add(id); return id; } return null; };
+const keyOf = id => { const p = byId[id]; if (!p[7]) return id; let ix = p[7].findIndex(v => /100 ml/.test(v[0])); if (ix < 0) ix = 0; return id + "|" + ix; };
+const byBudget = (b, prem, mid, eco) => b === "prem" ? prem.concat(mid, eco) : b === "mid" ? mid.concat(prem, eco) : eco.concat(mid, prem);
+
+function skinResult(a){
+  const sc = {sec:0, gras:0, mixte:0, normal:0};
+  const w = a.wash; if (w === "sens") sc.sec += 1; else sc[w] += 2;
+  sc[a.midi] += 2;
+  if (a.pores === "gras") sc.gras += 1.5; else if (a.pores === "mixte") sc.mixte += 1.5; else { sc.sec += .5; sc.normal += .5; }
+  let type = ["mixte","gras","sec","normal"].reduce((m,k) => sc[k] > sc[m] ? k : m, "mixte");
+  const sens = a.sens === "2" || (a.sens === "1" && w === "sens");
+  const acne = +a.acne, c = a.concern || [], b = a.budget, young = a.age === "a";
+  const oily = type === "gras" || type === "mixte", used = new Set(), steps = [];
+  const main = c[0] || (acne >= 2 ? "boutons" : type === "sec" ? "pele" : oily ? "pores" : "taches");
+  // nettoyant
+  let cl = sens ? ["s6","ng4","kb12"] : oily ? byBudget(b,["kb2","kb1"],["kb12","ng6"],["ng1","ng6"]) : byBudget(b,["kb1","kb12"],["kb12","ng5"],["ng4","ng5"]);
+  if ((acne >= 2 || c.includes("boutons") || c.includes("souspeau")) && !sens) cl = (b === "prem" ? ["kb2"] : ["ng3"]).concat(cl);
+  steps.push(["clean", pick(cl, used)]);
+  // tonique
+  const to = sens ? ["tn3","kb10"] : oily ? byBudget(b,["kb7","k2"],["kb7"],["tn2","kb7"]) : type === "sec" ? byBudget(b,["k2","kb10"],["kb10"],["tn1","kb10"]) : byBudget(b,["k2"],["kb10"],["tn2"]);
+  steps.push(["tone", pick(to, used)]);
+  // sérum
+  const SR = {boutons:[["k4","kb17"],["kb17"],["kb17"]], souspeau:[["k4","kb17"],["kb17"],["kb17"]], pointsnoirs:[["kb17","kb18"],["kb17"],["cap4","kb17"]], pores:[["kb17","kb18"],["kb17"],["cap4","kb17"]],
+    taches:[["k1","kb17","kb18"],["kb17","kb18"],["cap5","kb10","kb17"]], rides:[["kb16","k3"],["kb8","kb16"],["cap3","cap2","kb8"]], cernes:[["kb16"],["kb8"],["cap3","kb8"]],
+    rougeurs:[["k2","kb10"],["kb10","k2"],["cap4","kb10"]], pele:[["k2","kb8"],["kb8","k2"],["cap4","s1"]], levres:[["k2"],["kb10"],["cap4"]]};
+  let sr = byBudget(b, ...SR[main]); if (young) sr = sr.filter(x => !["k3","cap2"].includes(x)); if (sens) sr = ["k2","kb10","cap4"].filter(x => sr.includes(x) || true).concat(sr);
+  steps.push(["serum", pick(sr, used)]);
+  // crème
+  const cr = (sens || c.includes("rougeurs")) ? byBudget(b,["k5"],["k5","kb9"],["kb9","k5"]) : type === "sec" ? byBudget(b,["k6","kb15"],["kb15","kb9"],["kb9"]) : oily ? byBudget(b,["kb14"],["kb9","kb14"],["kb9"]) : byBudget(b,["kb15"],["kb9"],["kb9"]);
+  steps.push(["cream", pick(cr, used)]);
+  // SPF
+  steps.push(["spf", pick(oily ? byBudget(b,["k8","k7"],["k8","kb11"],["kb11","k8"]) : byBudget(b,["k7","k8"],["k7","kb11"],["kb11","k7"]), used)]);
+  // bonus
+  const BN = {boutons:["s3","sm3"], souspeau:["sm3","im2","ng3"], pointsnoirs:["s4","sm5"], taches:["kb4b","mc3"], rides:["kb4e","sm4","mt5"], cernes:["ey1","ey2"], rougeurs:["kb4","sm6"], pele:["kb4d","sm1","mc5"], pores:["sm5","kb4c"], levres:["ml1","lb1"]};
+  (c.length ? c : [main]).forEach(k => steps.push(["bonus", pick(BN[k] || [], used)]));
+  const TT = {sec:["Peau sèche","بشرة ناشفة","Elle manque de gras : nettoyez en douceur et nourrissez bien.","ناقصاها الدهون: نقيها بشوية وغذيها مزيان."],
+    gras:["Peau grasse","بشرة دهنية","Elle produit trop de sébum : nettoyez bien et hydratez léger, sans graisser.","كتفرز الدهون بزاف: نقيها مزيان ورطبيها بشي حاجة خفيفة."],
+    mixte:["Peau mixte","بشرة مختلطة","Zone T qui brille, joues normales : nettoyez en douceur et hydratez sans graisser.","الوسط كيلمع والخدود عاديين: نقيها بشوية ورطبيها بلا ما تدهنيها."],
+    normal:["Peau normale","بشرة عادية","Bien équilibrée : gardez-la hydratée et protégée du soleil.","متوازنة: خليها مرطبة ومحمية من الشمس."]};
+  const lab = c.map(k => QZ.peau[5].o.find(o => o[0] === k)).filter(Boolean).map(o => L2(o[1], o[2]));
+  return {title: L2(TT[type][0], TT[type][1]) + (sens ? L2(" et sensible", " وحساسة") : ""), desc: L2(TT[type][2], TT[type][3]) + (sens ? L2(" Évitez les gommages forts et testez chaque nouveau produit.", " بعدي على التقشير القوي وجربي كل منتوج جديد قبل.") : ""),
+    tags: lab.map(x => L2("Priorité : ","الأولوية: ") + x).concat([L2("Budget : ","البودجي: ") + L2(...({eco:["économique","اقتصادي"],mid:["équilibré","متوازن"],prem:["premium","پريميوم"]})[b])]), steps};
+}
+function hairResult(a){
+  const pb = a.pb || [], b = a.budget, used = new Set(), steps = [];
+  const main = a.color === "color" ? "color" : pb[0] || (a.type === "boucle" || a.type === "crepu" ? "boucle" : "pointes");
+  const WASH = {color:[["hb8","hb4"],["ap4","hb8"],["hs4","ap1","ap4"]], chute:[["hb6"],["hb6"],["hs2","hb6"]], pointes:[["hb2","hb3"],["hm1","hb2"],["hs3","hm1"]],
+    frisottis:[["hb7"],["hs5","ap3"],["hs5","ap3"]], fins:[["hb5"],["hb5","hs1"],["hs1"]], gras:[["mh4"],["mh4"],["mh4"]], pellicules:[["mh4"],["mh4"],["mh4"]], boucle:[["hs3","ap2"],["hs3","ap2"],["hs3","ap2"]]};
+  let wl = byBudget(b, ...WASH[main]);
+  if (a.scalp === "sec" && (main === "gras" || main === "pellicules")) wl = ["hs2"].concat(wl);
+  if ((a.type === "boucle" || a.type === "crepu") && main !== "color" && main !== "chute") wl = ["hs3","ap2"].concat(wl);
+  const w1 = pick(wl, used); steps.push(["wash", w1]);
+  if (w1 && !/Box/.test(byId[w1][3])) { const pair = {hs3:"ap2", hs5:"ap3", hs4:"ap1", hs1:"ap3", hs2:"ap3", mh4:null, ap4:"ho4"}[w1]; if (pair) steps.push(["cond", pick([pair], used)]); }
+  const EX = {color:["ho4","hm2"], chute:["az2","az3","az9"], pointes:["ho1","hm1","az6"], frisottis:["ho2","ho3"], fins:["az10","ts1"], gras:["az4","ts1"], pellicules:["az4","az3"], boucle:["az7","ho1"]};
+  const extras = [main].concat(pb.filter(x => x !== main));
+  const nEx = b === "eco" ? 1 : b === "mid" ? 2 : 3;
+  for (const k of extras) for (const id of EX[k] || []) { if (steps.filter(s => s[0] === "care").length >= nEx) break; if (b === "eco" && /^az/.test(id) && id !== "az4") continue; const x = pick([id], used); if (x) steps.push(["care", x]); }
+  if (a.color === "liss" && !used.has("hm2")) steps.push(["care", pick(["hm2","ho1"], used)]);
+  const TT = {color:["Cheveux colorés à protéger","شعر مصبوغ خاصو الحماية","La couleur fragilise la fibre : réparez et gardez la brillance.","الصباغة كتضعف الشعرة: صلحيها وحافظي على اللمعان."],
+    chute:["Cheveux fragiles qui tombent","شعر ضعيف كيطيح","Renforcez la racine et massez le cuir chevelu avec une huile.","قوي الجذور ودلكي فروة الراس بالزيت."],
+    pointes:["Pointes sèches et abîmées","أطراف ناشفين ومعذبين","Nourrissez les longueurs et protégez de la chaleur.","غذي الطول وحميه من السشوار والفير."],
+    frisottis:["Cheveux ternes et frisés","شعر منفوش وبلا لمعان","Lissez la fibre et apportez de la brillance.","نعمي الشعرة وعطيها اللمعان."],
+    fins:["Cheveux fins sans volume","شعر رقيق بلا حجم","Des soins légers qui donnent du volume sans alourdir.","عناية خفيفة كتعطي الحجم بلا ما تثقل."],
+    gras:["Cuir chevelu gras","فروة راس دهنية","Purifiez sans agresser, et espacez les lavages.","نقي بلا ما تقلقي الفروة، وبعدي بين الغسلات."],
+    pellicules:["Cuir chevelu à apaiser","فروة راس خاصها الراحة","Un shampoing doux et un rinçage naturel pour assainir.","شامبو خفيف وريسنساج طبيعي باش تنقى."],
+    boucle:["Boucles à nourrir","كيرلي خاصو التغذية","Des soins riches sans silicone pour des boucles définies.","عناية غنية بلا سيليكون باش يبان الكيرلي."]};
+  const t2 = TT[main];
+  const tags = [QZ.cheveux[0].o.find(o => o[0] === a.type), QZ.cheveux[1].o.find(o => o[0] === a.scalp)].filter(Boolean).map(o => L2(o[1], o[2]));
+  return {title: L2(t2[0], t2[1]), desc: L2(t2[2], t2[3]), tags, steps};
+}
+const STEP_L = {clean:["Nettoyant · matin & soir","غسول · الصباح والليل"], tone:["Tonique · matin & soir","تونيك · الصباح والليل"], serum:["Sérum · matin & soir","سيروم · الصباح والليل"], cream:["Crème · matin & soir","كريم · الصباح والليل"],
+  spf:["SPF · le matin","واقي الشمس · الصباح"], bonus:["Bonus · 2× par semaine","زيادة · جوج مرات فالسيمانة"], wash:["Lavage","الغسيل"], cond:["Après-shampoing","بلسم"], care:["Soin","عناية"]};
+function renderQuiz(){
+  const el = $("rq"); if (!el) return;
+  const back = `<button type="button" class="rq-back" data-rq="back"><span class="flip">‹</span> ${L2("Retour","رجوع")}</button>`;
+  if (!rq.mode) {
+    el.innerHTML = `<p class="kicker">${L2("Diagnostic SOKARA · 1 minute","تشخيص SOKARA · دقيقة وحدة")}</p><h1 class="rq-h">${L2("On s'occupe de <em>quoi</em> aujourd'hui ?","على شنو <em>غادي</em> نهتمو اليوم؟")}</h1>
+      <p class="rq-lead">${L2("Répondez à quelques questions et recevez votre routine avec nos produits.","جاوبي على شي أسئلة وخدي الروتين ديالك بالمنتوجات ديالنا.")}</p>
+      <div class="rq-start"><button type="button" class="rq-big" data-rq="peau"><img src="hero/z_visage.webp" alt=""><span>${L2("Ma peau","البشرة ديالي")}<small>${L2("Type de peau · boutons · rides · taches","نوع البشرة · الحبوب · التجاعيد · البقع")}</small></span></button>
+      <button type="button" class="rq-big" data-rq="cheveux"><img src="hero/z_cheveux.webp" alt=""><span>${L2("Mes cheveux","الشعر ديالي")}<small>${L2("Chute · pellicules · pointes · volume","الطيحان · القشرة · الأطراف · الحجم")}</small></span></button></div>`;
+    return;
+  }
+  const Q = QZ[rq.mode];
+  if (rq.i < Q.length) {
+    const q = Q[rq.i], cur = rq.ans[q.id], sel = v => q.multi ? (cur || []).includes(v) : cur === v;
+    const head = q.img && typeof q.img === "string" ? `<div class="rq-img"><img src="${QI + q.img}.webp" alt=""></div>` : "";
+    const opts = q.multi
+      ? `<div class="rq-grid">${q.o.map(o => `<button type="button" class="rq-t" data-rv="${o[0]}" aria-pressed="${sel(o[0])}"><img src="${QI + q.img[o[0]]}.webp" alt="" loading="lazy"><b>${L2(o[1], o[2])}</b></button>`).join("")}</div>
+         <button type="button" class="btn btn-wine rq-next" data-rq="next" ${(cur||[]).length ? "" : "disabled"}>${L2("Continuer","كملي")} <span class="flip">→</span></button>`
+      : `<div class="rq-opts">${q.o.map(o => `<button type="button" class="rq-o" data-rv="${o[0]}" aria-pressed="${sel(o[0])}"><b>${L2(o[1], o[2])}</b>${o[3] ? `<small>${L2(o[3], o[4])}</small>` : ""}</button>`).join("")}</div>`;
+    el.innerHTML = `${back}<p class="kicker rq-step">${rq.mode === "peau" ? L2("Peau","البشرة") : L2("Cheveux","الشعر")} · ${L2("question","سؤال")} ${rq.i + 1} / ${Q.length}</p>
+      <div class="rq-bar"><i style="width:${(rq.i + 1) / Q.length * 100}%"></i></div><h2 class="rq-q">${L2(...q.q)}</h2>${q.hint ? `<p class="rq-hint">${L2(...q.hint)}</p>` : ""}${head}${opts}`;
+    return;
+  }
+  const r = rq.mode === "peau" ? skinResult(rq.ans) : hairResult(rq.ans);
+  const steps = r.steps.filter(s => s[1]); rq.keys = steps.map(s => keyOf(s[1]));
+  const total = rq.keys.reduce((t,k) => t + item(k).price, 0);
+  rq.msg = `${L2("Bonjour SOKARA 👋 Mon diagnostic","السلام SOKARA 👋 التشخيص ديالي")} : ${r.title}\n` + steps.map((s,i) => `• ${byId[s[1]][3]} (${item(rq.keys[i]).price} DH)`).join("\n") + `\n${L2("Pouvez-vous me conseiller ?","واش تقدري تنصحيني؟")}`;
+  el.innerHTML = `${back}<div class="rq-res"><p class="kicker">${L2("Votre résultat","النتيجة ديالك")}</p><h2>${r.title}</h2><p>${r.desc}</p><div class="rq-tags">${r.tags.map(x => `<span>${x}</span>`).join("")}</div></div>
+    <div class="rq-list">${steps.map((s,i) => { const p = byId[s[1]]; return `<div class="rq-row"><img src="${pImg(p) || ""}" alt="" loading="lazy"><div class="rq-n"><small>${L2(...STEP_L[s[0]])}</small>${p[3]}</div><span class="rq-p">${item(rq.keys[i]).price} DH</span></div>`; }).join("")}</div>
+    <div class="rq-tot"><span>${L2("Routine complète","الروتين كامل")}</span><span>${total} DH</span></div>
+    <button type="button" class="btn btn-wine rq-add" data-rq="add">${L2("Ajouter toute la routine","زيدي الروتين كامل للبانيي")}</button>
+    <a class="btn btn-o rq-wa" href="${wa(rq.msg)}" target="_blank" rel="noopener">${L2("Demander conseil sur WhatsApp","سولي SOKARA فالواتساب")}</a>
+    <button type="button" class="rq-again" data-rq="reset">${L2("Refaire le diagnostic","عاودي التشخيص")}</button>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-rq]"), v = e.target.closest("[data-rv]");
+  if (v && rq.mode) { const q = QZ[rq.mode][rq.i];
+    if (q.multi) { const a = rq.ans[q.id] = rq.ans[q.id] || [], x = v.dataset.rv; if (a.includes(x)) a.splice(a.indexOf(x), 1); else { a.push(x); if (a.length > q.multi) a.shift(); } renderQuiz(); }
+    else { rq.ans[q.id] = v.dataset.rv; renderQuiz(); setTimeout(() => { rq.i++; renderQuiz(); scrollTo({top:0}); }, 220); }
+    return; }
+  if (!b) return; const a = b.dataset.rq;
+  if (a === "peau" || a === "cheveux") { rq = {mode:a, i:0, ans:{}}; renderQuiz(); scrollTo({top:0}); }
+  else if (a === "next") { rq.i++; renderQuiz(); scrollTo({top:0}); }
+  else if (a === "back") { if (rq.i > 0) rq.i--; else rq.mode = ""; renderQuiz(); scrollTo({top:0}); }
+  else if (a === "reset") { rq = {mode:"", i:0, ans:{}}; renderQuiz(); scrollTo({top:0}); }
+  else if (a === "add") { (rq.keys || []).forEach(k => cart[k] = (cart[k]||0) + 1); save(); renderGrid(); toast(t("toast")); openCart(true); }
+});
 
 applyLang();
 route();
