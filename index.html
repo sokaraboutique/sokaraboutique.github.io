@@ -721,6 +721,21 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
 .cl-form .btn{background:#1F8A4C;border-color:#1F8A4C;justify-content:center}
 .cl-note{font-size:.75rem;color:var(--muted);text-align:center}
 .cl-done{margin-top:18px;background:#E9F3EC;color:#1F6B3E;padding:12px 14px;border-radius:12px;font-size:.9rem}
+
+/* Carte membre Club SOKARA (style carte imprimée) */
+.card-fid{background:radial-gradient(130% 140% at 25% 15%,#7C2139,#561226)!important;border-radius:10px!important;position:relative;padding:26px 24px!important;box-shadow:0 18px 40px -18px rgba(86,18,38,.55)}
+.card-fid::before{content:"";position:absolute;inset:9px;border:1px solid rgba(216,185,148,.55);border-radius:4px;pointer-events:none}
+.cm-top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.cm-k{font-size:.66rem;letter-spacing:.32em;color:#D8B994;font-weight:500}
+.cm-m{width:34px;height:34px;border:1px solid #D8B994;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-style:italic;color:#D8B994;font-size:1.1rem}
+.cm-h{font-family:var(--display);font-weight:400;font-size:2.7rem;line-height:.95;color:#F3E6D8;position:relative}
+.cm-h em{display:block;font-style:italic;color:#D8B994}
+.card-fid .stamps span{border:1px solid rgba(216,185,148,.6)!important;background:transparent!important;color:#EBD7C2!important}
+.card-fid .stamps span.gift{background:rgba(216,185,148,.18)!important;color:#D8B994!important}
+.card-fid .stamps span.on{background:#D8B994!important;color:#561226!important;border-color:#D8B994!important}
+.card-fid .stamps span.on::after{background:#F3E6D8;color:#561226}
+.card-fid .fid-st{color:#EBD7C2!important;position:relative}
+.card-fid input{background:#FBF7F2!important;border-radius:6px}
 </style>
 </head>
 <body>
@@ -872,7 +887,7 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
       <a class="backlink" href="#/"><span class="flip">‹</span> <span data-i="back"></span></a>
       <div class="loyal">
         <div class="card-fid">
-          <div class="top"><img src="img2/logo.webp" alt=""><div><b>SOKARA</b><div style="opacity:.8;font-size:.85rem" data-i="fid_card"></div></div></div>
+          <div class="cm-top"><span class="cm-k">CARTE MEMBRE</span><span class="cm-m">S</span></div><div class="cm-h">Club<em>Sokara</em></div>
           <div class="stamps" id="stamps" aria-hidden="true">
             <span>1</span><span>2</span><span>3</span><span>4</span><span class="gift" data-i="gift"></span>
             <span>6</span><span>7</span><span>8</span><span>9</span><span class="gift">-10%</span>
@@ -1419,7 +1434,7 @@ const T = {
  rqb_ph:["✦ Conseils conçus par une docteur en pharmacie","✦ نصائح من إعداد دكتورة في الصيدلة"],
  cl_h:["Bienvenue dans le club","مرحبًا بكِ في النادي"], cl_lead:["Suivez vos points à chaque commande, gagnez des cadeaux et recevez nos nouveautés en premier.","تابعي نقاطك مع كل طلب، واربحي هدايا، وتوصّلي بجديدنا أولًا."],
  cr1:["1 commande = 1 point, ajouté sur votre carte.","كل طلب = نقطة واحدة تُضاف إلى بطاقتك."], cr2:["5 points : un cadeau offert dans votre colis.","5 نقاط: هدية مجانية في طردك."], cr3:["10 points : −10 % avec le code SOKARA10.","10 نقاط: خصم 10% بالرمز SOKARA10."],
- cr4:["Nos nouveautés et offres en avant-première sur WhatsApp.","جديدنا وعروضنا قبل الجميع على واتساب."], cr5:["Le jour de votre anniversaire : un bon cadeau… et bien plus encore !","في يوم عيد ميلادك: قسيمة هدية… والقادم أجمل!"],
+ cr4:["Nos nouveautés et offres en avant-première sur WhatsApp.","جديدنا وعروضنا قبل الجميع على واتساب."], cr5:["Vous recevrez un bon d'achat pour votre anniversaire.","ستحصلين على قسيمة شراء في عيد ميلادك."],
  cl_join:["Je m'inscris","سجّلي الآن"], cl_name:["Prénom","الاسم"], cl_tel:["Téléphone WhatsApp","رقم واتساب"], cl_day:["Anniversaire · jour","عيد الميلاد · اليوم"], cl_month:["Mois","الشهر"], cl_city:["Ville","المدينة"],
  cl_ok:["Je veux recevoir les nouveautés et les offres SOKARA sur WhatsApp","أريد أن أتوصّل بجديد وعروض SOKARA على واتساب"], cl_send:["Rejoindre le club sur WhatsApp","انضمي إلى النادي عبر واتساب"],
  cl_priv:["Vos données servent uniquement à votre carte et à vos avantages. Désinscription à tout moment.","تُستعمل بياناتك فقط لبطاقتك ومزاياك، ويمكنك إلغاء الاشتراك في أي وقت."],
