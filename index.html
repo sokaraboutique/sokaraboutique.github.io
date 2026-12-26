@@ -1925,11 +1925,22 @@ function route(){
   else if (/apropos/.test(h)) v = "apropos";
   document.querySelectorAll("[data-view]").forEach(el => el.hidden = el.dataset.view !== v);
   openMenu(false); openSearch(false);
+  const back = navKey();
   if (h === "#blackfriday" || h === "#bf-grid") { setTimeout(() => { const el = $("bf-grid"); if (el && !$("blackfriday").hidden) el.scrollIntoView(); }, 60); return; }
-  toTop();
+  if (back != null) toY(back); else toTop();
   if (v === "catalogue") requestAnimationFrame(() => { const ch = $("chips"), a = ch.querySelector('.chip[aria-pressed="true"]'); if (a) { const r = a.getBoundingClientRect(), c = ch.getBoundingClientRect(); ch.scrollBy({left: (r.left + r.width/2) - (c.left + c.width/2)}); } });
 }
 addEventListener("hashchange", route);
+/* Retour en arrière : revenir à la même position sur la page précédente */
+try { history.scrollRestoration = "manual"; } catch {}
+let POS = {}, curKey = null;
+try { POS = JSON.parse(sessionStorage.getItem("sk_pos") || "{}"); } catch {}
+function newKey(){ const k = Date.now().toString(36) + Math.random().toString(36).slice(2,6); try { history.replaceState({...(history.state||{}), k}, ""); } catch {} return k; }
+function navKey(){ const st = history.state; if (st && st.k) { curKey = st.k; return POS[st.k] != null ? POS[st.k] : null; } curKey = newKey(); return null; }
+function toY(y){ const z = () => window.scrollTo(0, y); z(); requestAnimationFrame(z); setTimeout(z, 80); setTimeout(z, 300); setTimeout(z, 700); }
+let posT = 0;
+addEventListener("scroll", () => { if (!curKey) return; POS[curKey] = window.scrollY; clearTimeout(posT); posT = setTimeout(() => { try { sessionStorage.setItem("sk_pos", JSON.stringify(POS)); } catch {} }, 200); }, {passive: true});
+if (!(history.state && history.state.k)) curKey = newKey(); else curKey = history.state.k;
 document.addEventListener("click", e => {
   const d = e.target.closest("[data-dot]"); if (d) { showSlide(+d.dataset.dot); autoSlide(); return; }
   const uv = e.target.closest("[data-univ]"); if (uv) { univ = uv.dataset.univ; utype = ""; brand = ""; query = ""; $("q").value = ""; renderGrid(); go("catalogue"); return; }
