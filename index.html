@@ -766,7 +766,7 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
 
     <section class="sec sec-tint">
       <div class="wrap">
-        <div class="sec-h"><div><p class="kicker">SOKARA</p><h2 data-i="new_h"></h2></div><a class="more" href="#/catalogue" data-i="see_all"></a></div>
+        <div class="sec-h"><div><p class="kicker">SOKARA</p><h2 data-i="new_h"></h2></div><a class="more" href="#/nouveautes" data-i="see_all"></a></div>
         <div class="rail-wrap"><button class="arrow prev" type="button" id="railPrev" aria-label="Précédent"><span class="flip">‹</span></button><div class="rail" id="rail"></div><button class="arrow next" type="button" id="railNext" aria-label="Suivant"><span class="flip">›</span></button></div>
       </div>
     </section>
@@ -1457,6 +1457,7 @@ function cardHTML(p){
 function renderGrid(){
   const UG = document.getElementById("ugroups"), UTp = document.getElementById("utypes"); if (UG) { UG.hidden = true; UG.innerHTML = ""; UTp.hidden = true; }
   document.getElementById("grid").hidden = false;
+  if (typeof newOnly !== "undefined" && newOnly) { renderNewGrid(); return; }
   if (typeof univ !== "undefined" && univ && !query.trim()) { renderUnivGrid(); document.getElementById("grid").hidden = true; return; }
   if (typeof brand !== "undefined" && brand && !query.trim()) { renderBrandGrid(); if (document.getElementById("ugroups").hidden) document.getElementById("grid").hidden = false; return; }
   if (query.trim()) { renderSearchGrid(); return; }
@@ -1804,7 +1805,7 @@ function autoSlide(){ clearInterval(slTimer); if (matchMedia("(prefers-reduced-m
 function renderMenu(){
   const ar = lang === "ar";
   const link = n => `<a href="${n[0]}">${t(n[1])}<span class="flip">›</span></a>`;
-  $("mBody").innerHTML = [["#/","m_home"],["#/routine","m_rq"],["#/catalogue","m_new"]].map(link).join("") +
+  $("mBody").innerHTML = [["#/","m_home"],["#/routine","m_rq"],["#/nouveautes","m_new"]].map(link).join("") +
     UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
       return `<details><summary>${ar?u[2]:u[1]}</summary>${cats.map(k => { const c = CATS.find(x => x[0] === k); return `<button type="button" data-c="${k}" data-go>${catLabel(c)}<span>${P.filter(p => p[1] === k).length}</span></button>`; }).join("")}</details>`; }).join("") +
     `<details class="m-brands" open><summary>${t("m_brands")}</summary><div class="m-logos">${(window._brs||[]).map(b => window._brandTile(b)).join("")}</div></details>` +
@@ -1826,7 +1827,9 @@ function go(v){ const h = "#/" + v; if (location.hash === h) route(); else locat
 function route(){
   const h = location.hash;
   let v = "home";
-  if (/^#\/catalogue/.test(h) || h === "#catalogue") v = "catalogue";
+  newOnly = /nouveautes/.test(h);
+  if (/^#\/catalogue/.test(h) || h === "#catalogue" || newOnly) v = "catalogue";
+  if (newOnly) { univ = ""; brand = ""; query = ""; renderGrid(); }
   else if (/demande/.test(h)) v = "demande";
   else if (/fidelite/.test(h)) v = "fidelite";
   else if (/routine/.test(h)) { v = "routine"; quizRoute(h); }
@@ -1892,6 +1895,15 @@ bfAll = true;
 const _renderBF = renderBF;
 renderBF = function(){ _renderBF(); const g = $("bfGrid"); if (!g || $("blackfriday").hidden) return; const m = $("bfMore"); if (m) m.hidden = true;
   g.innerHTML += g.innerHTML.replace(/<(a|button) /g, '<$1 tabindex="-1" ').replace(/<article /g, '<article aria-hidden="true" '); };
+
+/* Nouveautés : page dédiée */
+let newOnly = false;
+function renderNewGrid(){
+  const list = NEW_IN.filter(id => byId[id]).map(id => byId[id]).sort((a,b) => SOLD_OUT.has(a[0]) - SOLD_OUT.has(b[0]));
+  $("chips").hidden = true; $("subchips").hidden = true;
+  $("catName").textContent = t("new_h"); $("catCount").textContent = list.length + " " + t("items");
+  $("grid").innerHTML = list.map(cardHTML).join(""); $("extra").innerHTML = "";
+}
 
 /* ===== Diagnostic SOKARA : quiz peau / cheveux -> routine ===== */
 const QI = "hero/q/";
