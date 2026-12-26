@@ -1292,7 +1292,7 @@ const T = {
  f_shop:["Boutique","المتجر"], f_help:["Aide","المساعدة"], f_follow:["Suivez-nous","تابعينا"],
  ct_intro:["Une question sur une commande ou un produit ? Écrivez-nous ici, votre message arrive directement sur notre WhatsApp. Ou sur Instagram : @sokara.boutique","عندك سؤال على شي طلبية ولا منتوج؟ كتبي لينا هنا والميساج كيوصلنا نيشان فالواتساب. ولا فالإنستغرام: @sokara.boutique"],
  ct_name:["Nom","الاسم"], ct_phone:["Téléphone","رقم الهاتف"], ct_msg:["Votre message","الرسالة ديالك"], ct_send:["Envoyer sur WhatsApp","صيفطي فالواتساب"],
- u_ind:["Les indispensables","الأساسيات"], u_all:["Tout voir","شوفي كلشي"],
+ u_ind:["Vos essentiels","الأساسيات"], u_all:["Tout voir","شوفي كلشي"],
  need:["Ajoutez au moins un produit.","زيدي منتوج واحد على الأقل."]
 };
 
@@ -1681,9 +1681,10 @@ function renderTypeRail(groups, sel, title, count){
   $("catCount").textContent = (sel ? sel[1].length : count) + " " + t("items");
   $("grid").innerHTML = ""; $("extra").innerHTML = "";
   $("utypes").innerHTML = `<h2>${t("u_ind")}</h2>` + (groups.length > 3
-    ? `<div class="marquee tmq" dir="ltr"><div class="track">${tiles}${tiles.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div></div>`
+    ? `<div class="marquee tmq${sel ? " stopped" : ""}" dir="ltr"><div class="track">${tiles}${tiles.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div></div>`
     : `<div class="types-static">${tiles}</div>`) + (sel ? `<button type="button" class="ut-all" data-ut="">${t("u_all")}</button>` : "");
   $("utypes").hidden = false;
+  if (sel) requestAnimationFrame(() => { const mq = $("utypes").querySelector(".marquee"), a = mq && mq.querySelector('.type-t[aria-pressed="true"]'); if (a) mq.scrollLeft = a.offsetLeft - (mq.clientWidth - a.offsetWidth) / 2; });
   const so = l => l.slice().sort((a,b) => SOLD_OUT.has(a[0]) - SOLD_OUT.has(b[0]));
   $("ugroups").innerHTML = (sel ? [sel] : groups).map(g => `<section class="ugroup"><h3>${tl(g)}<span>${g[1].length}</span></h3><div class="grid">${so(g[1]).map(cardHTML).join("")}</div></section>`).join("");
   $("ugroups").hidden = false; $("grid").hidden = true;
@@ -1797,7 +1798,7 @@ $("ctForm").addEventListener("submit", e => { e.preventDefault();
   const S = new WeakMap(), SPEED = 0.45; // px par frame
   const st = el => { let s = S.get(el); if (!s) { s = {pos: el.scrollLeft, hold: 0, down: false}; S.set(el, s);
     const stop = () => { s.down = true; s.hold = Infinity; clearTimeout(s.t); s.t = setTimeout(() => { if (s.down) { s.down = false; s.hold = performance.now() + 2500; s.pos = el.scrollLeft; } }, 6000); };
-    const go = () => { s.down = false; s.hold = performance.now() + 2500; s.pos = el.scrollLeft; };
+    const go = () => { s.down = false; s.hold = performance.now() + 4000; s.pos = el.scrollLeft; };
     el.addEventListener("pointerdown", stop, {passive:true}); el.addEventListener("touchstart", stop, {passive:true});
     el.addEventListener("pointerup", go, {passive:true}); el.addEventListener("pointercancel", go, {passive:true}); el.addEventListener("touchend", go, {passive:true});
     el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !s.down) s.hold = Infinity; }); el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !s.down) { s.hold = performance.now() + 800; s.pos = el.scrollLeft; } });
@@ -1806,7 +1807,7 @@ $("ctForm").addEventListener("submit", e => { e.preventDefault();
   } return s; };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function tick(now){
-    if (!reduce) document.querySelectorAll(".marquee").forEach(el => { if (!el.offsetParent) return; const s = st(el);
+    if (!reduce) document.querySelectorAll(".marquee:not(.stopped)").forEach(el => { if (!el.offsetParent) return; const s = st(el);
       if (s.down || now < s.hold) return; const half = el.scrollWidth / 2; if (half <= el.clientWidth / 2) return;
       s.pos += SPEED; if (s.pos >= half) s.pos -= half; el.scrollLeft = s.pos; });
     requestAnimationFrame(tick);
