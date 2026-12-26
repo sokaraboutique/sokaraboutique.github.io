@@ -1379,7 +1379,7 @@ function applyLang(){
   });
   document.querySelectorAll("[data-msg]").forEach(a => { a.href = wa(t(a.dataset.msg)); a.target = "_blank"; a.rel = "noopener"; });
   $("d-city").innerHTML = CITIES.map(c => `<option>${c}</option>`).join("");
-  renderChips(); renderGrid(); renderCart(); renderRail(); renderTiles(); renderFid(); renderBF(); renderSpot(); renderHome();
+  renderChips(); renderGrid(); renderCart(); renderRail(); renderTiles(); renderFid(); renderBF(); renderSpot(); renderHome(); if (typeof renderQuiz === "function") renderQuiz();
   $("bfbar").hidden = !(new Date() < BF_END);
 }
 
