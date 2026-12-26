@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
 <link rel="shortcut icon" href="favicon.ico?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<meta name="theme-color" content="#721D35">
+<meta name="theme-color" content="#42121F">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
 /* Layout: light beige boutique — announcement bar, airy hero with drawn SOKARA gift box, trust row, new-in carousel, category tiles, coffret banner. Deliberately one light look. */
 :root{
   --bg:#F8F2EB; --cream:#EFE4D7; --surface:#FFFDFB; --ink:#2E1A1C; --muted:#7B6466; --line:#E6D7C7;
-  --wine:#721D35; --wine-2:#74202F; --gold:#B08A57; --on-wine:#F8EDE1; --wa:#1E8C4C; --ok:#2E7D4F;
+  --wine:#5A1422; --wine-2:#74202F; --gold:#B08A57; --on-wine:#F8EDE1; --wa:#1E8C4C; --ok:#2E7D4F;
   --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
   --body:"Jost", "Helvetica Neue", Arial, sans-serif;
   --arabic:"Tajawal", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
@@ -63,11 +63,11 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
 .bfbar a{color:inherit;text-decoration:none}
 .so{position:absolute;left:10px;top:10px;background:#fff;color:#A3302A;border:1px solid #A3302A;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;z-index:1}.card.sold img{opacity:.55}
 .spotsec{padding:18px 0 6px}.spot{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid #EADFD2;border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(90,20,34,.07)}.spot .sp-img{position:relative;background:#F6EEE4;border-radius:16px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden}.spot .sp-img img{width:100%;height:100%;object-fit:contain}.spot h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:6px 0}.spot .sp-tag{display:inline-block;background:#A3302A;color:#fff;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:600}.spot .price{font-size:1.2rem}.spot .btn{margin-top:12px}@media(max-width:700px){.spot{grid-template-columns:1fr;gap:14px}}
-.off{position:absolute;left:10px;top:10px;background:var(--wine);color:#EFE1CE;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;z-index:1;box-shadow:0 4px 10px rgba(0,0,0,.18)}
-.bfbar{background:#1d0f1c;color:#EFE1CE;font-size:.85rem;font-weight:600;letter-spacing:.03em;text-align:center}.bfbar .wrap{padding-block:9px}
-.stamps span.on{background:var(--wine);color:var(--on-wine);border:0;position:relative}.stamps span.on::after{content:"✓";position:absolute;right:-2px;top:-4px;background:#EFE1CE;color:var(--wine);width:18px;height:18px;border-radius:50%;font-size:.7rem;display:grid;place-items:center;font-family:var(--body)}
+.off{position:absolute;left:10px;top:10px;background:var(--wine);color:#E6C99B;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;z-index:1;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.bfbar{background:#1d0f1c;color:#E6C99B;font-size:.85rem;font-weight:600;letter-spacing:.03em;text-align:center}.bfbar .wrap{padding-block:9px}
+.stamps span.on{background:var(--wine);color:var(--on-wine);border:0;position:relative}.stamps span.on::after{content:"✓";position:absolute;right:-2px;top:-4px;background:#E6C99B;color:var(--wine);width:18px;height:18px;border-radius:50%;font-size:.7rem;display:grid;place-items:center;font-family:var(--body)}
 .fid-st{display:grid;gap:4px;font-size:.9rem;color:var(--wine)}.fid-st b{font-family:var(--display);font-size:1.3rem}.fid-msg{background:#fff;border-radius:10px;padding:8px 10px;font-size:.88rem}
-.price s.old{color:var(--muted);font-weight:400;font-size:.85em;margin-inline-end:4px}.price .new{color:#B3261E}.pr-badge{align-self:flex-start;margin-top:6px;background:#0B0B0B;color:#EFE1CE;border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:600}
+.price s.old{color:var(--muted);font-weight:400;font-size:.85em;margin-inline-end:4px}.price .new{color:#B3261E}.pr-badge{align-self:flex-start;margin-top:6px;background:#0B0B0B;color:#E6C99B;border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:600}
 .pmsg{font-size:.8rem;margin-top:4px}.pmsg.ok{color:#1E8C4C}.pmsg.bad{color:#B3261E}
 .announce{background:var(--wine);color:var(--on-wine);font-size:.8rem}
 .announce .wrap{display:flex;gap:10px 22px;align-items:center;padding-block:8px;flex-wrap:wrap;justify-content:center}
@@ -275,398 +275,445 @@ footer{padding-block:28px;color:var(--muted);font-size:.88rem;text-align:center}
 .toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:50}
 @media (prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}.add,.chip,.btn{transition:background .15s}}
 
-/* ===== NOUVEAU DESIGN 2027 ===== */
-:root{--bg:#FAF6F0;--surface:#FFFFFF;--line:#EADFD2;--shadow:0 10px 30px rgba(46,26,28,.08);--r:16px}
-body{background:var(--bg)}
-section{padding-block:48px}
-/* header */
-header{background:rgba(255,253,251,.94);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
-.bar{padding-block:10px;gap:10px}
-.burger{order:-1}
-.burger span,.burger span::before,.burger span::after{display:block;width:22px;height:1.7px;background:var(--ink);border-radius:2px;position:relative;content:""}
-.burger span::before{position:absolute;top:-7px}.burger span::after{position:absolute;top:7px}
-.brand{margin-inline:auto 0}
-@media (min-width:901px){.brand{margin-inline:0 auto}}
-.ct-h{display:none!important}
-.sbar{padding-bottom:12px}
-.search{position:relative;display:flex;align-items:center}
-.search svg{position:absolute;inset-inline-start:16px;width:19px;height:19px;color:var(--muted);pointer-events:none}
-.search input{width:100%;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding-inline:46px 44px;font-size:.98rem;transition:border-color .2s,box-shadow .2s,background .2s}
-.search input:focus{outline:none;border-color:var(--wine);background:#fff;box-shadow:0 0 0 4px rgba(90,20,34,.08)}
-.search input::-webkit-search-cancel-button{display:none}
-.search .clr{position:absolute;inset-inline-end:8px;width:32px;height:32px;border-radius:50%;border:0;background:var(--cream);cursor:pointer;color:var(--ink);font-size:.9rem}
+/* =========================================================
+   SOKARA 2027 — Champagne · Rose gold · Black cherry
+   ========================================================= */
+:root{--bg:#FBF6F0;--cream:#EFE1CE;--blush:#F3E3DA;--surface:#FFFFFF;--ink:#1C0B12;--muted:#7A6066;--line:#ECDDD0;
+ --wine:#721D35;--wine-2:#42121F;--gold:#B9857C;--on-wine:#EFE1CE;--near:#1C0B12;--wa:#1E8C4C;
+ --shadow:0 14px 34px rgba(28,11,18,.09);--hh:64px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:.005em}
+h1{font-size:clamp(2rem,5vw,3rem)}
+.wrap{max-width:1240px}
+section{padding-block:0}
+.kicker{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
+html[lang="ar"] .kicker{letter-spacing:0;font-size:.82rem}
+.btn{border-radius:0;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;font-weight:600;padding:15px 28px;gap:10px}
+html[lang="ar"] .btn{letter-spacing:0;text-transform:none;font-size:.95rem}
+.btn-wine{background:var(--wine);color:var(--on-wine)}.btn-wine:hover{background:var(--wine-2)}
+.btn-light{background:var(--cream);color:var(--wine-2)}.btn-light:hover{background:#fff}
+.btn-dark{background:var(--near);color:var(--cream)}.btn-dark:hover{background:var(--wine)}
+.btn-o{border:1px solid var(--ink);color:var(--ink);background:transparent}.btn-o:hover{background:var(--ink);color:var(--cream)}
+.center{text-align:center;margin-top:24px}
+
+/* top bar + header */
+.topbar{background:var(--near);color:var(--cream);text-align:center;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;padding:9px 12px}
+html[lang="ar"] .topbar{letter-spacing:0;font-size:.8rem}
+.hd{position:sticky;top:0;z-index:30;background:rgba(251,246,240,.92);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid var(--line)}
+.hd-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;max-width:1240px;margin:0 auto;padding-inline:max(12px,env(safe-area-inset-left,0px))}
+.hd-l,.hd-r{display:flex;align-items:center;gap:2px}
+.hd-r{justify-content:flex-end}
+.ib{position:relative;width:42px;height:42px;display:grid;place-items:center;border:0;background:none;cursor:pointer;color:var(--ink);border-radius:50%}
+.ib:hover{background:rgba(114,29,53,.06)}
+.ib svg{width:22px;height:22px}
+.logo{display:grid;justify-items:center;line-height:1;text-decoration:none;color:var(--wine)}
+.logo b{font-family:var(--display);font-weight:600;font-size:1.65rem;letter-spacing:.34em;padding-inline-start:.34em}
+.logo small{font-size:.52rem;letter-spacing:.5em;margin-top:3px;color:var(--gold);padding-inline-start:.5em}
+.hd .lang{border:0;background:none;margin-inline-end:2px}
+.hd .lang button{padding:5px 8px;font-size:.78rem;border-radius:0;color:var(--muted);background:none}
+.hd .lang button[aria-pressed="true"]{background:none;color:var(--wine);font-weight:700;box-shadow:inset 0 -1.5px 0 var(--wine)}
+.count{background:var(--wine);color:var(--cream);top:3px;inset-inline-end:2px}
+@media (max-width:420px){.logo b{font-size:1.3rem;letter-spacing:.26em;padding-inline-start:.26em}.logo small{font-size:.45rem}.ib{width:38px;height:38px}}
+
+/* hero slider */
+.hero{position:relative;background:var(--wine-2);overflow:hidden;padding:0}
+.slides{position:relative;min-height:520px}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s;background:radial-gradient(80% 110% at 75% 40%,#8A2A44 0%,#721D35 35%,#42121F 75%,#1C0B12 100%)}
+.slide:nth-child(2){background:radial-gradient(80% 110% at 75% 40%,#C99A90 0%,#B9857C 30%,#8A5A54 70%,#42121F 100%)}
+.slide:nth-child(3){background:radial-gradient(80% 110% at 75% 40%,#5A1830 0%,#42121F 45%,#1C0B12 100%)}
+.slide.on{opacity:1;visibility:visible}
+.sl-in{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px;height:520px}
+.sl-txt .kicker{color:#E7C3B9}
+.sl-txt h2{color:var(--cream);font-size:clamp(2.4rem,5.5vw,4.4rem);font-weight:400;line-height:1.02;text-transform:uppercase;letter-spacing:.01em;margin-bottom:26px}
+html[lang="ar"] .sl-txt h2{text-transform:none;font-weight:700;line-height:1.25}
+.sl-txt h2 em{text-transform:none;font-style:italic;color:#E7C3B9}
+.sl-art{position:relative;height:100%;min-height:300px}
+.sl-art span{position:absolute;overflow:hidden;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.sl-art img{width:100%;height:100%;object-fit:cover;display:block}
+.sl-art .ph0{width:46%;aspect-ratio:3/4;left:27%;top:12%;z-index:2;border-radius:200px 200px 0 0}
+.sl-art .ph1{width:32%;aspect-ratio:1;left:2%;top:38%;border-radius:50%}
+.sl-art .ph2{width:30%;aspect-ratio:4/5;right:2%;top:24%}
+.sl-dots{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3}
+.sl-dots button{width:26px;height:3px;border:0;padding:0;background:rgba(239,225,206,.35);cursor:pointer}
+.sl-dots button[aria-pressed="true"]{background:var(--cream)}
+@media (max-width:760px){
+ .slides,.sl-in{min-height:0;height:auto}
+ .slides{height:560px}
+ .sl-in{grid-template-columns:1fr;height:560px;align-content:start;padding-top:22px;gap:0}
+ .sl-art{order:-1;height:300px;min-height:0}
+ .sl-txt{text-align:center;padding-top:8px}
+ .sl-txt h2{font-size:2.3rem;margin-bottom:18px}
+}
+
+/* trust line */
+.trustline{background:var(--near);color:var(--cream)}
+.tl-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.tl-in span{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border-inline-start:1px solid rgba(239,225,206,.12)}
+.tl-in span:first-child{border:0}
+html[lang="ar"] .tl-in span{letter-spacing:0;font-size:.85rem}
+.tl-in svg{width:22px;height:22px;color:var(--gold);flex:none}
+.tl-in b{font-weight:500}
+@media (max-width:760px){.tl-in{grid-template-columns:1fr 1fr}.tl-in span{justify-content:flex-start;padding:12px 10px;font-size:.64rem}.tl-in span:nth-child(3){border:0}.tl-in span:nth-child(n+3){border-top:1px solid rgba(239,225,206,.12)}}
+
+/* sections */
+.sec{padding-block:56px}
+.sec-tint{background:var(--blush)}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.sec-h h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.more{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;white-space:nowrap;font-weight:600}
+html[lang="ar"] .more{letter-spacing:0;font-size:.9rem}
+@media (max-width:560px){.sec{padding-block:40px}}
+
+/* zones (univers) */
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (min-width:761px){.zone{aspect-ratio:5/4}}
+@media (max-width:760px){.zones{grid-template-columns:1fr 1fr;gap:10px}}
+.zone{position:relative;border:0;padding:0;cursor:pointer;background:var(--cream);aspect-ratio:4/5;overflow:hidden;text-align:start;color:#fff}
+.z-img{position:absolute;inset:0}
+.z-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.zone:hover .z-img img{transform:scale(1.05)}
+.zone::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,11,18,0) 30%,rgba(28,11,18,.88) 100%)}
+.z-txt{position:absolute;left:0;right:0;bottom:0;padding:16px;z-index:2;display:grid;gap:4px}
+.z-txt b{font-family:var(--display);font-size:1.5rem;font-weight:500;line-height:1.1;color:var(--cream)}
+html[lang="ar"] .z-txt b{font-family:var(--arabic);font-size:1.15rem;font-weight:700}
+.z-txt small{font-size:.72rem;opacity:.85;line-height:1.35;color:#F3DDD5}
+@media (max-width:560px){.z-txt b{font-size:1.2rem}.z-txt small{font-size:.66rem}.z-txt{padding:12px}}
+
+/* product cards */
+.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 16px}
+@media (max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:18px 10px}}
+.card{background:transparent;border:0;border-radius:0;box-shadow:none}
+.card .ph{background:#fff;aspect-ratio:1/1;border:1px solid var(--line)}
+.card .ph img{transition:transform .5s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.card .body{padding:12px 2px 0;gap:4px}
+.card h3{font-family:var(--body);font-weight:500;font-size:.9rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;color:var(--ink)}
+.card .note{font-size:.78rem;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.card .foot{flex-direction:column;align-items:stretch;gap:10px;padding-top:6px}
+.price{color:var(--ink);font-weight:600;font-size:1rem}
+.price .new{color:var(--wine)}
+.price s.old{color:#B8A39E}
+.add{width:100%;justify-content:center;border-radius:0;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:11px 8px;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.add:hover{background:var(--ink);color:var(--cream)}
+.add.done{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+html[lang="ar"] .add{letter-spacing:0;text-transform:none;font-size:.85rem}
+.off{background:var(--wine);color:var(--cream);border-radius:0;letter-spacing:.06em}
+.so{border-radius:0;background:#fff;color:var(--wine);border-color:var(--wine);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.pr-badge{background:transparent!important;color:var(--gold)!important;border:0;padding:0;font-size:.72rem;letter-spacing:.04em}
+.card.sold .ph img{opacity:.55}
+
+/* rail */
+.rail{grid-auto-columns:minmax(200px,230px);gap:16px}
+@media (max-width:640px){.rail{grid-auto-columns:44%}}
+.arrow{border-radius:0;background:var(--surface)}
+
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+@media (max-width:560px){.brands{grid-template-columns:1fr 1fr}}
+.brand-t{border:1px solid var(--line);background:var(--surface);padding:20px 12px;cursor:pointer;display:grid;gap:4px;justify-items:center;transition:border-color .2s,background .2s}
+.brand-t b{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--wine);letter-spacing:.02em}
+.brand-t small{font-size:.68rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.brand-t:hover{border-color:var(--gold);background:var(--blush)}
+
+/* bands */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
+.band{display:grid;gap:12px;align-content:center;justify-items:start;padding:38px 30px;text-decoration:none;min-height:260px}
+.band h3{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:400;line-height:1.15}
+.band h3 em{font-style:italic}
+.band p{font-size:.92rem;max-width:36ch}
+.band .btn{margin-top:8px}
+.band-dark{background:radial-gradient(90% 120% at 80% 20%,#721D35 0%,#42121F 60%,#1C0B12 100%);color:var(--cream)}
+.band-dark h3{color:var(--cream)}.band-dark h3 em{color:#E7C3B9}.band-dark p{opacity:.8}
+.band-blush{background:linear-gradient(140deg,#F3E3DA 0%,#E9CBBE 100%)}
+.band-blush h3{color:var(--wine-2)}.band-blush p{color:var(--muted)}
+
+/* catalogue page */
+#catalogue,.page{padding-block:18px 60px}
+.backlink{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:10px}
+html[lang="ar"] .backlink{letter-spacing:0;font-size:.85rem}
+.chips-sticky{position:sticky;top:var(--hh);z-index:15;background:var(--bg);padding-block:10px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.chips{scrollbar-width:none;gap:6px}.chips::-webkit-scrollbar{display:none}
+.chip{border-radius:0;background:transparent;border:1px solid var(--line);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+html[lang="ar"] .chip{letter-spacing:0;text-transform:none;font-size:.88rem}
+.subchips{margin-top:8px}
+.subchips .chip{background:transparent;border-color:transparent;color:var(--muted);padding:6px 10px}
+.subchips .chip[aria-pressed="true"]{background:transparent;color:var(--wine);border-color:transparent;box-shadow:inset 0 -1.5px 0 var(--wine)}
+.cat-title{margin:22px 0 18px}
+.cat-title h1{font-size:clamp(1.8rem,4.5vw,2.6rem)}
+.empty{border-radius:0}
+
+/* pages (demande, fidélité, contact) */
+.page h1{margin-bottom:8px}
+.demand-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+@media (max-width:820px){.demand-grid{grid-template-columns:1fr;gap:24px}}
+.steps li::before{border-color:var(--gold);color:var(--wine)}
+.notice{background:var(--blush);border-radius:0}
+input,select,textarea{border-radius:0;background:#fff}
+.card-fid{background:linear-gradient(150deg,#42121F,#721D35);border:0;border-radius:4px;color:var(--cream)}
+.card-fid .top{color:var(--cream)}
+.card-fid .fid-st{color:var(--cream)}
+.stamps span{border-color:rgba(239,225,206,.45);color:var(--cream)}
+.stamps span.gift,.stamps span.on{background:var(--gold);color:#fff}
+.rule{border-radius:0;background:#fff}
+.rule b.n{color:var(--wine)}
+.info-grid{margin-top:20px}
+.box-i{border:1px solid var(--line);border-radius:0;background:#fff}
+.box-i .big{color:var(--wine)}
+.box-i p{color:var(--muted);opacity:1}
+.panel{border-radius:0}
+.socials a,.socials div{border-radius:0}
+
+/* footer */
+.ft{background:var(--near);color:#C9B2AB;padding:48px 0 calc(90px + env(safe-area-inset-bottom,0px));text-align:start;font-size:.88rem}
+.ft-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+@media (max-width:760px){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+.ft-brand b{display:block;font-family:var(--display);font-size:1.7rem;letter-spacing:.34em;color:var(--cream);font-weight:600}
+.ft-brand small{display:block;font-size:.52rem;letter-spacing:.5em;color:var(--gold);margin:4px 0 12px}
+.ft h4{font-family:var(--body);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;font-weight:600}
+.ft a{display:block;color:#E6D3CB;text-decoration:none;padding:4px 0}
+.ft a:hover{color:#fff}
+.ft-bot{margin-top:28px;padding-top:18px;border-top:1px solid rgba(239,225,206,.12);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#8E7770}
+
+/* search overlay */
+.search-ov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px)}
+.s-head{display:flex;align-items:center;gap:8px;padding-block:12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.search{position:relative;flex:1;display:flex;align-items:center}
+.search svg{position:absolute;inset-inline-start:14px;width:20px;height:20px;color:var(--muted)}
+.search input{width:100%;height:50px;border:0;border-bottom:1px solid var(--ink);background:transparent;padding-inline:44px 10px;font-size:1.05rem;border-radius:0}
+.search input:focus{outline:none;border-bottom-color:var(--wine)}
+.s-body{padding-block:18px 40px}
+.s-lab{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:14px 0 10px}
+.s-pop{display:flex;flex-wrap:wrap;gap:8px}
+.s-pop button{border:1px solid var(--line);background:#fff;padding:9px 14px;cursor:pointer;font-size:.88rem}
+.s-pop button:hover{border-color:var(--wine);color:var(--wine)}
+.s-list{display:grid;gap:2px}
+.s-item{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;border:0;background:none;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;text-align:start}
+.s-item span:first-child{width:64px;height:64px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.s-item img{width:100%;height:100%;object-fit:cover}
+.s-item b{display:block;font-weight:500;font-size:.95rem}
+.s-item small{color:var(--wine);font-weight:600}
+.s-all{margin-top:18px;width:100%}
+
 /* side menu */
-.menu{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(360px,88%);background:var(--surface);z-index:41;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);box-shadow:0 0 40px rgba(0,0,0,.15)}
-.m-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
-.m-head b{font-family:var(--display);font-size:1.5rem;letter-spacing:.28em;color:var(--wine)}
-.m-body{flex:1;overflow-y:auto;padding:10px 0 24px}
-.m-sec{padding:14px 20px 6px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
-html[lang="ar"] .m-sec{letter-spacing:0;font-size:.85rem}
-.m-body a,.m-body button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 20px;border:0;background:none;text-align:start;text-decoration:none;font-size:1rem;color:var(--ink);cursor:pointer}
-.m-body a:hover,.m-body button:hover{background:var(--bg)}
-.m-body button span{color:var(--muted);font-size:.85rem}
-.m-wa{margin:14px 20px 0;justify-content:center!important;background:var(--wa)!important;color:#fff!important;border-radius:999px;width:auto!important;gap:8px}
-/* hero */
-.hero{background:radial-gradient(120% 120% at 85% 30%,#F5EADF 0%,#EEDFD0 60%,#E7D5C3 100%)}
-.hero-grid{min-height:380px}
-.hero h1{font-size:clamp(2.3rem,5vw,3.8rem)}
-@media (max-width:820px){.hero-art{width:min(70%,300px)}.hero-text{padding-block:28px 0}.hero .lead{font-size:.98rem}}
-/* univers */
-.univ{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:900px){.univ{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.univ{grid-template-columns:1fr}}
-.u-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;align-content:start;transition:box-shadow .25s,transform .25s}
-.u-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
-.u-top{display:flex;align-items:center;gap:12px}
-.u-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--t,#EFE4D7);flex:none}
-.u-ic svg{width:28px;height:28px;color:var(--wine)}
-.u-top h3{font-size:1.35rem}
-html[lang="ar"] .u-top h3{font-size:1.15rem}
-.u-top small{display:block;color:var(--muted);font-family:var(--body);font-size:.8rem;font-weight:400}
-.u-cats{display:flex;flex-wrap:wrap;gap:8px}
-.u-cats button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:.88rem;cursor:pointer;transition:background .15s,color .15s}
-.u-cats button:hover{background:var(--wine);color:var(--on-wine);border-color:var(--wine)}
-/* catalogue */
-#catalogue{scroll-margin-top:var(--hh,120px)}
-#catName{scroll-margin-top:calc(var(--hh,120px) + 110px)}
-@media (max-width:560px){.hero-art{width:min(52%,220px)}.hero-grid{gap:0}}
-.chips-sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,118px));z-index:15;background:var(--bg);padding-block:10px 6px;margin-inline:-4px;padding-inline:4px}
-.chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{transition:background .15s,border-color .15s}
-.chip:hover{border-color:var(--wine)}
-.grid{gap:16px}
-.card{border-radius:var(--r);border-color:transparent;box-shadow:0 1px 2px rgba(46,26,28,.05);transition:box-shadow .25s,transform .25s}
-.card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
-.card .ph{background:#F6F0E9}
-.card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
-.card .note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .foot{flex-direction:column;align-items:stretch;gap:8px}
-.card .price{font-size:1.05rem;color:var(--wine)}
-.add{width:100%;justify-content:center;border-radius:999px;padding:9px 12px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;text-align:center}
-.res-note{color:var(--muted);margin:-6px 0 14px}
-/* WhatsApp flottant */
-.wa-float{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-end:20px;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;z-index:35;box-shadow:0 10px 26px rgba(37,211,102,.45);transition:transform .2s}
-.wa-float svg{width:32px;height:32px}
+.menu{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(380px,90%);background:var(--bg);z-index:41;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);box-shadow:0 0 40px rgba(0,0,0,.18)}
+.m-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 12px 22px;border-bottom:1px solid var(--line)}
+.m-head .logo{justify-items:start}
+.m-body{flex:1;overflow-y:auto;padding:8px 0 30px}
+.m-body>a,.m-body summary,.m-body details button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px 22px;border:0;background:none;text-decoration:none;color:var(--ink);cursor:pointer;text-align:start;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--line)}
+html[lang="ar"] .m-body>a,html[lang="ar"] .m-body summary,html[lang="ar"] .m-body details button{letter-spacing:0;text-transform:none;font-size:1rem}
+.m-body summary{list-style:none}
+.m-body summary::-webkit-details-marker{display:none}
+.m-body summary::after{content:"+";font-size:1.1rem;color:var(--gold)}
+.m-body details[open] summary::after{content:"−"}
+.m-body details button{text-transform:none;letter-spacing:.02em;font-size:.95rem;padding:12px 22px 12px 34px;background:var(--blush);border-bottom-color:rgba(114,29,53,.06)}
+.m-body details button span{color:var(--muted);font-size:.8rem}
+.m-wa{margin:22px;justify-content:center!important;gap:8px;background:var(--wa)!important;color:#fff!important;border:0!important;width:auto!important}
+
+/* WhatsApp float */
+.wa-float{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-end:18px;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;z-index:35;box-shadow:0 10px 26px rgba(37,211,102,.45);transition:transform .2s}
+.wa-float svg{width:31px;height:31px}
 .wa-float:hover{transform:scale(1.08)}
 .wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:wap 2.4s ease-out infinite}
 @keyframes wap{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
-@media (prefers-reduced-motion:reduce){.wa-float::after{animation:none}}
-.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-footer{padding-bottom:100px}
-
-/* ===== PALETTE SOKARA : Champagne · Rose gold · Black cherry ===== */
-:root{--bg:#F7EFE6;--cream:#EFE1CE;--surface:#FFFCF8;--ink:#1C0B12;--muted:#6E5459;--line:#E8D7C6;
- --wine:#721D35;--wine-2:#42121F;--gold:#B9857C;--on-wine:#EFE1CE;--shadow:0 12px 32px rgba(28,11,18,.10)}
-.bfbar{background:#1C0B12;color:#D9AFA5}
-.announce{background:#42121F;color:#EFE1CE}
-header{background:rgba(255,252,248,.94)}
-.hero{background:radial-gradient(120% 120% at 85% 30%,#F4E6D6 0%,#EFE1CE 55%,#E4C9B8 100%)}
-.hero h1 em{color:#B9857C}
-.eyebrow{color:#9A6A62}
-.title-rule::before,.title-rule::after{background:#B9857C;opacity:.8}
-.btn-wine{background:#721D35}.btn-wine:hover{background:#42121F}
-.btn-line{border-color:#721D35;color:#721D35}.btn-line:hover{background:#721D35;color:#EFE1CE}
-.chip[aria-pressed="true"]{background:#721D35;border-color:#721D35}
-.subchips .chip{background:#EFE1CE}
-.subchips .chip[aria-pressed="true"]{background:#B9857C;color:#fff}
-.u-cats button:hover{background:#721D35;border-color:#721D35}
-.u-ic{background:linear-gradient(145deg,#EFE1CE,#E6C7BC)!important}
-.card .ph{background:#F3E8DC}
-.card .price{color:#721D35}
-.add{background:#721D35}.add:hover{background:#42121F}
-.off,.count{background:#721D35}
-.info{background:linear-gradient(160deg,#42121F 0%,#1C0B12 100%)}
-.info .eyebrow,.box-i .big{color:#D9AFA5}
-.box-i{border-color:rgba(239,225,206,.18)}
-.card-fid{background:linear-gradient(150deg,#F2E2D6,#E9CFC4);border-color:#DDBBAF}
-.stamps span{border-color:#B9857C}
-.stamps span.on,.stamps span.gift{background:#721D35}
-.steps li::before{border-color:#B9857C;color:#721D35}
-footer{background:#1C0B12;color:#B99C95;margin-top:0}
-.m-head b{color:#721D35}.m-sec{color:#B9857C}
-.pr-badge{background:#42121F!important;color:#EFE1CE!important}
-.price .new{color:#721D35}
-.search input:focus{border-color:#B9857C;box-shadow:0 0 0 4px rgba(185,133,124,.18)}
-
-/* ===== STYLE ÉDITORIAL (inspiration Pinterest) ===== */
-h2,.title-rule{font-weight:500;letter-spacing:.01em}
-.eyebrow{letter-spacing:.28em;font-size:.7rem;font-weight:500;display:flex;align-items:center;gap:12px}
-.eyebrow::after{content:"";width:42px;height:1px;background:currentColor;opacity:.6}
-html[lang="ar"] .eyebrow{letter-spacing:0}
-.title-rule{justify-content:flex-start;text-align:start;font-size:clamp(1.7rem,4vw,2.4rem)}
-.title-rule::before{display:none}
-.title-rule::after{flex:1 1 auto;max-width:160px}
-/* hero sombre */
-.hero{background:radial-gradient(90% 120% at 78% 40%,#8A2A44 0%,#721D35 30%,#42121F 70%,#1C0B12 100%);color:#EFE1CE;position:relative}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 55% at 76% 46%,rgba(185,133,124,.35),transparent 70%);pointer-events:none}
-.hero-grid{position:relative;min-height:460px}
-.hero .eyebrow{color:#D9AFA5}
-.hero h1{color:#EFE1CE;text-transform:uppercase;font-weight:400;letter-spacing:.02em;line-height:1.02;font-size:clamp(2.5rem,6vw,4.6rem)}
-html[lang="ar"] .hero h1{text-transform:none;font-weight:700}
-.hero h1 em{color:#D9AFA5;font-style:italic;text-transform:none}
-.hero .lead{color:#EFE1CE;opacity:.78}
-.hero .btn-wine{background:#EFE1CE;color:#42121F}.hero .btn-wine:hover{background:#fff}
-.hero .btn-line{border-color:rgba(239,225,206,.7);color:#EFE1CE}.hero .btn-line:hover{background:#EFE1CE;color:#42121F}
-.hero-art path[fill="#F6ECE1"]{fill:#B9857C;opacity:.22}
-.hero-art ellipse,.hero-art rect[fill="url(#pd)"]{opacity:.35}
-/* bande confiance sombre */
-.trust{background:#1C0B12;border:0;color:#EFE1CE}
-.trust div{border-color:rgba(239,225,206,.14)!important;font-size:.8rem;letter-spacing:.06em}
-.trust svg{color:#B9857C!important}
-/* univers éditorial */
-#categories{background:linear-gradient(180deg,#F1DDD3 0%,#F7EFE6 100%)}
-.u-card{border-radius:4px;border-color:rgba(114,29,53,.14);background:rgba(255,252,248,.75)}
-.u-top h3{font-weight:500}
-.u-cats button{border-radius:2px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;background:transparent;border-color:rgba(114,29,53,.25)}
-html[lang="ar"] .u-cats button{text-transform:none;letter-spacing:0;font-size:.9rem}
-.u-ic{border-radius:50%!important}
-/* catalogue */
-.chip{border-radius:2px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
-html[lang="ar"] .chip{text-transform:none;letter-spacing:0}
-.card{border-radius:6px}
-.card .ph{border-radius:0}
-.add{border-radius:2px;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;padding:10px}
-html[lang="ar"] .add{text-transform:none;letter-spacing:0;font-size:.85rem}
-.btn{border-radius:2px;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;padding:14px 26px}
-html[lang="ar"] .btn{text-transform:none;letter-spacing:0;font-size:.95rem}
-/* sections alternées */
-.demand{background:#F1DDD3;border:0}
-#fidelite{background:#1C0B12;color:#EFE1CE}
-#fidelite h2{color:#EFE1CE}#fidelite .eyebrow{color:#D9AFA5}
-#fidelite .rule{background:transparent;border-color:rgba(239,225,206,.16)}
-#fidelite .rule p{color:#D8C6BC}#fidelite .rule b.n{color:#D9AFA5}
-.info{background:#F1DDD3;color:var(--ink)}
-.info h2{color:var(--wine)}.info .eyebrow{color:#9A6A62}.info .head p{color:var(--muted)}
-.box-i{border-color:rgba(114,29,53,.16);background:rgba(255,252,248,.6)}
-.box-i .big{color:#721D35}.box-i p{opacity:1;color:var(--muted)}
-.panel{border-radius:4px}
-footer{border-top:1px solid rgba(185,133,124,.3);letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+@media (prefers-reduced-motion:reduce){.wa-float::after{animation:none}.slide{transition:none}}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px));border-radius:0}
+.drawer{background:var(--bg)}
+.d-head h2{font-weight:500}
 </style>
-
+</head>
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></symbol>
   <symbol id="bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></symbol>
 </svg>
-<div class="bfbar" id="bfbar" hidden><div class="wrap"><a href="#blackfriday"><span data-i="bf"></span> ›</a></div></div>
-<div class="announce"><div class="wrap">
-  <span data-i="an1"></span><span aria-hidden="true">•</span><span data-i="an2"></span><span aria-hidden="true">•</span><span data-i="an3"></span>
-</div></div>
-<header>
-  <div class="wrap bar">
-    <button class="icon-btn burger" type="button" id="openMenu" aria-label="Menu"><span></span></button>
-    <a class="brand" href="#top" aria-label="SOKARA Boutique"><b>SOKARA</b><small>BOUTIQUE</small></a>
-    <nav class="nav" aria-label="Menu">
-      <a href="#top" data-i="nav_home"></a>
-      <a href="#catalogue" data-i="nav_cat"></a>
-      <a href="#demande" data-i="nav_dem"></a>
-      <a href="#fidelite" data-i="nav_fid"></a>
-      <a href="#contact" data-i="nav_contact"></a>
-    </nav>
-    <a href="#contact" class="ct-h" data-i="nav_contact">Contact</a>
-    <div class="lang" role="group" aria-label="Langue">
-      <button type="button" id="l-fr" aria-pressed="true">FR</button>
-      <button type="button" id="l-ar" aria-pressed="false">عربي</button>
+<div class="topbar"><span data-i="tb1"></span></div>
+<div id="bfbar" hidden></div>
+<header class="hd">
+  <div class="hd-in">
+    <div class="hd-l">
+      <button class="ib" type="button" id="openMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg></button>
+      <button class="ib" type="button" id="openSearch" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     </div>
-    <button class="icon-btn" type="button" id="openCart" aria-label="Panier"><svg class="ico"><use href="#bag"/></svg><span class="count" id="count">0</span></button>
+    <a class="logo" href="#/" aria-label="SOKARA Boutique"><b>SOKARA</b><small>BOUTIQUE</small></a>
+    <div class="hd-r">
+      <div class="lang" role="group" aria-label="Langue"><button type="button" id="l-fr" aria-pressed="true">FR</button><button type="button" id="l-ar" aria-pressed="false">ع</button></div>
+      <button class="ib" type="button" id="openCart" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="count">0</span></button>
+    </div>
   </div>
-  <div class="wrap sbar"><form class="search" id="sForm" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" autocomplete="off" enterkeyhint="search"><button type="button" class="clr" id="qClr" hidden aria-label="Effacer">✕</button></form></div>
 </header>
 
 <main id="top">
-  <section id="spot" class="spotsec" hidden><div class="wrap" id="spotBox"></div></section>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <p class="eyebrow" data-i="hero_eye"></p>
-        <h1 data-i="hero_h" data-html></h1>
-        <p class="lead" data-i="hero_p"></p>
-        <div class="cta">
-          <a class="btn btn-wine" href="#catalogue"><span data-i="hero_b1"></span><span class="flip" aria-hidden="true">→</span></a>
-          <a class="btn btn-line" href="#demande" data-i="hero_b2"></a>
-        </div>
+  <section id="spot" hidden><div id="spotBox"></div></section>
+
+  <div data-view="home">
+    <section class="hero" aria-roledescription="carousel">
+      <div class="slides" id="slides"></div>
+      <div class="sl-dots" id="dots"></div>
+    </section>
+
+    <div class="trustline"><div class="wrap tl-in">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 5 6v6c0 5 3.4 8.4 7 10 3.6-1.6 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><b data-i="tr1"></b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><b data-i="tr2"></b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 7h12v10H2zM14 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><b data-i="tr3"></b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><b data-i="tr4"></b></span>
+    </div></div>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-h"><div><p class="kicker" data-i="h_univ_p"></p><h2 data-i="h_univ"></h2></div></div>
+        <div class="zones" id="tiles"></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 540 440">
-          <defs>
-            <linearGradient id="bx" x1="0" x2="1"><stop offset="0" stop-color="#86243F"/><stop offset=".55" stop-color="#721D35"/><stop offset="1" stop-color="#42121F"/></linearGradient>
-            <linearGradient id="bt" x1="0" x2="1"><stop offset="0" stop-color="#8A2A44"/><stop offset="1" stop-color="#721D35"/></linearGradient>
-            <linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#9E6A62"/><stop offset=".5" stop-color="#C99A90"/><stop offset="1" stop-color="#8A2A44"/></linearGradient>
-            <radialGradient id="pd" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#FBF5EE"/><stop offset="1" stop-color="#E9D9C7"/></radialGradient>
-          </defs>
-          <path d="M120 440V200a150 150 0 0 1 300 0v240Z" fill="#F6ECE1" opacity=".75"/>
-          <ellipse cx="270" cy="412" rx="210" ry="26" fill="url(#pd)"/>
-          <rect x="60" y="384" width="420" height="30" rx="4" fill="url(#pd)"/>
-          <g fill="#FFFFFF" opacity=".9">
-            <circle cx="92" cy="170" r="4"/><circle cx="104" cy="152" r="3"/><circle cx="80" cy="150" r="3.5"/><circle cx="118" cy="176" r="3"/><circle cx="96" cy="130" r="3"/><circle cx="72" cy="186" r="3"/>
-            <circle cx="452" cy="196" r="4"/><circle cx="466" cy="176" r="3"/><circle cx="440" cy="168" r="3.5"/><circle cx="476" cy="206" r="3"/><circle cx="458" cy="150" r="3"/>
-          </g>
-          <g stroke="#B8A086" stroke-width="1.4" fill="none">
-            <path d="M100 384C98 300 96 230 92 170M100 384c6-70 10-150 18-208M100 384c-8-80-16-160-20-234"/>
-            <path d="M452 384c-2-70-2-140 0-188M452 384c8-60 12-130 14-208M452 384c-6-70-10-150-12-216"/>
-          </g>
-          <rect x="150" y="250" width="240" height="134" rx="6" fill="url(#bx)"/>
-          <rect x="138" y="214" width="264" height="44" rx="6" fill="url(#bt)"/>
-          <rect x="258" y="214" width="24" height="170" fill="url(#rb)"/>
-          <rect x="138" y="230" width="264" height="12" fill="url(#rb)" opacity=".85"/>
-          <path d="M270 214c-30-46-86-56-88-26-2 26 54 30 88 26Z" fill="url(#rb)"/>
-          <path d="M270 214c30-46 86-56 88-26 2 26-54 30-88 26Z" fill="url(#rb)"/>
-          <path d="M270 214l-26 52 14-4 6 14 6-62Zm0 0 26 52-14-4-6 14-6-62Z" fill="#8A2A44"/>
-          <circle cx="270" cy="212" r="12" fill="#C99A90"/>
-          <text x="214" y="322" font-family="Cormorant Garamond, Georgia, serif" font-size="22" letter-spacing="7" fill="#EFE1CE">SOKARA</text>
-          <text x="226" y="342" font-family="Jost, Arial, sans-serif" font-size="8" letter-spacing="5" fill="#EFE1CE">BOUTIQUE</text>
-        </svg>
+    </section>
+
+    <section class="sec sec-tint">
+      <div class="wrap">
+        <div class="sec-h"><div><p class="kicker">SOKARA</p><h2 data-i="new_h"></h2></div><a class="more" href="#/catalogue" data-i="see_all"></a></div>
+        <div class="rail-wrap"><button class="arrow prev" type="button" id="railPrev" aria-label="Précédent"><span class="flip">‹</span></button><div class="rail" id="rail"></div><button class="arrow next" type="button" id="railNext" aria-label="Suivant"><span class="flip">›</span></button></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="trust"><div class="wrap">
-    <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 3 6 7v8c0 7 4.5 11.5 10 14 5.5-2.5 10-7 10-14V7L16 3Z"/><path d="m11 16 3.5 3.5L21 13"/></svg><span data-i="tr1"></span></div>
-    <div><svg viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="5.4" fill="#2E1A1C"/><rect x="5" y="13.4" width="22" height="5.3" fill="#C0392B"/><rect x="5" y="18.7" width="22" height="5.3" fill="#E5B530"/></svg><span data-i="tr2"></span></div>
-    <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h16v13H3zM19 13h5l4 4v5h-9"/><circle cx="8" cy="23.5" r="2.5"/><circle cx="23" cy="23.5" r="2.5"/></svg><span data-i="tr3"></span></div>
-    <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 18v-3a10 10 0 0 1 20 0v3"/><rect x="4" y="17" width="5" height="8" rx="2"/><rect x="23" y="17" width="5" height="8" rx="2"/><path d="M26 25c0 2-2 3-6 3"/></svg><span data-i="tr4"></span></div>
-  </div></div>
-
-  <section id="categories" style="padding-top:36px">
-    <div class="wrap">
-      <h2 class="title-rule" data-i="cats_h"></h2>
-      <div class="univ" id="tiles"></div>
-    </div>
-  </section>
-
-  <section id="blackfriday" class="bfsec" hidden>
-    <div class="wrap">
-      <a href="#bf-grid" class="bf-ban"><picture><source media="(max-width: 700px)" srcset="bf_banner_mobile.webp" width="1080" height="1350"><img src="bf_sac.webp" alt="Promo d'hiver SOKARA : 2 déos = 49 DH, 3 gels = 75 DH" width="1200" height="800" fetchpriority="high"></picture></a>
-      <div class="head" id="bf-grid" style="margin-top:28px"><p class="eyebrow" data-i="bf_eye"></p><h2 data-i="bf_h"></h2><p style="color:var(--muted)" data-i="bf_p"></p></div>
-      <div class="grid" id="bfGrid"></div>
-      <div style="text-align:center;margin-top:22px"><button type="button" class="btn btn-wine" id="bfMore"></button></div>
-    </div>
-  </section>
-
-  <section id="nouveautes">
-    <div class="wrap">
-      <h2 class="title-rule" data-i="new_h"></h2>
-      <div class="rail-wrap">
-        <button class="arrow prev" type="button" id="railPrev" aria-label="Précédent"><span class="flip">‹</span></button>
-        <div class="rail" id="rail"></div>
-        <button class="arrow next" type="button" id="railNext" aria-label="Suivant"><span class="flip">›</span></button>
+    <section id="blackfriday" class="sec" hidden>
+      <div class="wrap">
+        <div class="sec-h" id="bf-grid"><div><p class="kicker" data-i="bf_eye"></p><h2 data-i="bf_h"></h2></div></div>
+        <div class="grid" id="bfGrid"></div>
+        <div class="center"><button type="button" class="btn btn-o" id="bfMore"></button></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-
-  <section style="padding-top:8px">
-    <div class="wrap">
-      <div class="banner">
-        <div class="txt">
-          <h2 data-i="ban_h"></h2>
-          <p data-i="ban_p"></p>
-          <button class="btn btn-wine" type="button" data-c="boxes" data-go><span data-i="ban_b"></span><span class="flip" aria-hidden="true">→</span></button>
-        </div>
-        <svg viewBox="0 0 400 260" aria-hidden="true">
-          <rect x="120" y="120" width="190" height="110" rx="5" fill="url(#bx)"/>
-          <rect x="110" y="92" width="210" height="36" rx="5" fill="url(#bt)"/>
-          <rect x="205" y="92" width="20" height="138" fill="url(#rb)"/>
-          <path d="M215 92c-24-36-70-44-72-20-1 20 44 24 72 20Zm0 0c24-36 70-44 72-20 1 20-44 24-72 20Z" fill="url(#rb)"/>
-          <circle cx="215" cy="91" r="9" fill="#C99A90"/>
-          <text x="168" y="178" font-family="Cormorant Garamond, Georgia, serif" font-size="17" letter-spacing="6" fill="#EFE1CE">SOKARA</text>
-          <g fill="#fff" opacity=".9"><circle cx="70" cy="120" r="3.5"/><circle cx="84" cy="100" r="3"/><circle cx="60" cy="96" r="3"/><circle cx="350" cy="120" r="3.5"/><circle cx="362" cy="98" r="3"/></g>
-          <g stroke="#B8A086" stroke-width="1.3" fill="none"><path d="M76 230c-2-40-4-80-6-110M76 230c4-50 6-90 8-130M352 230c-1-40 0-80-2-110M352 230c6-50 8-100 10-132"/></g>
-        </svg>
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-h"><div><p class="kicker">Europe · Corée · France</p><h2 data-i="h_brands"></h2></div></div>
+        <div class="brands" id="brands"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="catalogue">
+    <section class="sec">
+      <div class="wrap duo">
+        <a class="band band-dark" href="#/demande"><p class="kicker" data-i="dcta_e"></p><h3 data-i="dcta_h" data-html></h3><p data-i="dcta_p"></p><span class="btn btn-light" data-i="dcta_b"></span></a>
+        <a class="band band-blush" href="#/fidelite"><p class="kicker">SOKARA</p><h3 data-i="fcta_h"></h3><p data-i="fcta_p"></p><span class="btn btn-dark" data-i="fcta_b"></span></a>
+      </div>
+    </section>
+  </div>
+
+  <section id="catalogue" data-view="catalogue" hidden>
     <div class="wrap">
-      <div class="head"><p class="eyebrow" data-i="cat_eye"></p><h2 data-i="cat_h"></h2></div>
-      <div class="chips-sticky"><div class="chips" id="chips" role="group" aria-label="Catégories"></div>
-      <div class="chips subchips" id="subchips" role="group" aria-label="Sous-catégories"></div></div>
-      <div class="cat-title"><h3 id="catName" style="font-size:1.6rem"></h3><span id="catCount"></span></div><p class="res-note" id="resNote" hidden></p>
+      <a class="backlink" href="#/"><span class="flip">‹</span> <span data-i="back"></span></a>
+      <div class="chips-sticky"><div class="chips" id="chips" role="group" aria-label="Catégories"></div><div class="chips subchips" id="subchips" role="group" aria-label="Sous-catégories"></div></div>
+      <div class="cat-title"><h1 id="catName"></h1><span id="catCount"></span></div>
       <div class="grid" id="grid"></div>
       <div id="extra"></div>
     </div>
   </section>
 
-  <section id="demande" class="demand">
-    <div class="wrap demand-grid">
-      <div>
-        <p class="eyebrow" data-i="dem_eye"></p>
-        <h2 style="margin-top:8px" data-i="dem_h"></h2>
-        <div class="steps"><ol>
-          <li><div><b data-i="s1"></b><p data-i="s1p"></p></div></li>
-          <li><div><b data-i="s2"></b><p data-i="s2p"></p></div></li>
-          <li><div><b data-i="s3"></b><p data-i="s3p"></p></div></li>
-          <li><div><b data-i="s4"></b><p data-i="s4p"></p></div></li>
-        </ol></div>
-        <p class="notice" data-i="dem_note"></p>
-      </div>
-      <form class="f" id="demForm">
-        <label class="full" for="d-link"><span data-i="f_link"></span><input id="d-link" type="url" placeholder="https://www.douglas.de/..."></label>
-        <label for="d-det"><span data-i="f_det"></span><input id="d-det" type="text"></label>
-        <label for="d-city"><span data-i="f_city"></span><select id="d-city"></select></label>
-        <label class="full" for="d-name"><span data-i="f_name"></span><input id="d-name" type="text"></label>
-        <div class="full"><button class="btn btn-wa" type="submit"><svg class="ico"><use href="#wa"/></svg><span data-i="f_send"></span></button></div>
-      </form>
-    </div>
-  </section>
-
-  <section id="fidelite">
-    <div class="wrap loyal">
-      <div class="card-fid">
-        <div class="top"><img src="img2/logo.webp" alt=""><div><b>SOKARA</b><div style="opacity:.8;font-size:.85rem" data-i="fid_card"></div></div></div>
-        <div class="stamps" id="stamps" aria-hidden="true">
-          <span>1</span><span>2</span><span>3</span><span>4</span><span class="gift" data-i="gift"></span>
-          <span>6</span><span>7</span><span>8</span><span>9</span><span class="gift">-10%</span>
+  <section id="demande" data-view="demande" hidden>
+    <div class="wrap page">
+      <a class="backlink" href="#/"><span class="flip">‹</span> <span data-i="back"></span></a>
+      <div class="demand-grid">
+        <div>
+          <p class="kicker" data-i="dem_eye"></p>
+          <h1 data-i="dem_h"></h1>
+          <div class="steps"><ol>
+            <li><div><b data-i="s1"></b><p data-i="s1p"></p></div></li>
+            <li><div><b data-i="s2"></b><p data-i="s2p"></p></div></li>
+            <li><div><b data-i="s3"></b><p data-i="s3p"></p></div></li>
+            <li><div><b data-i="s4"></b><p data-i="s4p"></p></div></li>
+          </ol></div>
+          <p class="notice" data-i="dem_note"></p>
         </div>
-        <div class="fid-st" id="fidSt"></div>
-      </div>
-      <div>
-        <p class="eyebrow" data-i="fid_eye"></p>
-        <h2 style="margin:8px 0 18px" data-i="fid_h"></h2>
-        <div class="rules">
-          <div class="rule"><b class="n">1</b><p data-i="r1"></p></div>
-          <div class="rule"><b class="n">5</b><p data-i="r2"></p></div>
-          <div class="rule"><b class="n">10</b><p data-i="r3"></p></div>
-        </div>
+        <form class="f" id="demForm">
+          <label class="full" for="d-link"><span data-i="f_link"></span><input id="d-link" type="url" placeholder="https://www.douglas.de/..."></label>
+          <label for="d-det"><span data-i="f_det"></span><input id="d-det" type="text"></label>
+          <label for="d-city"><span data-i="f_city"></span><select id="d-city"></select></label>
+          <label class="full" for="d-name"><span data-i="f_name"></span><input id="d-name" type="text"></label>
+          <div class="full"><button class="btn btn-wa" type="submit"><svg class="ico"><use href="#wa"/></svg><span data-i="f_send"></span></button></div>
+        </form>
       </div>
     </div>
   </section>
 
-  <section class="info" id="livraison">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow" data-i="inf_eye"></p><h2 data-i="inf_h"></h2></div>
+  <section id="fidelite" data-view="fidelite" hidden>
+    <div class="wrap page">
+      <a class="backlink" href="#/"><span class="flip">‹</span> <span data-i="back"></span></a>
+      <div class="loyal">
+        <div class="card-fid">
+          <div class="top"><img src="img2/logo.webp" alt=""><div><b>SOKARA</b><div style="opacity:.8;font-size:.85rem" data-i="fid_card"></div></div></div>
+          <div class="stamps" id="stamps" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span class="gift" data-i="gift"></span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span class="gift">-10%</span>
+          </div>
+          <div class="fid-st" id="fidSt"></div>
+        </div>
+        <div>
+          <p class="kicker" data-i="fid_eye"></p>
+          <h1 data-i="fid_h"></h1>
+          <div class="rules">
+            <div class="rule"><b class="n">1</b><p data-i="r1"></p></div>
+            <div class="rule"><b class="n">5</b><p data-i="r2"></p></div>
+            <div class="rule"><b class="n">10</b><p data-i="r3"></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-view="contact" hidden>
+    <div class="wrap page">
+      <a class="backlink" href="#/"><span class="flip">‹</span> <span data-i="back"></span></a>
+      <p class="kicker" data-i="inf_eye"></p>
+      <h1 data-i="inf_h"></h1>
       <div class="info-grid">
         <div class="box-i"><span class="big">15 DH</span><b data-i="i1"></b><p data-i="i1p"></p></div>
         <div class="box-i"><span class="big">35–55 DH</span><b data-i="i2"></b><p data-i="i2p"></p></div>
         <div class="box-i"><span class="big" data-i="i3big"></span><b data-i="i3"></b><p data-i="i3p"></p></div>
         <div class="box-i"><span class="big">50%</span><b data-i="i4"></b><p data-i="i4p"></p></div>
       </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap two">
-      <div class="panel">
-        <p class="eyebrow" data-i="rev_eye"></p>
-        <h2 data-i="rev_h"></h2>
-        <p data-i="rev_p"></p>
-        <a class="btn btn-line" style="justify-self:start" href="https://wa.me/212662416680" target="_blank" rel="noopener" data-msg="rev_msg" data-i="rev_b"></a>
-      </div>
-      <div class="panel">
-        <p class="eyebrow" data-i="con_eye"></p>
-        <h2 data-i="con_h"></h2>
-        <div class="socials">
-          <div><b>WhatsApp</b><span style="display:flex;gap:8px;align-items:center"><span id="phone" style="user-select:all;color:var(--ink);font-weight:600">0662 416 680</span><button class="copy" type="button" id="copyBtn" data-i="copy"></button></span></div>
-          <div><b>Email</b><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="mailto:pharmawithsafira@gmail.com" target="_blank" rel="noopener" class="mail-l" id="email" style="color:var(--ink);font-weight:600;word-break:break-all;border:0;padding:0;background:none;display:inline;text-decoration:underline;text-underline-offset:3px">pharmawithsafira@gmail.com</a><button class="copy" type="button" id="copyEm" data-i="copy"></button></span></div>
-          <a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener"><b>Instagram</b><span>@sokara.boutique</span></a>
-          <a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener"><b>TikTok</b><span>@sokara.boutique</span></a>
-          <a href="https://www.facebook.com/Sokara.boutique" target="_blank" rel="noopener"><b>Facebook</b><span>Sokara.boutique</span></a>
+      <div class="two" style="margin-top:28px">
+        <div class="panel">
+          <p class="kicker" data-i="con_eye"></p>
+          <h2 data-i="con_h"></h2>
+          <div class="socials">
+            <div><b>WhatsApp</b><span style="display:flex;gap:8px;align-items:center"><span id="phone" style="user-select:all;font-weight:600">0662 416 680</span><button class="copy" type="button" id="copyBtn" data-i="copy"></button></span></div>
+            <div><b>Email</b><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="mailto:pharmawithsafira@gmail.com" target="_blank" rel="noopener" class="mail-l" id="email" style="font-weight:600;word-break:break-all;border:0;padding:0;background:none;display:inline;text-decoration:underline;text-underline-offset:3px">pharmawithsafira@gmail.com</a><button class="copy" type="button" id="copyEm" data-i="copy"></button></span></div>
+            <a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener"><b>Instagram</b><span>@sokara.boutique</span></a>
+            <a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener"><b>TikTok</b><span>@sokara.boutique</span></a>
+            <a href="https://www.facebook.com/Sokara.boutique" target="_blank" rel="noopener"><b>Facebook</b><span>Sokara.boutique</span></a>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="kicker" data-i="rev_eye"></p>
+          <h2 data-i="rev_h"></h2>
+          <p data-i="rev_p"></p>
+          <a class="btn btn-o" style="justify-self:start" href="https://wa.me/212662416680" target="_blank" rel="noopener" data-msg="rev_msg" data-i="rev_b"></a>
         </div>
       </div>
     </div>
   </section>
 </main>
-<footer>© SOKARA Boutique · <span data-i="foot"></span></footer>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div class="ft-brand"><b>SOKARA</b><small>BOUTIQUE</small><p data-i="foot"></p></div>
+    <div><h4 data-i="f_shop"></h4><a href="#/catalogue" data-i="nav_cat"></a><a href="#/demande" data-i="nav_dem"></a><a href="#/fidelite" data-i="nav_fid"></a></div>
+    <div><h4 data-i="f_help"></h4><a href="#/contact" data-i="m_info"></a><a href="https://wa.me/212662416680" target="_blank" rel="noopener">WhatsApp · 0662 416 680</a></div>
+    <div><h4 data-i="f_follow"></h4><a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/Sokara.boutique" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+  <div class="wrap ft-bot">© SOKARA Boutique · 2027</div>
+</footer>
+
+<div class="search-ov" id="search" hidden role="dialog" aria-modal="true" aria-label="Recherche">
+  <div class="s-head wrap">
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" autocomplete="off" enterkeyhint="search"></div>
+    <button class="ib" type="button" id="closeSearch" aria-label="Fermer">✕</button>
+  </div>
+  <div class="s-body wrap" id="sRes"></div>
+</div>
+<div class="scrim" id="mScrim" hidden></div>
+<nav class="menu" id="menu" hidden aria-label="Menu"><div class="m-head"><a class="logo" href="#/"><b>SOKARA</b><small>BOUTIQUE</small></a><button class="ib" type="button" id="closeMenu" aria-label="Fermer">✕</button></div><div class="m-body" id="mBody"></div></nav>
+<a class="wa-float" id="waFloat" href="https://wa.me/212662416680" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden aria-label="Panier">
@@ -680,9 +727,6 @@ footer{border-top:1px solid rgba(185,133,124,.3);letter-spacing:.12em;text-trans
 <div class="scrim" id="pvScrim" hidden></div>
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="Produit"><button class="icon-btn pv-x" type="button" id="pvClose" aria-label="Fermer">✕</button><div id="pvBody" class="pv-in"></div></div>
 <div class="toast" id="toast" hidden></div>
-<div class="scrim" id="mScrim" hidden></div>
-<nav class="menu" id="menu" hidden aria-label="Menu"><div class="m-head"><b>SOKARA</b><button class="icon-btn" type="button" id="closeMenu" aria-label="Fermer">✕</button></div><div class="m-body" id="mBody"></div></nav>
-<a class="wa-float" id="waFloat" href="https://wa.me/212662416680" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
 /* ====== EDIT HERE: prices, products and photos ====== */
@@ -742,7 +786,7 @@ const P = [
  ["az10","aromazone","huiles","Huile de Pépins de Raisin",["Réparatrice & protectrice, peaux mixtes et cheveux fins · Made in France · Commande sur demande · avance 50 %","خفيفة، للشعر الرقيق و البشرة المختلطة · طلب خاص · تسبيق 50%"],89,null,[["100 ml","100 ml","#E9D9C2",["az_raisin"],89],["250 ml","250 ml","#E9D9C2",["az_raisin"],119]],"size"],
  ["az5","aromazone","soins","Sérum Acide Hyaluronique 3,5 %",["Concentré hydratant & repulpant · Cosmos Natural · Made in France · Commande sur demande · avance 50 %","ترطيب قوي و بشرة مليانة · طلب خاص · تسبيق 50%"],109,null,[["30 ml","30 ml","#E9D9C2",["az_hya"],109],["100 ml","100 ml","#E9D9C2",["az_hya"],239]],"size"],
  ["az4","aromazone","soins","Vinaigre de Grenade",["Rinçage capillaire naturel : protection & brillance · bio · Made in France · Commande sur demande · avance 50 %","لمعان و حماية للشعر بعد الشامبو · طلب خاص · تسبيق 50%"],79,null,[["250 ml","250 ml","#E9D9C2",["az_grenade"],79]],"size"],
- ["vp1","vitamines","gelules","Pack Couple 💑",["Mivolis Männer Aktiv (lui) + sanotact Female Energie (elle) · énergie & vitalité","Mivolis Männer Aktiv (ليه) + sanotact Female Energie (ليها) · طاقة و حيوية"],139,null,[["Lui + elle","هو + هي","#721D35",["v_maenner","v_female"]]],"size"],
+ ["vp1","vitamines","gelules","Pack Couple 💑",["Mivolis Männer Aktiv (lui) + sanotact Female Energie (elle) · énergie & vitalité","Mivolis Männer Aktiv (ليه) + sanotact Female Energie (ليها) · طاقة و حيوية"],139,null,[["Lui + elle","هو + هي","#5A1422",["v_maenner","v_female"]]],"size"],
  ["f1","parfums","femme","Câline Fleur Noir","Eau de parfum · notes florales gourmandes",129,null,[["60 ml","60 ml","#1E1B1B",["fn1"]]],"size"],
  ["f2","parfums","femme","Câline Élixir Floral","Eau de parfum · litchi, rose, pivoine, vanille",129,null,[["60 ml","60 ml","#E9C9CF",["ef1","ef2"]]],"size"],
  ["f3","parfums","femme","Câline Madame Chérie","Eau de parfum · cerise noire, amande, vanille",129,null,[["60 ml","60 ml","#8C2A35",["mc1","mc2"]]],"size"],
@@ -758,7 +802,7 @@ const P = [
  ["p1","pyjamas","pyjamas","Pyjama polaire rouge nœuds","Polaire chaude",179,null,[["Rouge","أحمر","#B3202B",["pj_red"]]],null,{all:["M","L"],stock:["L"]}],
  ["p2","pyjamas","pyjamas","Pyjama polaire rose nœuds","Polaire chaude",179,null,[["Rose","وردي","#E77DA6",["pj_pink"]]],null,{all:["M","L"],stock:["L"]}],
  ["p3","pyjamas","pyjamas","Pyjama « Let me sleep »","T-shirt gris & pantalon",179,null,[["Gris / crème","رمادي / كريمي","#BDBDBD",["pj_dog"]]],null,{all:["M","L"],stock:["L"]}],
- ["p4","pyjamas","pyjamas","Pyjama « Lucky »","T-shirt bordeaux & pantalon",179,null,[["Bordeaux / crème","بوردو / كريمي","#721D35",["pj_lucky"]]],null,{all:["M","L"],stock:["M","L"]}],
+ ["p4","pyjamas","pyjamas","Pyjama « Lucky »","T-shirt bordeaux & pantalon",179,null,[["Bordeaux / crème","بوردو / كريمي","#5A1422",["pj_lucky"]]],null,{all:["M","L"],stock:["M","L"]}],
  ["p5","pyjamas","pyjamas","Pyjama fleuri","T-shirt rose & pantalon fleuri",179,null,[["Rose / fleurs","وردي / ورود","#E9A3A0",["pj_flor"]]],null,{all:["M","L"],stock:["M","L"]}],
  ["pk1","pyjamas","pyjamas","Pack Cocooning 🎁","Pyjama au choix + chaussons & chaussettes fraises",199,null,[["Let me sleep","Let me sleep","#BDBDBD",["pj_dog","sock"]],["Fleuri","بالورد","#E9A3A0",["pj_flor","sock"]]],null,{all:["M","L"],stock:["M","L"]}],
  ["p6","pyjamas","thermique","Ensemble thermique top + legging","Primark · chaud et doux",199,null,[["Taupe","بيج","#8C7A68",["therm"]],["Anthracite","رمادي غامق","#3A3A3E",["therm"]]],null,{all:["XS","S","M","L","XL","XXL","XXXL"],stock:["M"]}],
@@ -1043,7 +1087,7 @@ const T = {
  an1:["Livraison partout au Maroc","التوصيل لجميع المدن"], bf:["❄ PROMO D'HIVER · 2 déos = 49 DH · 3 gels = 75 DH · Agadir livraison 15 DH","❄ عروض الشتا · 2 ديو = 49 درهم · 3 جيل = 75 درهم · التوصيل لأكادير 15 درهم"], an2:["Produits 100 % authentiques","منتجات أصلية 100%"], an3:["Originaux d'Europe","أصلية من أوروبا"],
  nav_home:["Accueil","الرئيسية"],
  tr1:["Produits 100 % authentiques","منتجات أصلية 100%"], tr2:["Originaux d'Europe","أصلية من أوروبا"], tr3:["Livraison partout au Maroc","التوصيل لجميع المدن"], tr4:["Confirmation sur WhatsApp","التأكيد فالواتساب"],
- new_h:["Nouveautés","الجديد"], cats_h:["Trouvez votre bonheur","لقاي اللي بغيتي"],
+ new_h:["Nouveautés","الجديد"], cats_h:["Nos catégories","الأقسام"],
  ban_h:["Découvrez nos coffrets","اكتشفي البوكسات ديالنا"], ban_p:["Lady Box, Gentleman Box ou une box composée par vous, prête à offrir.","Lady Box، Gentleman Box ولا بوكس كتختاريه بيديك، واجد للهدية."], ban_b:["Voir les coffrets","شوفي البوكسات"],
  hero_p:["Produits 100 % authentiques achetés en magasin en Europe (Allemagne, France). Une sélection en stock au Maroc, et tout le reste sur demande.","منتجات أصلية 100% مشرية من المحلات فأوروبا (ألمانيا، فرنسا). شوية ستوك فالمغرب، وكلشي آخر على حسب الطلب."],
  hero_b1:["Voir le catalogue","شوفي الكتالوغ"], hero_b2:["Commander sur demande","طلب خاص"],
@@ -1096,7 +1140,19 @@ const T = {
  send:["Envoyer la commande sur WhatsApp","صيفطي الطلبية فالواتساب"],
  confirm:["Votre commande est confirmée par SOKARA sur WhatsApp. Paiement à la livraison.","الطلبية كتأكد من طرف SOKARA فالواتساب. الخلاص عند الاستلام."],
  rupt:["Rupture de stock","نفذ من الستوك"], spot_eye:["Victime de son succès","تباع كامل 🔥"], spot_p:["Tout le stock est parti ! Écrivez-nous pour réserver le vôtre dans le prochain arrivage.","الستوك كامل تباع! كتبي لينا باش نحجزو ليك ديالك فالسلعة الجاية."], rupt_msg:["Ce modèle est épuisé pour le moment. Écrivez-nous pour être prévenue de son retour.","هاد الموديل سالا دابا. كتبي لينا باش نعلموك ملي يرجع."], notify:["Me prévenir sur WhatsApp","علميني فالواتساب"], colors:["couleurs","ألوان"], taille:["Taille","المقاس"], onorder:["sur commande","بالطلب"], sznote:["Tailles en gras = en stock. Les autres tailles sont sur commande (avance 50 %).","المقاسات الغامقة = متوفرة. الباقي بالطلب (تسبيق 50%)."], from:["dès","من"], size:["Format","الحجم"], ask:["Sur demande","فالخاص"], askbtn:["Demander le prix sur WhatsApp","سولي على الثمن فالواتساب"], choose:["Choisir","اختاري"], color:["Couleur","اللون"], addcart:["Ajouter au panier","زيدي للبانيي"],
- toast:["Ajouté au panier","تزاد للبانيي"], q_ph:["Rechercher un produit, une marque…","قلبي على منتوج ولا ماركة…"], q_res:["Résultats pour","النتائج ديال"], q_none:["Aucun produit trouvé. Envoyez-nous le lien, on vous le ramène d'Europe !","ما لقينا حتى منتوج. صيفطي لينا اللينك ونجيبوه ليك من أوروبا!"], m_nav:["Menu","القائمة"], m_univ:["Catégories","الأقسام"], m_wa:["Écrire sur WhatsApp","كتبي لينا فالواتساب"], wa_hi:["Bonjour SOKARA 👋","السلام SOKARA 👋"], need:["Ajoutez au moins un produit.","زيدي منتوج واحد على الأقل."]
+ toast:["Ajouté au panier","تزاد للبانيي"], tb1:["Livraison partout au Maroc · Paiement à la livraison","التوصيل لجميع المدن · الخلاص عند الاستلام"],
+ q_ph:["Rechercher un produit, une marque…","قلبي على منتوج ولا ماركة…"], q_res:["Résultats pour","النتائج ديال"], q_none:["Aucun produit trouvé. Envoyez-nous le lien, on vous le ramène d'Europe !","ما لقينا حتى منتوج. صيفطي لينا اللينك ونجيبوه ليك من أوروبا!"],
+ q_pop:["Recherches populaires","الأكثر بحثا"], q_all:["Voir tous les résultats","شوفي كاع النتائج"], q_cats:["Catégories","الأقسام"],
+ m_home:["Accueil","الرئيسية"], m_new:["Nouveautés","الجديد"], m_brands:["Marques","الماركات"], m_info:["Livraison & contact","التوصيل والتواصل"], m_wa:["Écrire sur WhatsApp","كتبي لينا فالواتساب"], wa_hi:["Bonjour SOKARA 👋","السلام SOKARA 👋"],
+ h_univ:["Nos univers","العوالم ديالنا"], h_univ_p:["Trouvez vite ce qu'il vous faut","لقاي اللي بغيتي بسرعة"], h_brands:["Nos marques","الماركات ديالنا"], see_all:["Voir tout","شوفي الكل"], back:["Accueil","الرئيسية"],
+ tr1:["100 % authentiques","أصلية 100%"], tr2:["Achetés en Europe","مشرية من أوروبا"], tr3:["Livraison partout au Maroc","التوصيل لكاع المدن"], tr4:["Paiement à la livraison","الخلاص عند الاستلام"],
+ sl1_e:["Skincare coréenne","السكين كير الكوري"], sl1_h:["Les essentiels<br><em>coréens</em>","أساسيات<br><em>السكين كير الكوري</em>"], sl1_b:["Découvrir","اكتشفي"],
+ sl2_e:["Aroma-Zone · France","Aroma-Zone · فرنسا"], sl2_h:["Huiles & soins<br><em>naturels</em>","زيوت وعناية<br><em>طبيعية</em>"], sl2_b:["Découvrir","اكتشفي"],
+ sl3_e:["Cheveux","الشعر"], sl3_h:["Des cheveux<br><em>brillants</em>","شعر<br><em>لامع</em>"], sl3_b:["Découvrir","اكتشفي"],
+ dcta_e:["Sur demande","طلب خاص"], dcta_h:["Un produit d'Europe ? <em>Envoyez le lien.</em>","بغيتي شي منتوج من أوروبا؟ <em>صيفطي اللينك.</em>"], dcta_p:["dm, Rossmann, Douglas, Sephora, Primark, Zara… on l'achète pour vous.","dm، Rossmann، Douglas، Sephora، Primark، Zara… كنشريوه ليك."], dcta_b:["Commander sur demande","طلب خاص"],
+ fcta_h:["Votre carte fidélité","بطاقة الوفاء ديالك"], fcta_p:["5 commandes = un cadeau · 10 commandes = −10 %","5 طلبيات = هدية · 10 طلبيات = −10%"], fcta_b:["Voir ma carte","شوفي البطاقة"],
+ f_shop:["Boutique","المتجر"], f_help:["Aide","المساعدة"], f_follow:["Suivez-nous","تابعينا"],
+ need:["Ajoutez au moins un produit.","زيدي منتوج واحد على الأقل."]
 };
 
 const CITIES = ["Agadir","Inezgane","Aït Melloul","Casablanca","Rabat","Marrakech","Tanger","Fès","Autre"];
@@ -1126,9 +1182,8 @@ function applyLang(){
     if (el.hasAttribute("data-html")) el.innerHTML = t(el.dataset.i); else el.textContent = t(el.dataset.i);
   });
   document.querySelectorAll("[data-msg]").forEach(a => { a.href = wa(t(a.dataset.msg)); a.target = "_blank"; a.rel = "noopener"; });
-  $("q").placeholder = t("q_ph"); $("waFloat").href = wa(t("wa_hi"));
   $("d-city").innerHTML = CITIES.map(c => `<option>${c}</option>`).join("");
-  renderChips(); renderGrid(); renderCart(); renderRail(); renderTiles(); renderFid(); renderBF(); renderSpot();
+  renderChips(); renderGrid(); renderCart(); renderRail(); renderTiles(); renderFid(); renderBF(); renderSpot(); renderHome();
   $("bfbar").hidden = !(new Date() < BF_END);
 }
 
@@ -1137,7 +1192,6 @@ function renderChips(){
   const c = CATS.find(x => x[0] === cat);
   const subs = c[3] || [];
   $("subchips").hidden = !subs.length;
-  requestAnimationFrame(() => { const ch = $("chips"), a = ch.querySelector('.chip[aria-pressed="true"]'); if (a) { const r = a.getBoundingClientRect(), c = ch.getBoundingClientRect(); ch.scrollBy({left: (r.left + r.width/2) - (c.left + c.width/2)}); } });
   $("subchips").innerHTML = subs.length ? [`<button type="button" class="chip" data-s="" aria-pressed="${sub===""}">${t("all")}</button>`]
     .concat(subs.map(s => `<button type="button" class="chip" data-s="${s[0]}" aria-pressed="${s[0]===sub}">${lang==="ar"?s[2]:s[1]}</button>`)).join("") : "";
 }
@@ -1161,33 +1215,9 @@ const TILE = {parfums:["#F1E3DC",'<path d="M26 10h12v6H26zM22 18h20l2 6v26a4 4 0
  chaussures:["#F0E2DA",'<path d="M8 40c6 0 12-4 16-12l4 2c2 6 8 10 16 10h8a4 4 0 0 1 4 4v4H8z"/><path d="M8 48h48"/>'],
  dentaire:["#E3ECEF",'<path d="M20 12c-6 0-9 5-8 12 1 8 4 12 5 22 1 6 6 6 7 0l2-10c1-3 5-3 6 0l2 10c1 6 6 6 7 0 1-10 4-14 5-22 1-7-2-12-8-12-4 0-6 2-9 2s-5-2-9-2z"/>'],
  maison:["#E6E3DA",'<path d="M10 30 32 12l22 18M16 26v26h32V26"/><path d="M27 52V38h10v14"/>']};
-const UNIV = [
- ["visage","Visage & skincare","الوجه والسكين كير","Coréen, crèmes, masques, maquillage","كوري، كريمات، ماسكات، ماكياج",["visage","kbeauty","makeup"]],
- ["cheveux","Cheveux","الشعر","Shampoings, soins, Aroma-Zone","شامبو، زيوت، Aroma-Zone",["cheveux","aromazone"]],
- ["corps","Corps & bien-être","الجسم والصحة","Corps, mains, vitamines, tisanes","الجسم، اليدين، فيتامينات، أعشاب",["corps","mainspieds","vitamines","tisanes","dentaire"]],
- ["parfums","Parfums & coffrets","العطور والكوفريات","Parfums, Rituals","عطور، Rituals",["parfums","rituals"]],
- ["sacs","Mode","الموضة","Sacs, pyjamas, chaussures, accessoires","صاكات، بيجامات، صبابط، إكسسوارات",["sacs","pyjamas","chaussures","accessoires"]],
- ["boxes","Cadeaux & maison","هدايا والدار","Box cadeaux, maison","بوكسات هدايا، الدار",["boxes","maison"]]];
-function renderTiles(){
-  const ar = lang === "ar";
-  $("tiles").innerHTML = UNIV.map(u => { const tl = TILE[u[0]] || ["#EFE4D7",""];
-    const cats = u[5].map(k => CATS.find(c => c[0] === k)).filter(c => c && P.some(p => p[1] === c[0]));
-    return `<div class="u-card"><div class="u-top"><div class="u-ic" style="--t:${tl[0]}"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${tl[1]}</svg></div><div><h3>${ar?u[2]:u[1]}</h3><small>${ar?u[4]:u[3]}</small></div></div><div class="u-cats">${cats.map(c => `<button type="button" data-c="${c[0]}" data-go>${catLabel(c)}</button>`).join("")}</div></div>`; }).join("");
-  renderMenu();
-}
-function renderMenu(){
-  const ar = lang === "ar";
-  const nav = [["#catalogue","nav_cat"],["#demande","nav_dem"],["#fidelite","nav_fid"],["#livraison","inf_eye"],["#contact","nav_contact"]];
-  $("mBody").innerHTML = `<div class="m-sec">${t("m_nav")}</div>` + nav.map(n => `<a href="${n[0]}" data-mclose>${t(n[1])}<span class="flip">›</span></a>`).join("") +
-    UNIV.map(u => `<div class="m-sec">${ar?u[2]:u[1]}</div>` + u[5].map(k => CATS.find(c => c[0] === k)).filter(c => c && P.some(p => p[1] === c[0])).map(c => `<button type="button" data-c="${c[0]}" data-go data-mclose>${catLabel(c)}<span>${P.filter(p => p[1] === c[0]).length}</span></button>`).join("")).join("") +
-    `<a class="m-wa" href="${wa(t("wa_hi"))}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>${t("m_wa")}</a>`;
-}
-const norm = x => String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه");
-function searchList(q){
-  const words = norm(q).split(/\s+/).filter(Boolean);
-  return P.filter(p => { const c = CATS.find(x => x[0] === p[1]) || []; const sb = (c[3]||[]).find(x => x[0] === p[2]) || [];
-    const hay = norm([p[3], Array.isArray(p[4]) ? p[4].join(" ") : p[4], c[1], c[2], sb[1], sb[2], (p[7]||[]).map(v => v[0]).join(" ")].join(" "));
-    return words.every(w => hay.includes(w)); });
+function renderTilesOld(){
+  $("tiles").innerHTML = CATS.map(c => { const tl = TILE[c[0]] || ["#EFE4D7",""];
+    return `<button type="button" class="tile" data-c="${c[0]}" data-go style="--t:${tl[0]}"><div class="art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${tl[1]}</svg></div><span>${catLabel(c)}</span></button>`; }).join("");
 }
 let bfAll = false;
 const BF_FEAT = ["pk1","p1","p3","k7","fi5","pc1","rv1","gd1","dd10","dd15","k2","kb4"];
@@ -1224,16 +1254,7 @@ function cardHTML(p){
 }
 
 function renderGrid(){
-  $("resNote").hidden = true;
-  if (query.trim()) {
-    const list = searchList(query).sort((a,b) => SOLD_OUT.has(a[0]) - SOLD_OUT.has(b[0]));
-    $("catName").textContent = `${t("q_res")} « ${query.trim()} »`;
-    $("catCount").textContent = list.length ? list.length + " " + t("items") : "";
-    $("grid").innerHTML = list.map(cardHTML).join("");
-    $("extra").innerHTML = list.length ? "" : `<div class="empty"><p>${t("q_none")}</p><a class="btn btn-wine" href="#demande">${t("empty_b")}</a></div>`;
-    document.querySelectorAll("#chips .chip").forEach(b => b.setAttribute("aria-pressed","false")); $("subchips").hidden = true;
-    return;
-  }
+  if (query.trim()) { renderSearchGrid(); return; }
   const c = CATS.find(x => x[0] === cat);
   const subObj = (c[3]||[]).find(s => s[0] === sub);
   $("catName").textContent = subObj ? (lang==="ar"?subObj[2]:subObj[1]) : catLabel(c);
@@ -1346,8 +1367,7 @@ function toast(msg){ const el = $("toast"); el.textContent = msg; el.hidden = fa
 function openCart(o){ $("drawer").hidden = !o; $("scrim").hidden = !o; }
 
 document.addEventListener("click", e => {
-  if (e.target.closest("[data-mclose]")) openMenu(false);
-  const c = e.target.closest("[data-c]"); if (c) { cat = c.dataset.c; sub = ""; query = ""; $("q").value = ""; $("qClr").hidden = true; renderChips(); renderGrid(); if (c.hasAttribute("data-go")) $("catName").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); return; }
+  const c = e.target.closest("[data-c]"); if (c) { cat = c.dataset.c; sub = ""; query = ""; renderChips(); renderGrid(); if (c.hasAttribute("data-go")) go("catalogue"); return; }
   const s = e.target.closest("[data-s]"); if (s) { sub = s.dataset.s; renderChips(); renderGrid(); return; }
   const o = e.target.closest("[data-open]"); if (o) { openProduct(o.dataset.open, 0, 0, null); return; }
   const zz = e.target.closest("[data-sz]"); if (zz) { openProduct(pv.id, pv.c, pv.i, zz.dataset.sz); return; }
@@ -1371,17 +1391,9 @@ $("dBody").addEventListener("input", e => {
 });
 ["railPrev","railNext"].forEach((id,i) => $(id).onclick = () => { const r = $("rail"); const dir = (i ? 1 : -1) * (document.documentElement.dir === "rtl" ? -1 : 1); r.scrollBy({left: dir * r.clientWidth * .8}); });
 $("openCart").onclick = () => openCart(true);
-function openMenu(o){ $("menu").hidden = !o; $("mScrim").hidden = !o; }
-$("openMenu").onclick = () => openMenu(true); $("closeMenu").onclick = () => openMenu(false); $("mScrim").onclick = () => openMenu(false);
-let qScrolled = false;
-$("q").addEventListener("input", e => { query = e.target.value; $("qClr").hidden = !query; renderChips(); renderGrid();
-  if (query.trim() && !qScrolled) { qScrolled = true; $("catName").scrollIntoView({behavior:"smooth"}); } if (!query.trim()) qScrolled = false; });
-$("q").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); $("catName").scrollIntoView({behavior:"smooth"}); } });
-$("qClr").onclick = () => { query = ""; $("q").value = ""; $("qClr").hidden = true; qScrolled = false; renderChips(); renderGrid(); $("q").focus(); };
-const setHH = () => document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px"); addEventListener("resize", setHH); setHH();
 $("closeCart").onclick = () => openCart(false);
 $("scrim").onclick = () => openCart(false);
-document.addEventListener("keydown", e => { if (e.key === "Escape") { openCart(false); closeProduct(); openMenu(false); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { openCart(false); closeProduct(); openMenu(false); openSearch(false); } });
 $("l-fr").onclick = () => { lang = "fr"; store.set("sk_lang", lang); applyLang(); };
 $("l-ar").onclick = () => { lang = "ar"; store.set("sk_lang", lang); applyLang(); };
 
@@ -1422,7 +1434,7 @@ $("demForm").addEventListener("submit", e => {
 });
 
 const EMAIL = "pharmawithsafira@gmail.com";
-const mtoast = m => { let d = $("mtoast"); if (!d) { d = document.createElement("div"); d.id = "mtoast"; d.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#721D35;color:#fff;padding:10px 16px;border-radius:999px;font-size:.9rem;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:90vw;text-align:center"; document.body.appendChild(d); } d.textContent = m; d.hidden = false; clearTimeout(d._t); d._t = setTimeout(() => d.hidden = true, 3500); };
+const mtoast = m => { let d = $("mtoast"); if (!d) { d = document.createElement("div"); d.id = "mtoast"; d.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#5A1422;color:#fff;padding:10px 16px;border-radius:999px;font-size:.9rem;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:90vw;text-align:center"; document.body.appendChild(d); } d.textContent = m; d.hidden = false; clearTimeout(d._t); d._t = setTimeout(() => d.hidden = true, 3500); };
 const copyEmail = () => (navigator.clipboard ? navigator.clipboard.writeText(EMAIL) : Promise.reject()).then(() => true).catch(() => false);
 document.querySelectorAll(".mail-l").forEach(a => a.addEventListener("click", () => { copyEmail().then(ok => ok && mtoast(lang === "ar" ? "تنسخ الإيميل: " + EMAIL : "Email copié : " + EMAIL)); }));
 $("copyEm").onclick = () => copyEmail().then(ok => { $("copyEm").textContent = t("copied"); if (!ok) { const r = document.createRange(); r.selectNodeContents($("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } });
@@ -1434,6 +1446,104 @@ $("copyBtn").onclick = () => {
 cart = store.get("sk_cart") || {};
 Object.keys(cart).forEach(id => { if (!item(id)) delete cart[id]; });
 lang = store.get("sk_lang") === "ar" ? "ar" : "fr";
+/* ===== NOUVEAU DESIGN : accueil, univers, recherche, menu, navigation ===== */
+const UNIV = [
+ ["visage","Visage & skincare","الوجه والسكين كير",["visage","kbeauty","makeup"],"kb"],
+ ["cheveux","Cheveux","الشعر",["cheveux","aromazone"],"ch"],
+ ["corps","Corps & bien-être","الجسم والصحة",["corps","mainspieds","vitamines","tisanes","dentaire"],"co"],
+ ["parfums","Parfums & coffrets","العطور والكوفريات",["parfums","rituals"],"pa"],
+ ["sacs","Mode","الموضة",["sacs","pyjamas","chaussures","accessoires"],"mo"],
+ ["boxes","Cadeaux & maison","هدايا والدار",["boxes","maison"],"ca"]];
+const BRANDS = ["Balea","Rituals","Aroma-Zone","Beauty of Joseon","Cosrx","Dr. Althea","Medicube","Biodance","Fino","Mivolis","Schaebens","Câline","Isana","Guess"];
+const hasCat = k => P.some(p => p[1] === k);
+const pImg = p => p[7] ? IMG[p[7][0][3][0]] : IMG[p[6]];
+const pickImgs = (cats, n) => { const out = []; for (const k of cats) for (const p of P) { if (out.length >= n) break; if (p[1] === k && !SOLD_OUT.has(p[0]) && pImg(p) && !out.includes(pImg(p))) out.push(pImg(p)); } return out; };
+const norm = x => String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه");
+function searchList(q){
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  return P.filter(p => { const c = CATS.find(x => x[0] === p[1]) || []; const sb = (c[3]||[]).find(x => x[0] === p[2]) || [];
+    const hay = norm([p[3], Array.isArray(p[4]) ? p[4].join(" ") : p[4], c[1], c[2], sb[1], sb[2], (p[7]||[]).map(v => v[0]).join(" ")].join(" "));
+    return words.every(w => hay.includes(w)); }).sort((a,b) => SOLD_OUT.has(a[0]) - SOLD_OUT.has(b[0]));
+}
+function renderSearchGrid(){
+  const list = searchList(query);
+  $("catName").textContent = `${t("q_res")} « ${query.trim()} »`;
+  $("catCount").textContent = list.length ? list.length + " " + t("items") : "";
+  $("grid").innerHTML = list.map(cardHTML).join("");
+  $("extra").innerHTML = list.length ? "" : `<div class="empty"><p>${t("q_none")}</p><a class="btn btn-wine" href="#/demande">${t("empty_b")}</a></div>`;
+  document.querySelectorAll("#chips .chip").forEach(b => b.setAttribute("aria-pressed","false")); $("subchips").hidden = true;
+}
+function renderTiles(){
+  const ar = lang === "ar";
+  $("tiles").innerHTML = UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
+    const im = pickImgs(cats, 1)[0];
+    return `<button type="button" class="zone" data-c="${cats[0]}" data-go><span class="z-img">${im ? `<img src="${im}" alt="" loading="lazy">` : ""}</span><span class="z-txt"><b>${ar?u[2]:u[1]}</b><small>${cats.map(k => catLabel(CATS.find(c => c[0] === k))).join(" · ")}</small></span></button>`; }).join("");
+  renderMenu();
+}
+let slide = 0, slTimer;
+function renderHome(){
+  const S = [["kbeauty","sl1",["kbeauty","visage"]],["aromazone","sl2",["aromazone"]],["cheveux","sl3",["cheveux"]]].filter(x => hasCat(x[0]));
+  $("slides").innerHTML = S.map((x,i) => { const im = pickImgs(x[2], 3);
+    return `<div class="slide${i===slide?" on":""}" data-i-sl="${i}"><div class="wrap sl-in"><div class="sl-txt"><p class="kicker">${t(x[1]+"_e")}</p><h2>${t(x[1]+"_h")}</h2><button type="button" class="btn btn-light" data-c="${x[0]}" data-go>${t(x[1]+"_b")} <span class="flip">→</span></button></div><div class="sl-art">${im.map((m,j) => `<span class="ph${j}"><img src="${m}" alt="" ${i===0&&j===0?'fetchpriority="high"':'loading="lazy"'}></span>`).join("")}</div></div></div>`; }).join("");
+  $("dots").innerHTML = S.map((_,i) => `<button type="button" data-dot="${i}" aria-label="Slide ${i+1}" aria-pressed="${i===slide}"></button>`).join("");
+  const counts = BRANDS.map(b => [b, b === "Aroma-Zone" ? P.filter(p => p[1] === "aromazone").length : P.filter(p => norm(p[3]).includes(norm(b))).length]).filter(b => b[1] > 0);
+  $("brands").innerHTML = counts.map(([b,n]) => `<button type="button" class="brand-t" data-brand="${b}"><b>${b}</b><small>${n} ${t("items")}</small></button>`).join("");
+  $("q").placeholder = t("q_ph"); $("waFloat").href = wa(t("wa_hi"));
+}
+function showSlide(i){ const n = $("slides").children.length; if (!n) return; slide = (i + n) % n;
+  [...$("slides").children].forEach((el,j) => el.classList.toggle("on", j === slide));
+  [...$("dots").children].forEach((el,j) => el.setAttribute("aria-pressed", j === slide)); }
+function autoSlide(){ clearInterval(slTimer); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; slTimer = setInterval(() => showSlide(slide + 1), 5500); }
+function renderMenu(){
+  const ar = lang === "ar";
+  const nav = [["#/","m_home"],["#/catalogue","m_new"],["#/demande","nav_dem"],["#/fidelite","nav_fid"],["#/contact","m_info"]];
+  $("mBody").innerHTML = nav.map(n => `<a href="${n[0]}">${t(n[1])}<span class="flip">›</span></a>`).join("") +
+    UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
+      return `<details><summary>${ar?u[2]:u[1]}</summary>${cats.map(k => { const c = CATS.find(x => x[0] === k); return `<button type="button" data-c="${k}" data-go>${catLabel(c)}<span>${P.filter(p => p[1] === k).length}</span></button>`; }).join("")}</details>`; }).join("") +
+    `<a class="m-wa" href="${wa(t("wa_hi"))}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>${t("m_wa")}</a>`;
+}
+function renderSearch(){
+  const q = $("q").value.trim();
+  if (!q) { $("sRes").innerHTML = `<p class="s-lab">${t("q_pop")}</p><div class="s-pop">${["Retinol","Medicube","Biodance","Huile","Shampoing","Rituals","Vitamine C","Pyjama"].map(w => `<button type="button" data-qw="${w}">${w}</button>`).join("")}</div>
+    <p class="s-lab">${t("q_cats")}</p><div class="s-pop">${CATS.filter(c => hasCat(c[0])).map(c => `<button type="button" data-c="${c[0]}" data-go>${catLabel(c)}</button>`).join("")}</div>`; return; }
+  const list = searchList(q);
+  $("sRes").innerHTML = list.length ? `<div class="s-list">${list.slice(0,8).map(p => `<button type="button" class="s-item" data-qw="${p[3].replace(/"/g,"&quot;")}"><span>${pImg(p) ? `<img src="${pImg(p)}" alt="" loading="lazy">` : ""}</span><span><b>${p[3]}</b><small>${SOLD_OUT.has(p[0]) ? t("rupt") : (p[5] ? p[5] + " DH" : "")}</small></span></button>`).join("")}</div><button type="button" class="btn btn-wine s-all" data-qall>${t("q_all")} (${list.length})</button>`
+    : `<div class="empty"><p>${t("q_none")}</p><a class="btn btn-wine" href="#/demande">${t("empty_b")}</a></div>`;
+}
+function runQuery(q){ query = q; $("q").value = q; renderChips(); renderGrid(); openSearch(false); go("catalogue"); }
+function openSearch(o){ $("search").hidden = !o; document.body.classList.toggle("lock", o || !$("menu").hidden); if (o) { renderSearch(); setTimeout(() => $("q").focus(), 30); } }
+function openMenu(o){ $("menu").hidden = !o; $("mScrim").hidden = !o; document.body.classList.toggle("lock", o); }
+function go(v){ const h = "#/" + v; if (location.hash === h) route(); else location.hash = h; }
+function route(){
+  const h = location.hash;
+  let v = "home";
+  if (/^#\/catalogue/.test(h) || h === "#catalogue") v = "catalogue";
+  else if (/demande/.test(h)) v = "demande";
+  else if (/fidelite/.test(h)) v = "fidelite";
+  else if (/contact|livraison/.test(h)) v = "contact";
+  document.querySelectorAll("[data-view]").forEach(el => el.hidden = el.dataset.view !== v);
+  openMenu(false); openSearch(false);
+  if (h === "#blackfriday" || h === "#bf-grid") { setTimeout(() => { const el = $("bf-grid"); if (el && !$("blackfriday").hidden) el.scrollIntoView(); }, 60); return; }
+  scrollTo({top:0});
+  if (v === "catalogue") requestAnimationFrame(() => { const ch = $("chips"), a = ch.querySelector('.chip[aria-pressed="true"]'); if (a) { const r = a.getBoundingClientRect(), c = ch.getBoundingClientRect(); ch.scrollBy({left: (r.left + r.width/2) - (c.left + c.width/2)}); } });
+}
+addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const d = e.target.closest("[data-dot]"); if (d) { showSlide(+d.dataset.dot); autoSlide(); return; }
+  const b = e.target.closest("[data-brand]"); if (b) { const n = b.dataset.brand; if (n === "Aroma-Zone") { cat = "aromazone"; sub = ""; query = ""; $("q").value = ""; renderChips(); renderGrid(); go("catalogue"); } else runQuery(n); return; }
+  const w = e.target.closest("[data-qw]"); if (w) { runQuery(w.dataset.qw); return; }
+  if (e.target.closest("[data-qall]")) { runQuery($("q").value.trim()); return; }
+  if (e.target.closest("#menu a[href^='#']")) openMenu(false);
+}, true);
+$("openMenu").onclick = () => openMenu(true); $("closeMenu").onclick = () => openMenu(false); $("mScrim").onclick = () => openMenu(false);
+$("openSearch").onclick = () => openSearch(true); $("closeSearch").onclick = () => openSearch(false);
+$("q").addEventListener("input", renderSearch);
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && $("q").value.trim()) { e.preventDefault(); runQuery($("q").value.trim()); } });
+const setHH = () => document.documentElement.style.setProperty("--hh", document.querySelector(".hd").offsetHeight + "px"); addEventListener("resize", setHH); setHH();
+let tx = 0; $("slides").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive:true});
+$("slides").addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) { showSlide(slide + ((dx < 0) !== (document.documentElement.dir === "rtl") ? 1 : -1)); autoSlide(); } });
+autoSlide();
+
 applyLang();
-if (location.hash === "#blackfriday" || location.hash === "#bf-grid") setTimeout(() => { const el = $(location.hash.slice(1)); if (el && !$("blackfriday").hidden) el.scrollIntoView(); }, 60);
+route();
 </script>
