@@ -649,6 +649,9 @@ html[dir="rtl"] .marquee .track{animation-name:mqr}
 .marquee{overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .marquee::-webkit-scrollbar{display:none}
 .marquee .track{animation:none!important}
+
+.tt-img{position:relative}
+.tt-badge{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--wine);color:#F7EDE6;font-size:.5rem;letter-spacing:.16em;padding:3px 6px;font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -871,7 +874,7 @@ html[dir="rtl"] .marquee .track{animation-name:mqr}
 const PHONE = "212662416680";
 const DELIVERY = { agadir: 15, other: 35 };
 const PACK = new Set(["v_mela","v_biotin","v_maenner","v_female","amp_hya","vz","vmg","vmu","vfe","vb12","vca","vmm","vim","vc","cap_aug","cap_ret","cap_q10","cap_hya","cap_vitc"]);
-const NEW_IN = ["ey1","so1","sm2","sm1","sm5","im1","so2","sm6","az1","az6","az5","az9","vp1","kb18","vg4","kb1","kb12","hb2","rv1","pc1","hb7","r1","r3","p1","f3","l10","l8","r4","sh1","f2","l3","b3","b1","b5","b4","b2","cap5","cap2","cap4","l1","p3","k2","h1","cap3","cap1"];
+const NEW_IN = ["ey1","so1","sm2","sm1","sm5","im1","so2","sm6","az1","az6","az5","az9","kb18","vg4","kb1","kb12","hb2","rv1","pc1","hb7","r1","r3","p1","f3","l10","l8","r4","sh1","f2","l3","b3","b1","b5","b4","b2","cap5","cap2","cap4","l1","p3","k2","h1","cap3","cap1"];
 const BOX_DISCOUNT = 0.10, BOX_MIN = 5;
 const SPRAY_IDS = ["dd1", "dd2", "dd3", "dd4", "dd5", "dd10", "dd11", "dd12", "dd13", "dd14", "dd20", "dd21", "dd22"], ROLL_IDS = ["dd15", "dd16", "dd17", "dd18", "dd19", "ro1", "ro2"], HC_IDS = ["hc1","hc2","hc3","hc4","hc5","hc6","hc7"], FM_IDS = ["fm1","fm2"], CAP_IDS = ["cap1","cap2","cap3","cap4","cap5"];
 const BF_END = new Date("2027-03-01T00:00:00+01:00");
@@ -881,7 +884,7 @@ const PARTNERS = {"IKRAM": "Ikram", "ROKAYA": "Rokaya", "KHADIJA": "Khadija"};
 const PROMO = {}; // id -> [old price, bundle price for 2 or 0]
 const OLDP = {"vp1": 154, "hs1": 45, "hs2": 45, "hs4": 45, "mh4": 45, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
 /* Rupture de stock : ajouter / retirer les id ici */
-const SOLD_OUT = new Set(["kb3","t1","t2","t3","t7","t8","v4","v5","v6","vg1","tp3","bl3","br2","pc1","gd1","gd2","gd4","gd11","dd1","dd2","dd3","dd4","dd10","dd13","dd15","dd16","dd17","dd18","dd19","hb2","hb3","hb6","hm1","g1","g2","g3","cap1","cap2","cap5","lb2","cr1","cr4","cr5","co1","sv2","s1","k1","k3","k4","fi1","fi2","fi3","fi4","fi5"]);
+const SOLD_OUT = new Set(["kb3","f1","h1","t1","t2","t3","t7","t8","v4","v5","v6","vg1","tp3","bl3","br2","pc1","gd1","gd2","gd4","gd11","dd1","dd2","dd3","dd4","dd10","dd13","dd15","dd16","dd17","dd18","dd19","hb2","hb3","hb6","hm1","g1","g2","g3","cap1","cap2","cap5","lb2","cr1","cr4","cr5","co1","sv2","s1","k1","k3","k4","fi1","fi2","fi3","fi4","fi5"]);
 /* Produit mis en avant tout en haut du site (laisser vide "" pour le cacher) */
 const SPOT_ID = "";
 const BF_PACKS = {pc1:139, rv1:125, rv2:125, k7:199, k8:209, k2:199, kb1:159, k4:239, k5:229, kb18:249, fi1:199, fi2:219, fi3:199, fi4:199, fi5:499, p1:149, p2:149, p4:149, p3:139, p5:139, hb3:199};
@@ -924,7 +927,6 @@ const P = [
  ["az10","aromazone","huiles","Huile de Pépins de Raisin",["Réparatrice & protectrice, peaux mixtes et cheveux fins · Made in France · Commande sur demande · avance 50 %","خفيفة، للشعر الرقيق و البشرة المختلطة · طلب خاص · تسبيق 50%"],89,null,[["100 ml","100 ml","#E9D9C2",["az_raisin"],89],["250 ml","250 ml","#E9D9C2",["az_raisin"],119]],"size"],
  ["az5","aromazone","soins","Sérum Acide Hyaluronique 3,5 %",["Concentré hydratant & repulpant · Cosmos Natural · Made in France · Commande sur demande · avance 50 %","ترطيب قوي و بشرة مليانة · طلب خاص · تسبيق 50%"],109,null,[["30 ml","30 ml","#E9D9C2",["az_hya"],109],["100 ml","100 ml","#E9D9C2",["az_hya"],239]],"size"],
  ["az4","aromazone","soins","Vinaigre de Grenade",["Rinçage capillaire naturel : protection & brillance · bio · Made in France · Commande sur demande · avance 50 %","لمعان و حماية للشعر بعد الشامبو · طلب خاص · تسبيق 50%"],79,null,[["250 ml","250 ml","#E9D9C2",["az_grenade"],79]],"size"],
- ["vp1","vitamines","gelules","Pack Couple 💑",["Mivolis Männer Aktiv (lui) + sanotact Female Energie (elle) · énergie & vitalité","Mivolis Männer Aktiv (ليه) + sanotact Female Energie (ليها) · طاقة و حيوية"],139,null,[["Lui + elle","هو + هي","#5A1422",["v_maenner","v_female"]]],"size"],
  ["f1","parfums","femme","Câline Fleur Noir","Eau de parfum · notes florales gourmandes",129,null,[["60 ml","60 ml","#1E1B1B",["fn1"]]],"size"],
  ["f2","parfums","femme","Câline Élixir Floral","Eau de parfum · litchi, rose, pivoine, vanille",129,null,[["60 ml","60 ml","#E9C9CF",["ef1","ef2"]]],"size"],
  ["f3","parfums","femme","Câline Madame Chérie","Eau de parfum · cerise noire, amande, vanille",129,null,[["60 ml","60 ml","#8C2A35",["mc1","mc2"]]],"size"],
@@ -1187,7 +1189,6 @@ const P = [
  ["kb18","kbeauty","serums","d'Alba White Truffle First Spray Serum",["Brume-sérum bi-phase à la truffe blanche d'Italie : peau hydratée et lumineuse · 100 ml","سيروم سبراي بالترافل الأبيض: ترطيب وإشراقة · 100 مل"],269,"k_dalba"],
  ["dd20","corps","deo","Balea Déo Soft Flower",["Campanule et hortensia, 0 % aluminium, 24 h · 200 ml","ريحة ورد ناعمة، بلا ألمنيوم · 200 مل"],29,"d_trio"],
  ["dd21","corps","deo","Balea Déo Sweet Sunshine",["Fruits tropicaux, 0 % aluminium, 24 h · 200 ml","ريحة فواكه استوائية، بلا ألمنيوم · 200 مل"],29,"d_trio"],
- ["fc7","mainspieds","cpieds","Balea Gommage pieds Feel Well",["Litsea et grains exfoliants : pieds lisses et doux · 75 ml","مقشر الرجلين، كينعم الرجلين"],32,"fp_feel"],
  ["ho4","cheveux","soins","Balea Professional Huile Plex Care",["Renforce la fibre, cheveux colorés, décolorés et abîmés","زيت Plex Care للشعر المصبوغ والمضرور"],45,null],
  ["ap4","cheveux","apres","Balea Professional Après-shampoing Plex Care",["Comble les zones abîmées, complexe 3 protéines · 200 ml","بلسم Plex Care للشعر المصبوغ والمضرور · 200 مل"],45,null],
  ["hm1","cheveux","soins","Balea Professional Masque Oil Repair Intensiv",["Sans silicone, cheveux extrêmement secs et cassants · 300 ml · avec l'huile Oil Repair = 109 DH","ماسك Oil Repair للشعر الناشف بزاف · 300 مل · مع الزيت = 109 درهم"],69,null],
@@ -1196,7 +1197,6 @@ const P = [
  ["hc10","mainspieds","cmains","Balea Baume mains & ongles Camomille",["Extrait de camomille, apaise les mains sollicitées · 100 ml","بلسم اليدين والأظافر بالبابونج"],25,null],
  ["dd22","corps","deo","Balea Déo Warm Wishes",["Cerise et rose, 0 % aluminium · édition limitée · 200 ml","ريحة الكرز والورد، بلا ألمنيوم"],29,null],
  ["vg5","vitamines","gelules","Mara expert Melatonin Easy Strips",["1 mg mélatonine + 1 mg vitamine B6, fond sur la langue, menthe douce, sans sucre, vegan · 24 strips · adultes uniquement","1 ملغ ميلاتونين + فيتامين B6، كيدوب فاللسان، بنعناع، بلا سكر · 24 شريط · للكبار فقط"],59,"v_mela"],
- ["co6","corps","gommage","Gommage sucre brun & chia","Visage et corps",25],
  ["co9","mainspieds","cpieds","Balea Baume pieds & ongles",["Karité et vitamines, pieds et ongles nourris · 100 ml","بلسم الرجلين والأظافر"],45,"fc_nagel"],
  ["co15","corps","homme","Balea Men After-shave Fresh",["Effet rafraîchissant, régénère et apaise · 100 ml","أفتر شيف منعش · 100 مل"],49,"as_fresh"],
  ["co16","corps","homme","Balea Men Mousse à raser Fresh",["Complexe rafraîchissant, hydrate · 300 ml","رغوة الحلاقة المنعشة · 300 مل"],45,"rsm_fresh"],
@@ -1595,7 +1595,8 @@ lang = store.get("sk_lang") === "ar" ? "ar" : "fr";
 const UNIV = [
  ["visage","Visage & skincare","الوجه والسكين كير",["visage","kbeauty","makeup"],"kb"],
  ["cheveux","Cheveux","الشعر",["cheveux","aromazone"],"ch"],
- ["corps","Corps & bien-être","الجسم والصحة",["corps","mainspieds","vitamines","tisanes","dentaire"],"co"],
+ ["corps","Corps & soins","الجسم",["corps","mainspieds"],"co"],
+ ["sante","Santé & bien-être","الصحة والراحة",["vitamines","tisanes","dentaire"],"sa"],
  ["parfums","Parfums & coffrets","العطور والكوفريات",["parfums","rituals"],"pa"],
  ["sacs","Lingerie & pyjamas","اللانجري والبيجامات",["sacs","pyjamas","chaussures","accessoires"],"mo"],
  ["boxes","Cadeaux & maison","هدايا والدار",["boxes","maison"],"ca"]];
@@ -1659,14 +1660,19 @@ const UT = {
    ["masques","Masques","الماسكات",K("masque")],["huiles","Huiles & macérats","الزيوت",K("huile","macerat","oil")],
    ["soins","Sérums, sprays & parfums","سيروم وسپراي وعطر",K("serum","spray","parfum")],["henne","Henné & soins naturels","الحنة والطبيعي",K("henne","vinaigre")]],
  corps: [["douche","Gels douche & savons","جيل الدوش والصابون",K("douche","duschgel","savon")],["packs","Packs","الپاكات",K("pack")],["deo","Déodorants","الديودوران",K("deo","roll-on","transpirant")],["brumes","Brumes parfumées","البرومات",K("brume")],["rasage","Rasage","الحلاقة",K("rasage","raser","rasoir","after-shave")],
-   ["mains","Mains","اليدين",C("mainspieds") && K("mains")],["pieds","Pieds","الرجلين",K("pieds","chaussettes")],["lait","Laits & crèmes corps","لوسيون وكريمات الجسم",K("lotion","creme","baume","body","huile","gommage")],
-   ["vitamines","Vitamines & bonbons","الفيتامينات",C("vitamines")],["tisanes","Tisanes","الأعشاب",C("tisanes")],["dentaire","Hygiène dentaire","الأسنان",C("dentaire")]],
+   ["mains","Mains","اليدين",C("mainspieds") && K("mains")],["pieds","Pieds","الرجلين",K("pieds","chaussettes")],["lait","Laits & crèmes corps","لوسيون وكريمات الجسم",K("lotion","creme","baume","body","huile","gommage")] ],
+ sante: [["effervescents","Vitamines effervescentes","فيتامينات فوارة",p => p[1] === "vitamines" && p[2] === "effervescents"],["gelules","Gélules & compléments","كبسولات ومكملات",p => p[1] === "vitamines" && p[2] === "gelules"],
+   ["bonbons","Bonbons gorge","حلوى الحلق",p => p[1] === "vitamines" && p[2] === "bonbons"],["tisanes","Tisanes","التيزانات",p => p[1] === "tisanes" && p[2] !== "enfants"],["tisenf","Tisanes enfants","تيزانات الأطفال",p => p[1] === "tisanes" && p[2] === "enfants"],
+   ["dentaire","Hygiène dentaire","نظافة الأسنان",C("dentaire")],["vitamines","Vitamines","الفيتامينات",C("vitamines")]],
  parfums: [["femme","Parfums femme","عطور النساء",p => p[1] === "parfums" && p[2] === "femme"],["homme","Parfums homme","عطور الرجال",p => p[1] === "parfums" && p[2] === "homme"],["coffret","Coffrets parfum","كوفريات العطور",p => p[1] === "parfums" && p[2] === "coffret"],
    ["ritsets","Coffrets Rituals","كوفريات Rituals",p => p[1] === "rituals" && p[2] === "sets"],["ritautres","Soins Rituals","منتجات Rituals",p => p[1] === "rituals" && p[2] === "autres"],["parfums","Parfums","العطور",C("parfums")],["rituals","Rituals","Rituals",C("rituals")]],
- sacs: [["pyjamas","Pyjamas","البيجامات",p => p[1] === "pyjamas" && p[2] === "pyjamas"],["chemises","Chemises de nuit","قمجان النوم",p => p[1] === "pyjamas" && p[2] === "chemises"],["soutiens","Soutiens-gorge","السوتيانات",p => p[1] === "pyjamas" && p[2] === "soutiens"],
-   ["culottes","Culottes","الكيلوطات",p => p[1] === "pyjamas" && p[2] === "culottes"],["ensembles","Ensembles lingerie","أطقم لانجري",p => p[1] === "pyjamas" && p[2] === "ensembles"],["thermique","Thermique","ملابس حرارية",p => p[1] === "pyjamas" && p[2] === "thermique"],
-   ["lingerie","Lingerie & nuit","لانجري وملابس النوم",C("pyjamas")],["chaussures","Chaussons & chaussettes","الشوسون والتقاشر",C("chaussures")],["accessoires","Accessoires","الأكسسوارات",C("accessoires")]],
- boxes: [["boxes","Boxes cadeaux","بوكسات الهدايا",C("boxes")],["maison","Maison","الدار",C("maison")]]
+ sacs: [["pyjamas","Pyjamas","البيجامات",p => p[1] === "pyjamas" && p[2] === "pyjamas"],["chaussettes","Chaussettes","التقاشر",p => p[1] === "chaussures" && inName(p,"chaussettes")],
+   ["pantoufles","Pantoufles","البانطوفلات",C("chaussures")],["thermique","Thermique","ملابس حرارية",p => p[1] === "pyjamas" && p[2] === "thermique"],
+   ["chemises","Chemises de nuit","قمجان النوم",p => p[1] === "pyjamas" && p[2] === "chemises"],["soutiens","Soutiens-gorge","السوتيانات",p => p[1] === "pyjamas" && p[2] === "soutiens"],
+   ["culottes","Culottes","الكيلوطات",p => p[1] === "pyjamas" && p[2] === "culottes"],["ensembles","Ensembles lingerie","أطقم لانجري",p => p[1] === "pyjamas" && p[2] === "ensembles"],
+   ["lingerie","Lingerie & nuit","لانجري وملابس النوم",C("pyjamas")],["accessoires","Accessoires","الأكسسوارات",C("accessoires")]],
+ boxes: [["lady","Lady Box","Lady Box",p => p[1] === "boxes" && p[2] === "lady","LADY"],["gentleman","Gentleman Box","Gentleman Box",p => p[1] === "boxes" && p[2] === "gentleman","GENTLEMAN"],
+   ["own","Crée ta box","صاوبي البوكس ديالك",p => p[1] === "boxes" && p[2] === "own"],["boxes","Boxes cadeaux","بوكسات الهدايا",C("boxes")],["maison","Maison","الدار",C("maison")]]
 };
 let univ = "", utype = "";
 const uObj = () => UNIV.find(u => u[0] === univ);
@@ -1678,7 +1684,7 @@ function renderTypeRail(groups, sel, title, count){
   const out = g => g[1].every(p => SOLD_OUT.has(p[0])) || g[0][0].endsWith("fino"); groups = groups.filter(g => !out(g)).concat(groups.filter(out));
   const ar = lang === "ar", tl = g => ar ? g[0][2] : g[0][1];
   const img = list => { const p = list.find(x => !SOLD_OUT.has(x[0]) && pImg(x)) || list.find(x => pImg(x)); return p ? pImg(p) : ""; };
-  const tiles = groups.map(g => `<button type="button" class="type-t" data-ut="${g[0][0]}" aria-pressed="${sel&&sel[0][0]===g[0][0]}"><span class="tt-img"><img src="${img(g[1])}" alt="" loading="lazy"></span><span class="tt-l">${tl(g)}</span></button>`).join("");
+  const tiles = groups.map(g => `<button type="button" class="type-t" data-ut="${g[0][0]}" aria-pressed="${sel&&sel[0][0]===g[0][0]}"><span class="tt-img"><img src="${img(g[1])}" alt="" loading="lazy">${g[0][4] ? `<b class="tt-badge">${g[0][4]}</b>` : ""}</span><span class="tt-l">${tl(g)}</span></button>`).join("");
   $("chips").hidden = true; $("subchips").hidden = true;
   $("catName").textContent = sel ? `${title} · ${tl(sel)}` : title;
   $("catCount").textContent = (sel ? sel[1].length : count) + " " + t("items");
@@ -1711,7 +1717,7 @@ function renderUnivGrid(){
 function renderTiles(){
   const ar = lang === "ar";
   $("tiles").innerHTML = UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
-    const LN = {visage:"visage",cheveux:"cheveux",corps:"corps",parfums:"parfums",sacs:"nuit",boxes:"cadeaux"};
+    const LN = {visage:"visage",cheveux:"cheveux",corps:"corps",sante:"sante",parfums:"parfums",sacs:"nuit",boxes:"cadeaux"};
     return `<button type="button" class="zone line" data-univ="${u[0]}"><span class="z-img"><img src="hero/${["visage","cheveux","corps","nuit"].includes(LN[u[0]]) ? "z_"+LN[u[0]]+".webp" : "line_"+LN[u[0]]+".svg"}" alt="" loading="lazy"></span><span class="z-txt"><b>${ar?u[2]:u[1]}</b><small>${cats.map(k => catLabel(CATS.find(c => c[0] === k))).join(" · ")}</small></span></button>`; }).join("");
   renderMenu();
 }
