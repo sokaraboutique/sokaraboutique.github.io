@@ -329,20 +329,17 @@ html[lang="ar"] .topbar{letter-spacing:0;font-size:.8rem}
 .sl-txt h2{color:var(--cream);font-size:clamp(2.4rem,5.5vw,4.4rem);font-weight:400;line-height:1.02;text-transform:uppercase;letter-spacing:.01em;margin-bottom:26px}
 html[lang="ar"] .sl-txt h2{text-transform:none;font-weight:700;line-height:1.25}
 .sl-txt h2 em{text-transform:none;font-style:italic;color:#E7C3B9}
-.sl-art{position:relative;height:100%;min-height:300px}
-.sl-art span{position:absolute;overflow:hidden;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.35)}
-.sl-art img{width:100%;height:100%;object-fit:cover;display:block}
-.sl-art .ph0{width:46%;aspect-ratio:3/4;left:27%;top:12%;z-index:2;border-radius:200px 200px 0 0}
-.sl-art .ph1{width:32%;aspect-ratio:1;left:2%;top:38%;border-radius:50%}
-.sl-art .ph2{width:30%;aspect-ratio:4/5;right:2%;top:24%}
+.sl-art{position:relative;height:100%;min-height:300px;display:grid;place-items:center}
+.sl-art img.scene{width:100%;max-width:620px;aspect-ratio:1200/750;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.32);display:block}
 .sl-dots{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3}
 .sl-dots button{width:26px;height:3px;border:0;padding:0;background:rgba(239,225,206,.35);cursor:pointer}
 .sl-dots button[aria-pressed="true"]{background:var(--cream)}
 @media (max-width:760px){
  .slides,.sl-in{min-height:0;height:auto}
- .slides{height:560px}
- .sl-in{grid-template-columns:1fr;height:560px;align-content:start;padding-top:22px;gap:0}
- .sl-art{order:-1;height:300px;min-height:0}
+ .slides{height:470px}
+ .sl-in{grid-template-columns:1fr;height:470px;align-content:start;padding-top:20px;gap:6px}
+ .sl-art{order:-1;min-height:0}
+ .sl-art{height:auto;padding-top:4px} .sl-art img.scene{width:100%}
  .sl-txt{text-align:center;padding-top:8px}
  .sl-txt h2{font-size:2.3rem;margin-bottom:18px}
 }
@@ -715,7 +712,7 @@ html[dir="rtl"] .box-z::after{background:linear-gradient(270deg,rgba(66,18,31,.9
             <div><b>Email</b><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="mailto:pharmawithsafira@gmail.com" target="_blank" rel="noopener" class="mail-l" id="email" style="font-weight:600;word-break:break-all;border:0;padding:0;background:none;display:inline;text-decoration:underline;text-underline-offset:3px">pharmawithsafira@gmail.com</a><button class="copy" type="button" id="copyEm" data-i="copy"></button></span></div>
             <a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener"><b>Instagram</b><span>@sokara.boutique</span></a>
             <a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener"><b>TikTok</b><span>@sokara.boutique</span></a>
-            <a href="https://www.facebook.com/share/1ACCRoSWqN/" target="_blank" rel="noopener"><b>Facebook</b><span>SOKARA Boutique</span></a>
+            <a href="https://www.facebook.com/Sokara.boutique" target="_blank" rel="noopener"><b>Facebook</b><span>Sokara.boutique</span></a>
           </div>
         </div>
         <div class="panel">
@@ -734,7 +731,7 @@ html[dir="rtl"] .box-z::after{background:linear-gradient(270deg,rgba(66,18,31,.9
     <div class="ft-brand"><b>SOKARA</b><small>BOUTIQUE</small><p data-i="foot"></p></div>
     <div><h4 data-i="f_shop"></h4><a href="#/catalogue" data-i="nav_cat"></a><a href="#/demande" data-i="nav_dem"></a><a href="#/fidelite" data-i="nav_fid"></a></div>
     <div><h4 data-i="f_help"></h4><a href="#/contact" data-i="m_info"></a><a href="https://wa.me/212662416680" target="_blank" rel="noopener">WhatsApp · 0662 416 680</a></div>
-    <div><h4 data-i="f_follow"></h4><a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/1ACCRoSWqN/" target="_blank" rel="noopener">Facebook</a></div>
+    <div><h4 data-i="f_follow"></h4><a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/Sokara.boutique" target="_blank" rel="noopener">Facebook</a></div>
   </div>
   <div class="wrap ft-bot">© SOKARA Boutique · 2027</div>
 </footer>
@@ -1182,8 +1179,8 @@ const T = {
  h_univ:["Nos univers","العوالم ديالنا"], h_univ_p:["Trouvez vite ce qu'il vous faut","لقاي اللي بغيتي بسرعة"], h_brands:["Nos marques","الماركات ديالنا"], see_all:["Voir tout","شوفي الكل"], back:["Accueil","الرئيسية"],
  tr1:["100 % authentiques","أصلية 100%"], tr2:["Achetés en Europe","مشرية من أوروبا"], tr3:["Livraison partout au Maroc","التوصيل لكاع المدن"], tr4:["Paiement à la livraison","الخلاص عند الاستلام"],
  sl1_e:["Skincare coréenne","السكين كير الكوري"], sl1_h:["Les essentiels<br><em>coréens</em>","أساسيات<br><em>السكين كير الكوري</em>"], sl1_b:["Découvrir","اكتشفي"],
- sl2_e:["Aroma-Zone · France","Aroma-Zone · فرنسا"], sl2_h:["Huiles & soins<br><em>naturels</em>","زيوت وعناية<br><em>طبيعية</em>"], sl2_b:["Découvrir","اكتشفي"],
- sl3_e:["Cheveux","الشعر"], sl3_h:["Des cheveux<br><em>brillants</em>","شعر<br><em>لامع</em>"], sl3_b:["Découvrir","اكتشفي"],
+ sl2_e:["dm · Balea · Allemagne","dm · Balea · ألمانيا"], sl2_h:["Le meilleur<br><em>de dm</em>","الأحسن<br><em>من dm</em>"], sl2_b:["Découvrir","اكتشفي"],
+ sl3_e:["Primark","Primark"], sl3_h:["Pyjamas<br><em>cocooning</em>","بيجامات<br><em>دافيين</em>"], sl3_b:["Découvrir","اكتشفي"],
  dcta_e:["Sur demande","طلب خاص"], dcta_h:["Un produit d'Europe ? <em>Envoyez le lien.</em>","بغيتي شي منتوج من أوروبا؟ <em>صيفطي اللينك.</em>"], dcta_p:["dm, Rossmann, Douglas, Sephora, Primark, Zara… on l'achète pour vous.","dm، Rossmann، Douglas، Sephora، Primark، Zara… كنشريوه ليك."], dcta_b:["Commander sur demande","طلب خاص"],
  fcta_h:["Votre carte fidélité","بطاقة الوفاء ديالك"], fcta_p:["5 commandes = un cadeau · 10 commandes = −10 %","5 طلبيات = هدية · 10 طلبيات = −10%"], fcta_b:["Voir ma carte","شوفي البطاقة"],
  f_shop:["Boutique","المتجر"], f_help:["Aide","المساعدة"], f_follow:["Suivez-nous","تابعينا"],
@@ -1544,9 +1541,8 @@ function renderTiles(){
 }
 let slide = 0, slTimer;
 function renderHome(){
-  const S = [["kbeauty","sl1",["kbeauty","visage"]],["aromazone","sl2",["aromazone"]],["cheveux","sl3",["cheveux"]]].filter(x => hasCat(x[0]));
-  $("slides").innerHTML = S.map((x,i) => { const im = pickImgs(x[2], 3);
-    return `<div class="slide${i===slide?" on":""}" data-i-sl="${i}"><div class="wrap sl-in"><div class="sl-txt"><p class="kicker">${t(x[1]+"_e")}</p><h2>${t(x[1]+"_h")}</h2><button type="button" class="btn btn-light" data-c="${x[0]}" data-go>${t(x[1]+"_b")} <span class="flip">→</span></button></div><div class="sl-art">${im.map((m,j) => `<span class="ph${j}"><img src="${m}" alt="" ${i===0&&j===0?'fetchpriority="high"':'loading="lazy"'}></span>`).join("")}</div></div></div>`; }).join("");
+  const S = [["kskin","sl1","hero/kskin.webp"],["balea","sl2","hero/dm.webp"],["primark","sl3","hero/primark.webp"]];
+  $("slides").innerHTML = S.map((x,i) => `<div class="slide${i===slide?" on":""}"><div class="wrap sl-in"><div class="sl-txt"><p class="kicker">${t(x[1]+"_e")}</p><h2>${t(x[1]+"_h")}</h2><button type="button" class="btn btn-light" data-brand="${x[0]}">${t(x[1]+"_b")} <span class="flip">→</span></button></div><div class="sl-art"><img class="scene" src="${x[2]}" alt="" ${i===0?'fetchpriority="high"':'loading="lazy"'}></div></div></div>`).join("");
   $("dots").innerHTML = S.map((_,i) => `<button type="button" data-dot="${i}" aria-label="Slide ${i+1}" aria-pressed="${i===slide}"></button>`).join("");
   const ar = lang === "ar";
   $("brands").innerHTML = BR.map(b => { const list = P.filter(p => !HIDE.has(p[1]) && b[5](p)); if (!list.length) return "";
