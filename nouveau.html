@@ -1718,7 +1718,7 @@ function renderTiles(){
   const ar = lang === "ar";
   $("tiles").innerHTML = UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
     const LN = {visage:"visage",cheveux:"cheveux",corps:"corps",sante:"sante",parfums:"parfums",sacs:"nuit",boxes:"cadeaux"};
-    return `<button type="button" class="zone line" data-univ="${u[0]}"><span class="z-img"><img src="hero/${["visage","cheveux","corps","nuit"].includes(LN[u[0]]) ? "z_"+LN[u[0]]+".webp" : "line_"+LN[u[0]]+".svg"}" alt="" loading="lazy"></span><span class="z-txt"><b>${ar?u[2]:u[1]}</b><small>${cats.map(k => catLabel(CATS.find(c => c[0] === k))).join(" · ")}</small></span></button>`; }).join("");
+    return `<button type="button" class="zone line" data-univ="${u[0]}"><span class="z-img"><img src="hero/${["visage","cheveux","corps","nuit","sante"].includes(LN[u[0]]) ? "z_"+LN[u[0]]+".webp" : "line_"+LN[u[0]]+".svg"}" alt="" loading="lazy"></span><span class="z-txt"><b>${ar?u[2]:u[1]}</b><small>${cats.map(k => catLabel(CATS.find(c => c[0] === k))).join(" · ")}</small></span></button>`; }).join("");
   renderMenu();
 }
 let slide = 0, slTimer;
