@@ -709,6 +709,18 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
 .ab-txt ul{padding-inline-start:18px;margin:0 0 14px}.ab-txt li{margin-bottom:10px;line-height:1.6}
 .ab-cta{display:grid;gap:10px;margin:18px 0 10px}@media(min-width:640px){.ab-cta{grid-template-columns:1fr 1fr}}
 .ab-cta .btn{justify-content:center}.ab-note{color:var(--muted);font-size:.8rem;text-align:center}
+
+.cl-lead{color:var(--muted);margin:4px 0 14px}
+.cl-form{display:grid;gap:10px;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.cl-form h3{font-family:var(--display);font-weight:500;font-size:1.4rem;color:var(--wine);margin:0}
+.cl-form label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.cl-form input:not([type=checkbox]),.cl-form select{border:1px solid rgba(114,29,53,.3);background:var(--bg);padding:12px 13px;font:inherit;font-size:1rem;color:var(--ink);border-radius:0}
+.cl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cl-chk{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:8px;color:var(--ink)!important;font-size:.85rem!important}
+.cl-chk{justify-content:flex-start}.cl-chk input{margin-top:3px;accent-color:var(--wine);width:18px;height:18px;flex:0 0 18px}
+.cl-form .btn{background:#1F8A4C;border-color:#1F8A4C;justify-content:center}
+.cl-note{font-size:.75rem;color:var(--muted);text-align:center}
+.cl-done{margin-top:18px;background:#E9F3EC;color:#1F6B3E;padding:12px 14px;border-radius:12px;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -787,7 +799,7 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
     <section class="sec">
       <div class="wrap duo">
         <a class="band band-dark" href="#/demande"><p class="kicker" data-i="dcta_e"></p><h3 data-i="dcta_h" data-html></h3><p data-i="dcta_p"></p><span class="btn btn-light" data-i="dcta_b"></span></a>
-        <a class="band band-blush" href="#/fidelite"><p class="kicker">SOKARA</p><h3 data-i="fcta_h"></h3><p data-i="fcta_p"></p><span class="btn btn-dark" data-i="fcta_b"></span></a>
+        <a class="band band-blush" href="#/club"><p class="kicker">SOKARA</p><h3 data-i="fcta_h"></h3><p data-i="fcta_p"></p><span class="btn btn-dark" data-i="fcta_b"></span></a>
       </div>
     </section>
 
@@ -868,13 +880,27 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
           <div class="fid-st" id="fidSt"></div>
         </div>
         <div>
-          <p class="kicker" data-i="fid_eye"></p>
-          <h1 data-i="fid_h"></h1>
+          <p class="kicker">Club SOKARA</p>
+          <h1 data-i="cl_h"></h1>
+          <p class="cl-lead" data-i="cl_lead"></p>
           <div class="rules">
-            <div class="rule"><b class="n">1</b><p data-i="r1"></p></div>
-            <div class="rule"><b class="n">5</b><p data-i="r2"></p></div>
-            <div class="rule"><b class="n">10</b><p data-i="r3"></p></div>
+            <div class="rule"><b class="n">⭐</b><p data-i="cr1"></p></div>
+            <div class="rule"><b class="n">5</b><p data-i="cr2"></p></div>
+            <div class="rule"><b class="n">10</b><p data-i="cr3"></p></div>
+            <div class="rule"><b class="n">✨</b><p data-i="cr4"></p></div>
+            <div class="rule"><b class="n">🎂</b><p data-i="cr5"></p></div>
           </div>
+          <form class="cl-form" id="clForm">
+            <h3 data-i="cl_join"></h3>
+            <label><span data-i="cl_name"></span><input id="clName" autocomplete="given-name"></label>
+            <label><span data-i="cl_tel"></span><input id="clTel" type="tel" inputmode="tel" placeholder="06 00 00 00 00" autocomplete="tel"></label>
+            <div class="cl-row"><label><span data-i="cl_day"></span><select id="clDay"></select></label><label><span data-i="cl_month"></span><select id="clMonth"></select></label></div>
+            <label><span data-i="cl_city"></span><input id="clCity" autocomplete="address-level2"></label>
+            <label class="cl-chk"><input type="checkbox" id="clOk" checked> <span data-i="cl_ok"></span></label>
+            <button class="btn btn-wine" type="submit"><svg class="ico"><use href="#wa"/></svg><span data-i="cl_send"></span></button>
+            <p class="cl-note" data-i="cl_priv"></p>
+          </form>
+          <p class="cl-done" id="clDone" hidden></p>
         </div>
       </div>
     </div>
@@ -929,7 +955,7 @@ html[dir="rtl"] .bf-rail>*{direction:rtl}
 <footer class="ft">
   <div class="wrap ft-in">
     <div class="ft-brand"><b>SOKARA</b><small>BOUTIQUE</small><p data-i="foot"></p></div>
-    <div><h4 data-i="f_shop"></h4><a href="#/catalogue" data-i="nav_cat"></a><a href="#/demande" data-i="nav_dem"></a><a href="#/fidelite" data-i="nav_fid"></a></div>
+    <div><h4 data-i="f_shop"></h4><a href="#/catalogue" data-i="nav_cat"></a><a href="#/demande" data-i="nav_dem"></a><a href="#/club" data-i="nav_fid"></a></div>
     <div><h4 data-i="f_help"></h4><a href="#/contact" data-i="m_info"></a><a href="#/apropos" data-i="m_ab"></a><a href="https://wa.me/212662416680" target="_blank" rel="noopener">WhatsApp · 0662 416 680</a></div>
     <div><h4 data-i="f_follow"></h4><a href="https://www.instagram.com/sokara.boutique/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@sokara.boutique" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/1ACCRoSWqN/" target="_blank" rel="noopener">Facebook</a></div>
   </div>
@@ -1391,6 +1417,15 @@ const T = {
  ab_body:["<p>Je m'appelle <b>Safia</b>, marocaine d'Agadir, installée en Allemagne et <b>docteur en pharmacie</b>.</p><p>En Europe, j'ai découvert des produits de grande qualité, souvent introuvables au Maroc ou vendus en contrefaçon. J'ai créé <b>SOKARA</b> pour vous les apporter : soins, beauté, bien-être, pyjamas et idées cadeaux, <b>100 % authentiques</b>, achetés directement en magasin en Allemagne et en France.</p><h3>Ce qui nous rend différentes</h3><ul><li><b>L'authentique, rien d'autre.</b> Chaque produit est acheté en magasin en Europe, jamais de copie.</li><li><b>Des conseils de pharmacienne pour vos soins.</b> Pour la peau, les cheveux et les vitamines, je lis chaque composition et je vous explique à quoi sert le produit, pour qui, et comment l'utiliser. Notre diagnostic en ligne vous propose la routine qui vous correspond.</li><li><b>De l'Europe jusqu'à chez vous.</b> Livraison partout au Maroc, paiement à la livraison, et des colis préparés avec soin.</li></ul><p>Une question sur un produit, votre peau ou une routine ? Écrivez-moi sur WhatsApp, je vous réponds personnellement.</p>","<p>اسمي <b>صفية</b>، مغربية من أكادير، أقيم في ألمانيا، و<b>دكتورة في الصيدلة</b>.</p><p>اكتشفتُ في أوروبا منتجات عالية الجودة، كثيرًا ما يصعب إيجادها في المغرب أو تُباع مقلَّدة. لذلك أسستُ <b>SOKARA</b> لأوصلها إليكِ: عناية وجمال وصحة وبيجامات وأفكار هدايا، <b>أصلية 100%</b>، مشتراة مباشرة من المتاجر في ألمانيا وفرنسا.</p><h3>ما يميزنا</h3><ul><li><b>الأصلي فقط.</b> كل منتج يُشترى من المتاجر في أوروبا، ولا نبيع أي تقليد.</li><li><b>نصائح صيدلانية لعنايتك.</b> في منتجات البشرة والشعر والفيتامينات، أقرأ تركيبة كل منتج وأشرح لكِ فائدته ولمن يناسب وكيف يُستعمل. ويقترح عليكِ تشخيصنا الإلكتروني الروتين الذي يناسبك.</li><li><b>من أوروبا إلى باب بيتك.</b> توصيل إلى جميع مدن المغرب، والدفع عند الاستلام، وطرود محضّرة بعناية.</li></ul><p>لديكِ سؤال عن منتج أو عن بشرتك أو روتينك؟ راسليني عبر واتساب، وسأجيبك شخصيًا.</p>"],
  ab_diag:["Faire mon diagnostic","ابدئي التشخيص"], ab_wa:["M'écrire sur WhatsApp","راسليني عبر واتساب"], ab_note:["Les conseils SOKARA ne remplacent pas un avis médical.","نصائح SOKARA لا تعوّض استشارة الطبيب."],
  rqb_ph:["✦ Conseils conçus par une docteur en pharmacie","✦ نصائح من إعداد دكتورة في الصيدلة"],
+ cl_h:["Bienvenue dans le club","مرحبًا بكِ في النادي"], cl_lead:["Suivez vos points à chaque commande, gagnez des cadeaux et recevez nos nouveautés en premier.","تابعي نقاطك مع كل طلب، واربحي هدايا، وتوصّلي بجديدنا أولًا."],
+ cr1:["1 commande = 1 point, ajouté sur votre carte.","كل طلب = نقطة واحدة تُضاف إلى بطاقتك."], cr2:["5 points : un cadeau offert dans votre colis.","5 نقاط: هدية مجانية في طردك."], cr3:["10 points : −10 % avec le code SOKARA10.","10 نقاط: خصم 10% بالرمز SOKARA10."],
+ cr4:["Nos nouveautés et offres en avant-première sur WhatsApp.","جديدنا وعروضنا قبل الجميع على واتساب."], cr5:["Le jour de votre anniversaire : un bon cadeau… et bien plus encore !","في يوم عيد ميلادك: قسيمة هدية… والقادم أجمل!"],
+ cl_join:["Je m'inscris","سجّلي الآن"], cl_name:["Prénom","الاسم"], cl_tel:["Téléphone WhatsApp","رقم واتساب"], cl_day:["Anniversaire · jour","عيد الميلاد · اليوم"], cl_month:["Mois","الشهر"], cl_city:["Ville","المدينة"],
+ cl_ok:["Je veux recevoir les nouveautés et les offres SOKARA sur WhatsApp","أريد أن أتوصّل بجديد وعروض SOKARA على واتساب"], cl_send:["Rejoindre le club sur WhatsApp","انضمي إلى النادي عبر واتساب"],
+ cl_priv:["Vos données servent uniquement à votre carte et à vos avantages. Désinscription à tout moment.","تُستعمل بياناتك فقط لبطاقتك ومزاياك، ويمكنك إلغاء الاشتراك في أي وقت."],
+ cl_member:["✓ Vous faites partie du Club SOKARA. Vos points s'affichent sur votre carte.","✓ أنتِ عضوة في نادي SOKARA. تظهر نقاطك على بطاقتك."],
+ cl_need:["Écrivez votre prénom et votre numéro","اكتبي اسمك ورقمك"], cl_wa:["Bonjour SOKARA 👋 Je veux rejoindre le Club SOKARA","مرحبًا SOKARA 👋 أريد الانضمام إلى نادي SOKARA"], cl_bday:["Anniversaire","عيد الميلاد"],
+ cl_yes:["✅ J'accepte de recevoir les nouveautés sur WhatsApp","✅ أوافق على التوصل بالجديد عبر واتساب"], cl_no:["Sans messages de nouveautés","بدون رسائل الجديد"],
  need:["Ajoutez au moins un produit.","أضيفي منتجًا واحدًا على الأقل."]
 };
 
@@ -1847,7 +1882,7 @@ function renderMenu(){
     UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
       return `<details><summary>${ar?u[2]:u[1]}</summary>${cats.map(k => { const c = CATS.find(x => x[0] === k); return `<button type="button" data-c="${k}" data-go>${catLabel(c)}<span>${P.filter(p => p[1] === k).length}</span></button>`; }).join("")}</details>`; }).join("") +
     `<details class="m-brands" open><summary>${t("m_brands")}</summary><div class="m-logos">${(window._brs||[]).map(b => window._brandTile(b)).join("")}</div></details>` +
-    [["#/demande","nav_dem"],["#/fidelite","nav_fid"],["#/contact","m_info"],["#/apropos","m_ab"]].map(link).join("") +
+    [["#/demande","nav_dem"],["#/club","nav_fid"],["#/contact","m_info"],["#/apropos","m_ab"]].map(link).join("") +
     `<a class="m-wa" href="${wa(t("wa_hi"))}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>${t("m_wa")}</a>`;
 }
 function renderSearch(){
@@ -1869,7 +1904,7 @@ function route(){
   if (/^#\/catalogue/.test(h) || h === "#catalogue" || newOnly) v = "catalogue";
   if (newOnly) { univ = ""; brand = ""; query = ""; renderGrid(); }
   else if (/demande/.test(h)) v = "demande";
-  else if (/fidelite/.test(h)) v = "fidelite";
+  else if (/fidelite|club/.test(h)) { v = "fidelite"; renderFid(); }
   else if (/routine/.test(h)) { v = "routine"; quizRoute(h); }
   else if (/contact|livraison/.test(h)) v = "contact";
   else if (/apropos/.test(h)) v = "apropos";
@@ -1943,6 +1978,41 @@ function renderNewGrid(){
   $("catName").textContent = t("new_h"); $("catCount").textContent = list.length + " " + t("items");
   $("grid").innerHTML = list.map(cardHTML).join(""); $("extra").innerHTML = "";
 }
+
+/* ===== Club SOKARA : carte fidélité alimentée par Gestion (numéros hachés) ===== */
+let CLUB = {}, clubN = 0, clubKnown = false;
+async function sha(s){ try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("sokara:" + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join(""); } catch { return ""; } }
+async function clubSync(){ const ph = fidPhone(); if (!ph) { clubN = 0; clubKnown = false; return; } const k = await sha(ph); clubKnown = k in CLUB; clubN = CLUB[k] || 0; }
+const _fidCount = fidCount;
+fidCount = () => Math.max(_fidCount(), clubN);
+const _renderFid = renderFid;
+renderFid = function(){ _renderFid(); const reg = !!(store.get("sk_club")) || clubKnown, f = $("clForm"), d = $("clDone");
+  if (f) f.hidden = reg; if (d) { d.hidden = !reg; d.textContent = t("cl_member"); } };
+fetch("club.json?" + Date.now()).then(r => r.ok ? r.json() : {}).then(j => { CLUB = j || {}; return clubSync(); }).then(renderFid).catch(() => {});
+document.addEventListener("change", e => { if (e.target.id === "fidPh") clubSync().then(renderFid); });
+(function(){ const d = $("clDay"), m = $("clMonth"); if (!d) return;
+  const fill = () => { const ar = lang === "ar"; const M = ar ? ["يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"] : ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+    const dv = d.value, mv = m.value;
+    d.innerHTML = `<option value="">${ar ? "اليوم" : "Jour"}</option>` + Array.from({length:31}, (_,i) => `<option>${i+1}</option>`).join("");
+    m.innerHTML = `<option value="">${ar ? "الشهر" : "Mois"}</option>` + M.map((x,i) => `<option value="${i+1}">${x}</option>`).join(""); d.value = dv; m.value = mv; };
+  fill(); window._clubFill = fill;
+  const ph = fidPhone(); if (ph) $("clTel").value = ph;
+})();
+$("clForm").addEventListener("submit", e => { e.preventDefault();
+  const name = $("clName").value.trim(), tel = normPhone($("clTel").value), day = $("clDay").value, mon = $("clMonth").value, city = $("clCity").value.trim();
+  if (!name || !tel) { toast(t("cl_need")); return; }
+  const M = $("clMonth").selectedOptions[0] ? $("clMonth").selectedOptions[0].textContent : "";
+  const msg = `${t("cl_wa")}\n${t("cl_name")} : ${name}\n${t("cl_tel")} : ${tel}` + (day && mon ? `\n${t("cl_bday")} : ${day} ${M}` : "") + (city ? `\n${t("cl_city")} : ${city}` : "") + `\n${$("clOk").checked ? t("cl_yes") : t("cl_no")}`;
+  store.set("sk_club", {name, tel, day, mon, city, t: Date.now()}); store.set("sk_fidphone", tel);
+  window.open(wa(msg), "_blank", "noopener") || (location.href = wa(msg));
+  clubSync().then(renderFid);
+});
+Object.assign(T, {
+ nav_fid:["Club SOKARA","نادي SOKARA"], fid_card:["Club SOKARA","نادي SOKARA"],
+ fcta_h:["Rejoignez le Club SOKARA","انضمي إلى نادي SOKARA"], fcta_p:["Vos points à chaque commande · un cadeau pour votre anniversaire","نقاطك مع كل طلب · هدية في عيد ميلادك"], fcta_b:["Voir ma carte","عرض بطاقتي"],
+ fid_note:["Votre carte est liée à votre numéro : chaque commande avec ce numéro ajoute un point.","بطاقتك مرتبطة برقمك: كل طلب بهذا الرقم يضيف نقطة."],
+ fid_you:["Vos points","نقاطك"]
+});
 
 /* ===== Diagnostic SOKARA : quiz peau / cheveux -> routine ===== */
 const QI = "hero/q/";
