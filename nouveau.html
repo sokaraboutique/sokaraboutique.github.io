@@ -1774,7 +1774,9 @@ document.addEventListener("click", e => {
   const ut = e.target.closest("[data-ut]"); if (ut) { utype = ut.dataset.ut; renderGrid(); scrollTo({top:0}); return; }
   const b = e.target.closest("[data-brand]"); if (b) { univ = ""; utype = ""; brand = b.dataset.brand; bsub = ""; query = ""; $("q").value = ""; renderGrid(); go("catalogue"); return; }
   const bs = e.target.closest("[data-bs]"); if (bs) { bsub = bs.dataset.bs; renderGrid(); return; }
-  if (e.target.closest("[data-c]")) { brand = ""; univ = ""; $("chips").hidden = false; }
+  const dc = e.target.closest("[data-c]"); if (dc) { const k = dc.dataset.c; brand = ""; query = "";
+    const u = UNIV.find(x => x[3].includes(k)); univ = u ? u[0] : ""; const ty = (UT[univ] || []).find(x => x[0] === k); utype = ty ? ty[0] : "";
+    if (univ) { renderGrid(); if (dc.closest("#menu")) openMenu(false); go("catalogue"); return; } $("chips").hidden = false; }
   if (e.target.closest("#menu [data-brand]")) openMenu(false);
   const w = e.target.closest("[data-qw]"); if (w) { runQuery(w.dataset.qw); return; }
   if (e.target.closest("[data-qall]")) { runQuery($("q").value.trim()); return; }
