@@ -692,6 +692,8 @@ html[dir="rtl"] .marquee .track{animation-name:mqr}
 .rq-mini{position:relative;display:block;border-radius:16px;overflow:hidden;height:190px;border:0}
 .rq-mini img{width:100%;height:100%;object-fit:cover}
 .rq-mini span{position:absolute;inset:auto 0 0 0;padding:12px 14px;background:linear-gradient(transparent,rgba(28,11,18,.75));color:#fff;font-family:var(--display);font-size:1.25rem}
+
+html{scroll-behavior:auto!important}
 </style>
 </head>
 <body>
@@ -1645,7 +1647,7 @@ cart = store.get("sk_cart") || {};
 Object.keys(cart).forEach(id => { if (!item(id)) delete cart[id]; });
 lang = store.get("sk_lang") === "ar" ? "ar" : "fr";
 /* ===== NOUVEAU DESIGN : accueil, univers, recherche, menu, navigation ===== */
-const toTop = () => { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 0); requestAnimationFrame(() => { window.scrollTo(0, 0); document.documentElement.style.scrollBehavior = ""; }); };
+const toTop = () => { const z = () => { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); z(); requestAnimationFrame(z); setTimeout(z, 60); setTimeout(z, 250); };
 const UNIV = [
  ["visage","Visage & skincare","الوجه والسكين كير",["visage","kbeauty","makeup"],"kb"],
  ["cheveux","Cheveux","الشعر",["cheveux","aromazone"],"ch"],
