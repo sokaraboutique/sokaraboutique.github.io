@@ -523,6 +523,29 @@ html[lang="ar"] .m-body>a,html[lang="ar"] .m-body summary,html[lang="ar"] .m-bod
 .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px));border-radius:0}
 .drawer{background:var(--bg)}
 .d-head h2{font-weight:500}
+/* marques en cartes photo */
+.brands{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:900px){.brands{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.brands{grid-template-columns:1fr 1fr;gap:10px}}
+.brand-z{aspect-ratio:1/1}
+.brand-z .z-txt b{font-size:1.45rem}
+.brand-z .z-txt em{font-style:normal;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#E7C3B9;margin-top:2px}
+html[lang="ar"] .brand-z .z-txt em{letter-spacing:0;font-size:.75rem}
+.box-z{grid-column:span 2;aspect-ratio:2/1}
+.box-z::after{background:linear-gradient(90deg,rgba(66,18,31,.92) 0%,rgba(66,18,31,.55) 55%,rgba(66,18,31,.1) 100%)}
+html[dir="rtl"] .box-z::after{background:linear-gradient(270deg,rgba(66,18,31,.92) 0%,rgba(66,18,31,.55) 55%,rgba(66,18,31,.1) 100%)}
+.box-z .z-txt{top:0;align-content:center;max-width:62%}
+.box-z .z-txt b{font-size:1.9rem}
+@media (max-width:640px){.brand-z .z-txt b{font-size:1.15rem}.box-z .z-txt b{font-size:1.45rem}}
+
+.infoband{border-top:1px solid var(--line)}
+.ib-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff}
+.ib-grid>*{padding:22px 18px;display:grid;gap:4px;border-inline-start:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.ib-grid>*:first-child{border:0}
+.ib-grid .big{font-family:var(--display);font-size:1.8rem;color:var(--wine);line-height:1}
+.ib-grid b{font-weight:500;font-size:.85rem;color:var(--muted)}
+.ib-grid a .big{color:#1E8C4C}
+@media (max-width:640px){.ib-grid{grid-template-columns:1fr 1fr}.ib-grid>*:nth-child(3){border-inline-start:0}.ib-grid>*:nth-child(n+3){border-top:1px solid var(--line)}.ib-grid .big{font-size:1.45rem}}
 </style>
 </head>
 <body>
@@ -595,6 +618,18 @@ html[lang="ar"] .m-body>a,html[lang="ar"] .m-body summary,html[lang="ar"] .m-bod
       <div class="wrap duo">
         <a class="band band-dark" href="#/demande"><p class="kicker" data-i="dcta_e"></p><h3 data-i="dcta_h" data-html></h3><p data-i="dcta_p"></p><span class="btn btn-light" data-i="dcta_b"></span></a>
         <a class="band band-blush" href="#/fidelite"><p class="kicker">SOKARA</p><h3 data-i="fcta_h"></h3><p data-i="fcta_p"></p><span class="btn btn-dark" data-i="fcta_b"></span></a>
+      </div>
+    </section>
+
+    <section class="sec infoband">
+      <div class="wrap">
+        <div class="sec-h"><div><p class="kicker" data-i="inf_eye"></p><h2 data-i="m_info"></h2></div><a class="more" href="#/contact" data-i="see_all"></a></div>
+        <div class="ib-grid">
+          <div><span class="big">15 DH</span><b data-i="i1"></b></div>
+          <div><span class="big">35–55 DH</span><b data-i="i2"></b></div>
+          <div><span class="big" data-i="i3big"></span><b data-i="i3"></b></div>
+          <a href="https://wa.me/212662416680" target="_blank" rel="noopener" data-msg="wa_hi"><span class="big">WhatsApp</span><b>0662 416 680</b></a>
+        </div>
       </div>
     </section>
   </div>
@@ -1188,7 +1223,7 @@ function applyLang(){
 }
 
 function renderChips(){
-  $("chips").innerHTML = CATS.filter(c => P.some(p => p[1] === c[0])).map(c => `<button type="button" class="chip" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${catLabel(c)}</button>`).join("");
+  $("chips").innerHTML = CATS.filter(c => c[0] !== "sacs" && P.some(p => p[1] === c[0])).map(c => `<button type="button" class="chip" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${catLabel(c)}</button>`).join("");
   const c = CATS.find(x => x[0] === cat);
   const subs = c[3] || [];
   $("subchips").hidden = !subs.length;
@@ -1254,6 +1289,7 @@ function cardHTML(p){
 }
 
 function renderGrid(){
+  if (typeof brand !== "undefined" && brand && !query.trim()) { renderBrandGrid(); return; }
   if (query.trim()) { renderSearchGrid(); return; }
   const c = CATS.find(x => x[0] === cat);
   const subObj = (c[3]||[]).find(s => s[0] === sub);
@@ -1454,8 +1490,33 @@ const UNIV = [
  ["parfums","Parfums & coffrets","العطور والكوفريات",["parfums","rituals"],"pa"],
  ["sacs","Mode","الموضة",["sacs","pyjamas","chaussures","accessoires"],"mo"],
  ["boxes","Cadeaux & maison","هدايا والدار",["boxes","maison"],"ca"]];
-const BRANDS = ["Balea","Rituals","Aroma-Zone","Beauty of Joseon","Cosrx","Dr. Althea","Medicube","Biodance","Fino","Mivolis","Schaebens","Câline","Isana","Guess"];
-const hasCat = k => P.some(p => p[1] === k);
+const HIDE = new Set(["sacs"]);
+const hasCat = k => !HIDE.has(k) && P.some(p => p[1] === k);
+const KS = ["Biodance","Medicube","Cosrx","Fino","Beauty of Joseon","Dr. Althea"];
+const inName = (p, w) => norm(p[3]).includes(norm(w));
+const isMen = p => /\b(men|homme|gentleman)\b/i.test(p[3]);
+const BR = [
+ ["box","SOKARA Boxes","SOKARA Boxes","Lady Box · Gentleman Box","Lady Box · Gentleman Box", p => p[1] === "boxes" || (p[1] === "cheveux" && p[2] === "boxes") || (p[1] === "corps" && p[2] === "packs"),
+   [["lh","Lady · Cheveux","Lady · الشعر",p => p[1] === "cheveux" && p[2] === "boxes"],["lc","Lady · Corps","Lady · الجسم",p => (p[1] === "boxes" && p[2] === "lady") || (p[1] === "corps" && p[2] === "packs" && !isMen(p))],["gm","Gentleman","Gentleman",p => (p[1] === "boxes" && p[2] !== "lady") || (p[1] === "corps" && p[2] === "packs" && isMen(p))]]],
+ ["kskin","K-skincare","K-skincare",KS.join(" · "),KS.join(" · "), p => p[1] === "kbeauty" || KS.some(b => inName(p,b)), KS.map(b => [b,b,b,p => inName(p,b)])],
+ ["balea","Balea","Balea","Visage · corps · cheveux · mains","الوجه · الجسم · الشعر · اليدين", p => inName(p,"Balea"), null],
+ ["primark","Primark","Primark","Pyjamas · chaussures · accessoires","بيجامات · صبابط · إكسسوارات", p => ["pyjamas","chaussures","accessoires"].includes(p[1]), ["pyjamas","chaussures","accessoires"].map(k => [k, null, null, p => p[1] === k])],
+ ["rituals","Rituals","Rituals","Coffrets & soins","كوفريات وعناية", p => p[1] === "rituals" || inName(p,"Rituals"), null],
+ ["az","Aroma-Zone","Aroma-Zone","Huiles · henné · soins naturels","زيوت · حنة · عناية طبيعية", p => p[1] === "aromazone", null],
+ ["vit","Vitamines","الفيتامينات","Vitamines · bonbons · tisanes","فيتامينات · حلوى · أعشاب", p => p[1] === "vitamines" || p[1] === "tisanes", ["vitamines","tisanes"].map(k => [k, null, null, p => p[1] === k])]];
+let brand = "", bsub = "";
+const brObj = () => BR.find(b => b[0] === brand);
+const brSubLabel = s => s[1] ? (lang === "ar" ? s[2] : s[1]) : catLabel(CATS.find(c => c[0] === s[0]));
+function renderBrandGrid(){
+  const b = brObj(), ar = lang === "ar"; const subs = (b[6]||[]).filter(s => P.some(p => b[5](p) && s[3](p)));
+  $("chips").innerHTML = subs.length ? [`<button type="button" class="chip" data-bs="" aria-pressed="${bsub===""}">${t("all")}</button>`].concat(subs.map(s => `<button type="button" class="chip" data-bs="${s[0]}" aria-pressed="${bsub===s[0]}">${brSubLabel(s)}</button>`)).join("") : "";
+  $("chips").hidden = !subs.length; $("subchips").hidden = true;
+  const sf = subs.find(s => s[0] === bsub);
+  const list = P.filter(p => !HIDE.has(p[1]) && b[5](p) && (!sf || sf[3](p))).sort((x,y) => SOLD_OUT.has(x[0]) - SOLD_OUT.has(y[0]));
+  $("catName").textContent = sf ? `${ar?b[2]:b[1]} · ${brSubLabel(sf)}` : (ar?b[2]:b[1]);
+  $("catCount").textContent = list.length + " " + t("items");
+  $("grid").innerHTML = list.map(cardHTML).join(""); $("extra").innerHTML = "";
+}
 const pImg = p => p[7] ? IMG[p[7][0][3][0]] : IMG[p[6]];
 const pickImgs = (cats, n) => { const out = []; for (const k of cats) for (const p of P) { if (out.length >= n) break; if (p[1] === k && !SOLD_OUT.has(p[0]) && pImg(p) && !out.includes(pImg(p))) out.push(pImg(p)); } return out; };
 const norm = x => String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه");
@@ -1463,9 +1524,10 @@ function searchList(q){
   const words = norm(q).split(/\s+/).filter(Boolean);
   return P.filter(p => { const c = CATS.find(x => x[0] === p[1]) || []; const sb = (c[3]||[]).find(x => x[0] === p[2]) || [];
     const hay = norm([p[3], Array.isArray(p[4]) ? p[4].join(" ") : p[4], c[1], c[2], sb[1], sb[2], (p[7]||[]).map(v => v[0]).join(" ")].join(" "));
-    return words.every(w => hay.includes(w)); }).sort((a,b) => SOLD_OUT.has(a[0]) - SOLD_OUT.has(b[0]));
+    return !HIDE.has(p[1]) && words.every(w => hay.includes(w)); }).sort((a,b) => SOLD_OUT.has(a[0]) - SOLD_OUT.has(b[0]));
 }
 function renderSearchGrid(){
+  $("chips").hidden = false;
   const list = searchList(query);
   $("catName").textContent = `${t("q_res")} « ${query.trim()} »`;
   $("catCount").textContent = list.length ? list.length + " " + t("items") : "";
@@ -1486,8 +1548,10 @@ function renderHome(){
   $("slides").innerHTML = S.map((x,i) => { const im = pickImgs(x[2], 3);
     return `<div class="slide${i===slide?" on":""}" data-i-sl="${i}"><div class="wrap sl-in"><div class="sl-txt"><p class="kicker">${t(x[1]+"_e")}</p><h2>${t(x[1]+"_h")}</h2><button type="button" class="btn btn-light" data-c="${x[0]}" data-go>${t(x[1]+"_b")} <span class="flip">→</span></button></div><div class="sl-art">${im.map((m,j) => `<span class="ph${j}"><img src="${m}" alt="" ${i===0&&j===0?'fetchpriority="high"':'loading="lazy"'}></span>`).join("")}</div></div></div>`; }).join("");
   $("dots").innerHTML = S.map((_,i) => `<button type="button" data-dot="${i}" aria-label="Slide ${i+1}" aria-pressed="${i===slide}"></button>`).join("");
-  const counts = BRANDS.map(b => [b, b === "Aroma-Zone" ? P.filter(p => p[1] === "aromazone").length : P.filter(p => norm(p[3]).includes(norm(b))).length]).filter(b => b[1] > 0);
-  $("brands").innerHTML = counts.map(([b,n]) => `<button type="button" class="brand-t" data-brand="${b}"><b>${b}</b><small>${n} ${t("items")}</small></button>`).join("");
+  const ar = lang === "ar";
+  $("brands").innerHTML = BR.map(b => { const list = P.filter(p => !HIDE.has(p[1]) && b[5](p)); if (!list.length) return "";
+    const im = (list.find(p => !SOLD_OUT.has(p[0]) && pImg(p)) || list.find(pImg) || [])[0]; const src = im ? pImg(byId[im]) : "";
+    return `<button type="button" class="zone brand-z${b[0]==="box"?" box-z":""}" data-brand="${b[0]}"><span class="z-img">${src ? `<img src="${src}" alt="" loading="lazy">` : ""}</span><span class="z-txt"><b>${ar?b[2]:b[1]}</b><small>${ar?b[4]:b[3]}</small><em>${list.length} ${t("items")}</em></span></button>`; }).join("");
   $("q").placeholder = t("q_ph"); $("waFloat").href = wa(t("wa_hi"));
 }
 function showSlide(i){ const n = $("slides").children.length; if (!n) return; slide = (i + n) % n;
@@ -1496,10 +1560,12 @@ function showSlide(i){ const n = $("slides").children.length; if (!n) return; sl
 function autoSlide(){ clearInterval(slTimer); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; slTimer = setInterval(() => showSlide(slide + 1), 5500); }
 function renderMenu(){
   const ar = lang === "ar";
-  const nav = [["#/","m_home"],["#/catalogue","m_new"],["#/demande","nav_dem"],["#/fidelite","nav_fid"],["#/contact","m_info"]];
-  $("mBody").innerHTML = nav.map(n => `<a href="${n[0]}">${t(n[1])}<span class="flip">›</span></a>`).join("") +
+  const link = n => `<a href="${n[0]}">${t(n[1])}<span class="flip">›</span></a>`;
+  $("mBody").innerHTML = [["#/","m_home"],["#/catalogue","m_new"]].map(link).join("") +
     UNIV.map(u => { const cats = u[3].filter(hasCat); if (!cats.length) return "";
       return `<details><summary>${ar?u[2]:u[1]}</summary>${cats.map(k => { const c = CATS.find(x => x[0] === k); return `<button type="button" data-c="${k}" data-go>${catLabel(c)}<span>${P.filter(p => p[1] === k).length}</span></button>`; }).join("")}</details>`; }).join("") +
+    `<details><summary>${t("m_brands")}</summary>${BR.map(b => `<button type="button" data-brand="${b[0]}">${ar?b[2]:b[1]}<span>${P.filter(p => !HIDE.has(p[1]) && b[5](p)).length}</span></button>`).join("")}</details>` +
+    [["#/demande","nav_dem"],["#/fidelite","nav_fid"],["#/contact","m_info"]].map(link).join("") +
     `<a class="m-wa" href="${wa(t("wa_hi"))}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>${t("m_wa")}</a>`;
 }
 function renderSearch(){
@@ -1510,7 +1576,7 @@ function renderSearch(){
   $("sRes").innerHTML = list.length ? `<div class="s-list">${list.slice(0,8).map(p => `<button type="button" class="s-item" data-qw="${p[3].replace(/"/g,"&quot;")}"><span>${pImg(p) ? `<img src="${pImg(p)}" alt="" loading="lazy">` : ""}</span><span><b>${p[3]}</b><small>${SOLD_OUT.has(p[0]) ? t("rupt") : (p[5] ? p[5] + " DH" : "")}</small></span></button>`).join("")}</div><button type="button" class="btn btn-wine s-all" data-qall>${t("q_all")} (${list.length})</button>`
     : `<div class="empty"><p>${t("q_none")}</p><a class="btn btn-wine" href="#/demande">${t("empty_b")}</a></div>`;
 }
-function runQuery(q){ query = q; $("q").value = q; renderChips(); renderGrid(); openSearch(false); go("catalogue"); }
+function runQuery(q){ brand = ""; query = q; $("q").value = q; renderChips(); renderGrid(); openSearch(false); go("catalogue"); }
 function openSearch(o){ $("search").hidden = !o; document.body.classList.toggle("lock", o || !$("menu").hidden); if (o) { renderSearch(); setTimeout(() => $("q").focus(), 30); } }
 function openMenu(o){ $("menu").hidden = !o; $("mScrim").hidden = !o; document.body.classList.toggle("lock", o); }
 function go(v){ const h = "#/" + v; if (location.hash === h) route(); else location.hash = h; }
@@ -1530,7 +1596,10 @@ function route(){
 addEventListener("hashchange", route);
 document.addEventListener("click", e => {
   const d = e.target.closest("[data-dot]"); if (d) { showSlide(+d.dataset.dot); autoSlide(); return; }
-  const b = e.target.closest("[data-brand]"); if (b) { const n = b.dataset.brand; if (n === "Aroma-Zone") { cat = "aromazone"; sub = ""; query = ""; $("q").value = ""; renderChips(); renderGrid(); go("catalogue"); } else runQuery(n); return; }
+  const b = e.target.closest("[data-brand]"); if (b) { brand = b.dataset.brand; bsub = ""; query = ""; $("q").value = ""; renderGrid(); go("catalogue"); return; }
+  const bs = e.target.closest("[data-bs]"); if (bs) { bsub = bs.dataset.bs; renderGrid(); return; }
+  if (e.target.closest("[data-c]")) { brand = ""; $("chips").hidden = false; }
+  if (e.target.closest("#menu [data-brand]")) openMenu(false);
   const w = e.target.closest("[data-qw]"); if (w) { runQuery(w.dataset.qw); return; }
   if (e.target.closest("[data-qall]")) { runQuery($("q").value.trim()); return; }
   if (e.target.closest("#menu a[href^='#']")) openMenu(false);
