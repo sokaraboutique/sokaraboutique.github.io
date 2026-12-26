@@ -543,6 +543,26 @@ html[dir="rtl"] .box-z::after{background:linear-gradient(270deg,rgba(66,18,31,.9
 .ib-grid b{font-weight:500;font-size:.85rem;color:var(--muted)}
 .ib-grid a .big{color:#1E8C4C}
 @media (max-width:640px){.ib-grid{grid-template-columns:1fr 1fr}.ib-grid>*:nth-child(3){border-inline-start:0}.ib-grid>*:nth-child(n+3){border-top:1px solid var(--line)}.ib-grid .big{font-size:1.45rem}}
+
+/* cartes marques avec collage */
+.bcard{border:1px solid var(--line);background:#fff;padding:0;cursor:pointer;display:flex;flex-direction:column;text-align:start;transition:box-shadow .25s,transform .25s;overflow:hidden}
+.bcard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.bc-img{display:block;aspect-ratio:1/1;overflow:hidden;border-bottom:1px solid var(--line)}
+.bc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.bcard:hover .bc-img img{transform:scale(1.04)}
+.bc-txt{padding:14px 14px 16px;display:grid;gap:3px}
+.bc-txt b{font-family:var(--display);font-size:1.35rem;font-weight:600;color:var(--wine);line-height:1.1}
+html[lang="ar"] .bc-txt b{font-family:var(--arabic);font-size:1.1rem}
+.bc-txt small{font-size:.74rem;color:var(--muted);line-height:1.35}
+.bc-txt em{font-style:normal;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:4px}
+html[lang="ar"] .bc-txt em{letter-spacing:0;font-size:.78rem}
+.bcard-box{grid-column:1/-1;flex-direction:row;background:linear-gradient(120deg,#42121F,#721D35)}
+.bcard-box .bc-img{aspect-ratio:2/1;flex:1.4;border:0}
+.bcard-box .bc-txt{flex:1;align-content:center;padding:20px}
+.bcard-box .bc-txt b{color:var(--cream);font-size:1.8rem}.bcard-box .bc-txt small{color:#E7C3B9}.bcard-box .bc-txt em{color:#EFE1CE}
+@media (max-width:640px){.bcard-box{flex-direction:column}.bcard-box .bc-img{flex:none;width:100%}.bcard-box .bc-txt b{font-size:1.5rem}.bc-txt b{font-size:1.1rem}.bc-txt small{font-size:.68rem}}
+@media (min-width:901px){.brands{grid-template-columns:repeat(3,1fr)}}
+.sl-art img.scene{background:#fff}
 </style>
 </head>
 <body>
@@ -1541,13 +1561,13 @@ function renderTiles(){
 }
 let slide = 0, slTimer;
 function renderHome(){
-  const S = [["kskin","sl1","hero/kskin.webp"],["balea","sl2","hero/dm.webp"],["primark","sl3","hero/primark.webp"]];
+  const S = [["kskin","sl1","hero/s_kskin.webp"],["balea","sl2","hero/s_dm.webp"],["primark","sl3","hero/s_primark.webp"]];
   $("slides").innerHTML = S.map((x,i) => `<div class="slide${i===slide?" on":""}"><div class="wrap sl-in"><div class="sl-txt"><p class="kicker">${t(x[1]+"_e")}</p><h2>${t(x[1]+"_h")}</h2><button type="button" class="btn btn-light" data-brand="${x[0]}">${t(x[1]+"_b")} <span class="flip">→</span></button></div><div class="sl-art"><img class="scene" src="${x[2]}" alt="" ${i===0?'fetchpriority="high"':'loading="lazy"'}></div></div></div>`).join("");
   $("dots").innerHTML = S.map((_,i) => `<button type="button" data-dot="${i}" aria-label="Slide ${i+1}" aria-pressed="${i===slide}"></button>`).join("");
   const ar = lang === "ar";
+  const COL = {kskin:"c_kskin",box:"c_box",balea:"c_dm",primark:"c_primark",rituals:"c_rituals",az:"c_az",vit:"c_vit"};
   $("brands").innerHTML = BR.map(b => { const list = P.filter(p => !HIDE.has(p[1]) && b[5](p)); if (!list.length) return "";
-    const im = (list.find(p => !SOLD_OUT.has(p[0]) && pImg(p)) || list.find(pImg) || [])[0]; const src = im ? pImg(byId[im]) : "";
-    return `<button type="button" class="zone brand-z${b[0]==="box"?" box-z":""}" data-brand="${b[0]}"><span class="z-img">${src ? `<img src="${src}" alt="" loading="lazy">` : ""}</span><span class="z-txt"><b>${ar?b[2]:b[1]}</b><small>${ar?b[4]:b[3]}</small><em>${list.length} ${t("items")}</em></span></button>`; }).join("");
+    return `<button type="button" class="bcard${b[0]==="box"?" bcard-box":""}" data-brand="${b[0]}"><span class="bc-img"><img src="hero/${COL[b[0]]}.webp" alt="" loading="lazy"></span><span class="bc-txt"><b>${ar?b[2]:b[1]}</b><small>${ar?b[4]:b[3]}</small><em>${list.length} ${t("items")} →</em></span></button>`; }).join("");
   $("q").placeholder = t("q_ph"); $("waFloat").href = wa(t("wa_hi"));
 }
 function showSlide(i){ const n = $("slides").children.length; if (!n) return; slide = (i + n) % n;
