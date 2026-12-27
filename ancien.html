@@ -523,7 +523,7 @@ const FID_CODE = "SOKARA10";
 /* Codes partenaires : code -> nom (ajouter une ligne par partenaire) */
 const PARTNERS = {"IKRAM": "Ikram", "ROKAYA": "Rokaya", "KHADIJA": "Khadija"};
 const PROMO = {}; // id -> [old price, bundle price for 2 or 0]
-const OLDP = {"hb8": 252, "hb6": 187, "pd1": 118, "pd2": 110, "pd3": 110, "pd4": 110, "pd5": 110, "pd6": 90, "pd7": 90, "pd8": 90, "kp1": 338, "vp1": 154, "mh4": 45, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
+const OLDP = {"hb8": 247, "hb6": 187, "pd1": 118, "pd2": 110, "pd3": 110, "pd4": 110, "pd5": 110, "pd6": 90, "pd7": 90, "pd8": 90, "kp1": 338, "vp1": 154, "mh4": 45, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
 /* Rupture de stock : ajouter / retirer les id ici */
 const SOLD_OUT = new Set(["kb3","f1","h1","t1","t2","t3","t7","t8","v4","v5","v6","vg1","tp3","bl3","br2","pc1","gd1","gd2","gd4","gd11","dd1","dd2","dd3","dd4","dd10","dd13","dd15","dd16","dd17","dd18","dd19","hb2","hb3","hm1","g1","g2","g3","cap1","cap2","cap5","lb2","cr1","cr4","cr5","co1","sv2","s1","k1","k3","k4","fi1","fi2","fi3","fi4","fi5"]);
 /* Produit mis en avant tout en haut du site (laisser vide "" pour le cacher) */
@@ -866,7 +866,7 @@ const P = [
 ["hp1", "cheveux", "shampoings", "Balea Professional Shampoing Plex Care", ["Cheveux colorés, décolorés ou lissés · kératine, soie, acides aminés · 250 ml", "شامبو للشعر المصبوغ والمفتّح والمملّس · 250 مل"], 59, "bp_sh"],
 ["hp2", "cheveux", "apres", "Balea Professional Après-shampoing Plex Care", ["Démêle et adoucit · ricin, panthénol, glycérine · 200 ml", "بلسم يفك التشابك وينعّم الشعر · 200 مل"], 59, "bp_ap"],
 ["hp3", "cheveux", "soins", "Balea Professional Masque 2 en 1 Plex Care", ["Après lavage 3 min ou avant lavage 10 min · huile de coco · 250 ml", "قناع 2 في 1: بعد الغسل 3 دقائق أو قبله 10 دقائق · 250 مل"], 69, "bp_ma"],
-["hp4", "cheveux", "huiles", "Balea Professional Huile Plex Care", ["Brillance et protection thermique · tournesol, maïs · 50 ml", "زيت للمعان والحماية من الحرارة · 50 مل"], 65, "bp_oi"],
+["hp4", "cheveux", "huiles", "Balea Professional Huile Plex Care", ["Brillance et protection thermique · tournesol, maïs · 50 ml", "زيت للمعان والحماية من الحرارة · 50 مل"], 60, "bp_oi"],
  ["hm1","cheveux","soins","Balea Professional Masque Oil Repair Intensiv",["Sans silicone, cheveux extrêmement secs et cassants · 300 ml · avec l'huile Oil Repair = 109 DH","قناع Oil Repair للشعر شديد الجفاف · 300 مل · مع الزيت = 109 دراهم"],69,null],
  ["hm2","cheveux","soins","Balea Professional Masque Keratin Repair",["Kératine et peptides, sans silicone, cheveux abîmés · 300 ml","قناع الكيراتين للشعر المتقصف · 300 مل"],47,null],
  ["gd12","corps","douche","Balea Crème douche Lait & Miel",["Douceur lait et miel · 300 ml","كريم استحمام بالحليب والعسل · 300 مل"],29,null],
