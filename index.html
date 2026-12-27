@@ -1014,7 +1014,7 @@ const FID_CODE = "SOKARA10";
 /* Codes partenaires : code -> nom (ajouter une ligne par partenaire) */
 const PARTNERS = {"IKRAM": "Ikram", "ROKAYA": "Rokaya", "KHADIJA": "Khadija"};
 const PROMO = {}; // id -> [old price, bundle price for 2 or 0]
-const OLDP = {"vp1": 154, "hs1": 45, "hs2": 45, "hs4": 45, "mh4": 45, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
+const OLDP = {"vp1": 154, "mh4": 45, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
 /* Rupture de stock : ajouter / retirer les id ici */
 const SOLD_OUT = new Set(["kb3","f1","h1","t1","t2","t3","t7","t8","v4","v5","v6","vg1","tp3","bl3","br2","pc1","gd1","gd2","gd4","gd11","dd1","dd2","dd3","dd4","dd10","dd13","dd15","dd16","dd17","dd18","dd19","hb2","hb3","hb6","hm1","g1","g2","g3","cap1","cap2","cap5","lb2","cr1","cr4","cr5","co1","sv2","s1","k1","k3","k4","fi1","fi2","fi3","fi4","fi5"]);
 /* Produit mis en avant tout en haut du site (laisser vide "" pour le cacher) */
@@ -1238,9 +1238,9 @@ const P = [
  ["ng3","visage","nettoyants","Balea Hautrein Gel anti-boutons",["Acide salicylique et zinc, contre boutons et points noirs · 150 ml","ضد الحبوب والرؤوس السوداء"],45,"wg_pickel"],
  ["ng4","visage","nettoyants","Balea Crème lavante douce",["Huile d'amande, peau sèche et sensible · 150 ml","غسول كريمي للبشرة الجافة والحساسة"],25,"wc_sanft"],
  ["gv1","visage","gommages","Balea Crème gommage visage",["Affine le grain de peau, huile d'amande · 75 ml","مقشر للوجه بزيت اللوز"],25,"pe_creme"],
- ["hs1","cheveux","shampoings","Balea Shampoing Volume",["Parfum maracuja, cheveux fins, sans silicone · 300 ml","شامبو للشعر الرقيق، يمنح الكثافة"],36,"sh_vol"],
- ["hs2","cheveux","shampoings","Balea Shampoing Sensitive",["Aloe vera, cuir chevelu sensible, sans silicone · 300 ml","شامبو لفروة الرأس الحساسة"],36,"sh_sens"],
- ["hs3","cheveux","shampoings","Balea Shampoing Boucles beauty essentials",["Macadamia et karité, sans silicone ni sulfates · 400 ml","شامبو للشعر المجعد دون سيليكون"],45,"sh_lock"],
+ ["hs1","cheveux","shampoings","Balea Shampoing Volume",["Parfum maracuja, cheveux fins, sans silicone · 300 ml","شامبو للشعر الرقيق، يمنح الكثافة"],45,"sh_vol"],
+ ["hs2","cheveux","shampoings","Balea Shampoing Sensitive",["Aloe vera, cuir chevelu sensible, sans silicone · 300 ml","شامبو لفروة الرأس الحساسة"],45,"sh_sens"],
+ ["hs3","cheveux","shampoings","Balea Shampoing Boucles beauty essentials",["Macadamia et karité, sans silicone ni sulfates · 400 ml","شامبو للشعر المجعد دون سيليكون"],55,"sh_lock"],
  ["bl1","corps","lotion","Balea Lotion Crème-Huile Amande",["40 % d'huiles, peau sèche · 200 ml","لوشن بزيت اللوز، 40% زيوت · 200 مل"],45,"bl_mandel"],
  ["bl2","corps","lotion","Balea Lotion Crème-Huile Cerise",["Huile d'argan, parfum cerise · 200 ml","لوشن بزيت الأرغان ورائحة الكرز · 200 مل"],45,"bl_kirsch"],
  ["bl3","corps","lotion","Balea Lotion parfumée Glamorous Moment",["Parfum oriental-floral, tous types de peau · 200 ml","لوشن معطر برائحة شرقية · 200 مل"],39,"bl_glam"],
@@ -1255,9 +1255,9 @@ const P = [
  ["br1","corps","brumes","Balea Brume Lovely Vanilla",["Parfum vanille sensuel, tous types de peau · 200 ml","بخاخ جسم برائحة الفانيليا · 200 مل"],49,"bs_van"],
  ["br2","corps","brumes","Balea Brume parfumée Glamorous Moment",["Parfum oriental-floral · 200 ml","بخاخ جسم برائحة شرقية · 200 مل"],45,"bs_glam"],
  ["br3","corps","brumes","Balea Brume parfumée Velvet Embrace",["Parfum doux et séduisant · 200 ml","بخاخ جسم برائحة حلوة · 200 مل"],49,"bs_velvet"],
- ["hs4","cheveux","shampoings","Balea Shampoing Farbglanz",["Cheveux colorés, parfum cerise, sans silicone · 300 ml","شامبو للشعر المصبوغ برائحة الكرز · 300 مل"],36,"sh_farb"],
+ ["hs4","cheveux","shampoings","Balea Shampoing Farbglanz",["Cheveux colorés, parfum cerise, sans silicone · 300 ml","شامبو للشعر المصبوغ برائحة الكرز · 300 مل"],45,"sh_farb"],
  ["ap1","cheveux","apres","Balea Après-shampoing Farbglanz",["Cheveux colorés, parfum cerise, sans silicone · 300 ml","بلسم للشعر المصبوغ · 300 مل"],45,"co_farb"],
- ["ap2","cheveux","apres","Balea Après-shampoing Boucles beauty essentials",["Macadamia et karité, sans silicone · 350 ml","بلسم للشعر المجعد · 350 مل"],45,"co_lock"],
+ ["ap2","cheveux","apres","Balea Après-shampoing Boucles beauty essentials",["Macadamia et karité, sans silicone · 350 ml","بلسم للشعر المجعد · 350 مل"],55,"co_lock"],
  ["mh1","visage","homme","Balea Men Crème visage Active Care SPF 30",["Panthénol et vitamine E, protection UVA, hydrate · 75 ml","كريم وجه للرجال مع حماية SPF 30 · 75 مل"],59,"mh_cream"],
  ["mh2","visage","homme","Balea Men Masque tissu Hydro",["Aloe vera et camomille, fraîcheur immédiate, hydrate 24 h","قناع ورقي للرجال بالألوفيرا، ترطيب 24 ساعة"],15,"mh_mask"],
  ["mh3","visage","homme","Balea Men Patchs yeux hydrogel",["Double acide hyaluronique et panthénol · 1 paire","لصقات عيون للرجال بالهيالورون · زوج"],25,"mh_pads"],
