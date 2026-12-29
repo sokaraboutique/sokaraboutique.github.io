@@ -1019,7 +1019,7 @@ const OLDP = {"pt1": 139, "ls1": 114, "ls2": 108, "ls3": 108, "sed": 178, "eyt":
 const SOLD_OUT = new Set(["l2","lb1","lb4","kb3","f1","h1","t1","t2","t3","t7","t8","v4","v5","v6","vg1","tp3","gd1","gd2","gd4","gd11","dd1","dd2","dd3","dd4","dd10","dd13","dd15","dd16","dd17","dd18","dd19","g1","g2","g3","cap1","cap2","cap5","lb2","cr4","cr5","sv2","s1","k1","k3","k4","fi1","fi2","fi3","fi4","fi5"]);
 /* Produit mis en avant tout en haut du site (laisser vide "" pour le cacher) */
 const SPOT_ID = "";
-const BF_PACKS = {pc1:139, rv1:125, rv2:125, k7:199, k8:209, k2:179, kb1:159, k4:239, k5:229, kb18:249, fi1:199, fi2:219, fi3:199, fi4:199, fi5:499, p1:149, p2:149, p4:149, p3:139, p5:139};
+const BF_PACKS = {pc1:139, rv1:125, rv2:125, k7:179, k8:179, k2:179, kb1:159, k4:239, k5:229, kb18:249, fi1:199, fi2:219, fi3:199, fi4:199, fi5:499, p1:149, p2:149, p4:149, p3:139, p5:139};
 const FREE_SHIP = Infinity;
 const promoOn = () => new Date() < BF_END;
 try { const pq = new URLSearchParams(location.search).get("p"); if (pq && PARTNERS[pq.trim().toUpperCase()]) localStorage.setItem("sk_part", JSON.stringify(pq.trim().toUpperCase())); } catch(_){}
@@ -1708,7 +1708,7 @@ function totals(){
     bdisc += Math.floor(gp.length/3) * (3*29 - 75);
     const q = id => ids.reduce((s,k) => s + (k.split("|")[0] === id ? cart[k] : 0), 0);
     bdisc += Math.floor(q("kb4")/4) * (4*59 - 199) + Math.floor(q("kb5")/4) * (4*59 - 199);
-    bdisc += Math.min(q("kb1"), q("k2"), q("k7")) * (159 + 199 + 199 - 499);
+    bdisc += Math.min(q("kb1"), q("k2"), q("k7")) * (159 + 179 + 179 - 499);
   }
   if (code === "DEO2") { pstate = bdisc ? "ok" : "need"; }
   else if (code === FID_CODE) {
