@@ -1008,7 +1008,7 @@ const DELIVERY = { agadir: 15, other: 35 };
 const PACK = new Set(["v_mela","v_biotin","v_maenner","v_female","amp_hya","vz","vmg","vmu","vfe","vb12","vca","vmm","vim","vc","cap_aug","cap_ret","cap_q10","cap_hya","cap_vitc"]);
 const NEW_IN = ["ls1","ls2","ls3","se1","se2","se3","se4","sed","ey3","ey4","ey5","eyt","cj1","cj2","cjd1","cj3","cj4","cjd3","cj5","cj6","cjd2","sd1","sd2","sd3","bl7","bl8","bl9","bl10","bo4","bo5","sb1","sb2","sb3","sb4","sb5","sbd","bh1","bh2","bhd","bq1","bq2","bqd","bc1","bc2","bcd","bg1","bg2","bg3","bgd","bk1","bk2","bkd","wt1","wt2","wt3","av1","av2","av3","av4","av5","av6","av7","avd","hb3","hb2","od1","kd1","cc1","cc2","cc4","cc5","or1","or2","or4","or3","kr1","kr2","kr4","kr3","cc3","cc6","cc7","cp1","hb8","hp1","hp2","hp3","hp4","hb6","hw1","hw2","hw3","kp1","pd1","pd2","pd5","pd6","bm1","bm2","bm3","be1","be2","be3","bs1","bs3","bs4","ey1","so1","sm2","sm1","sm5","im1","so2","sm6","az1","az6","az5","az9","kb18","vg4","kb1","kb12","hb2","rv1","pc1","hb7","r1","r3","p1","f3","l10","l8","r4","sh1","f2","l3","b3","b1","b5","b4","b2","cap5","cap2","cap4","l1","p3","k2","h1","cap3","cap1"];
 const BOX_DISCOUNT = 0.10, BOX_MIN = 5;
-const BON_IDS = ["bo1","bo2","bo3","bo4","bo5"], SPRAY_IDS = ["dd1", "dd2", "dd3", "dd4", "dd5", "dd10", "dd11", "dd12", "dd13", "dd14", "dd20", "dd21", "dd22"], ROLL_IDS = ["dd15", "dd16", "dd17", "dd18", "dd19", "ro1", "ro2"], HC_IDS = ["hc1","hc2","hc3","hc4","hc5","hc6","hc7"], FM_IDS = ["fm1","fm2"], CAP_IDS = ["cap1","cap2","cap3","cap4","cap5"];
+const POT_IDS = ["co1","cr1"], BON_IDS = ["bo1","bo2","bo3","bo4","bo5"], SPRAY_IDS = ["dd1", "dd2", "dd3", "dd4", "dd5", "dd10", "dd11", "dd12", "dd13", "dd14", "dd20", "dd21", "dd22"], ROLL_IDS = ["dd15", "dd16", "dd17", "dd18", "dd19", "ro1", "ro2"], HC_IDS = ["hc1","hc2","hc3","hc4","hc5","hc6","hc7"], FM_IDS = ["fm1","fm2"], CAP_IDS = ["cap1","cap2","cap3","cap4","cap5"];
 const BF_END = new Date("2027-03-01T00:00:00+01:00");
 const FID_CODE = "SOKARA10";
 /* Codes partenaires : code -> nom (ajouter une ligne par partenaire) */
@@ -1193,7 +1193,7 @@ const P = [
  ["dd7","corps","deo","Balea Déo crème Sensitive",["Huile de coco, sans alcool, 48 h · 50 ml","مزيل عرق كريمي للبشرة الحساسة · 50 مل"],39,"dc_sens"],
  ["dd8","corps","homme","Balea Men Déo Sensitive",["24 h, 0 % aluminium, sans alcool · 200 ml","للرجال، دون ألمنيوم · 200 مل"],29,"dm_sens"],
  ["dd9","corps","homme","Balea Men Anti-transpirant Fresh",["48 h · 200 ml","للرجال، 48 ساعة · 200 مل"],29,"dm_fresh"],
- ["co1","corps","cremes","Balea Crème corps Vanille & Coco",["Hydratation 48 h, peau sèche · pot 500 ml","ترطيب 48 ساعة للبشرة الجافة · 500 مل"],39,"bc_van2"],
+ ["co1","corps","cremes","Balea Crème corps Vanille & Coco",["Hydratation 48 h, peau sèche · pot 500 ml","ترطيب 48 ساعة للبشرة الجافة · 500 مل"],65,"bc_van2"],
  ["dd10","corps","deo","Balea Parfum déo Pink Blossom",["Parfum floral et frais, 0 % aluminium, 48 h · 150 ml","رائحة ورد منعشة، دون ألمنيوم · 150 مل"],29,"dp_pink"],
  ["dd11","corps","deo","Balea Parfum déo Pure Elegance",["Parfum floral élégant, 0 % aluminium, 48 h · 150 ml","رائحة زهرية أنيقة، دون ألمنيوم · 150 مل"],29,"dp_pure"],
  ["dd12","corps","deo","Balea Parfum déo Golden Moon",["Parfum oriental sensuel, 0 % aluminium, 48 h · 150 ml","رائحة شرقية، دون ألمنيوم · 150 مل"],29,"dp_moon"],
@@ -1325,9 +1325,9 @@ const P = [
  ["bl8","corps","lotion","Balea Bodymilk riche",["Karité, bien hydratant · peau sèche · 400 ml","حليب الجسم الغني بزبدة الشيا للبشرة الجافة · 400 مل"],49,"lo_mi"],
  ["bl9","corps","lotion","Balea Bodylotion Urée 5 %",["5 % d'urée · peau très sèche, rugueuse · 400 ml","لوشن بـ 5% يوريا للبشرة الجافة جدا والخشنة · 400 مل"],65,"lo_ur"],
  ["bl10","corps","lotion","Balea Bodylotion Q10 raffermissante",["Q10 + vitamine C · peau plus ferme · 400 ml","لوشن شد البشرة بـ Q10 وفيتامين C · 400 مل"],65,"lo_q10"],
- ["cr1","corps","cremes","Balea Crème corps Karité & Argan",["Hydratation 48 h, peau sèche · pot 500 ml","كريم بالشيا والأرغان · 500 مل"],39,"bc_shea"],
- ["cr2","corps","cremes","Balea Pflegecreme 24 h",["Visage, corps et mains, karité · pot 250 ml","كريم مرطب للوجه والجسم واليدين · 250 مل"],39,"cr_pflege"],
- ["cr3","corps","cremes","Balea Soft Creme",["Panthénol, visage, corps et mains · pot 250 ml","كريم ناعم بالبانثينول · 250 مل"],39,"cr_soft"],
+ ["cr1","corps","cremes","Balea Crème corps Karité & Argan",["Hydratation 48 h, peau sèche · pot 500 ml","كريم بالشيا والأرغان · 500 مل"],65,"bc_shea"],
+ ["cr2","corps","cremes","Balea Pflegecreme 24 h",["Visage, corps et mains, karité · pot 250 ml","كريم مرطب للوجه والجسم واليدين · 250 مل"],55,"cr_pflege"],
+ ["cr3","corps","cremes","Balea Soft Creme",["Panthénol, visage, corps et mains · pot 250 ml","كريم ناعم بالبانثينول · 250 مل"],55,"cr_soft"],
  ["cr4","corps","cremes","Balea Melkfett Calendula · grand",["Protège du froid et du dessèchement · pot 250 ml","كريم الآذريون ضد البرد والجفاف · 250 مل"],38,"mk_ring250"],
  ["cr5","corps","cremes","Balea Melkfett Calendula · tube",["Protège du froid et du dessèchement · 75 ml","كريم الآذريون · 75 مل"],29,"mk_ring75"],
  ["br1","corps","brumes","Balea Brume Lovely Vanilla",["Parfum vanille sensuel, tous types de peau · 200 ml","بخاخ جسم برائحة الفانيليا · 200 مل"],59,"bs_van"],
@@ -1574,7 +1574,7 @@ if (promoOn()) {
   Object.entries(OLDP).forEach(([id,o]) => { if (byId[id]) PROMO[id] = [o, 0]; });
   Object.entries(BF_PACKS).forEach(([id,n]) => { if (byId[id]) { PROMO[id] = [byId[id][5], 0]; byId[id][5] = n; } });
   if (byId.pk1) PROMO.pk1 = [258, 0];
-  SPRAY_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); ROLL_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 39]); HC_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); FM_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 35]); BON_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]);
+  SPRAY_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); ROLL_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 39]); HC_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); FM_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 35]); BON_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); POT_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 109]);
 }
 const catLabel = c => c[lang === "ar" ? 2 : 1];
 
@@ -1627,7 +1627,7 @@ function renderTilesOld(){
 let bfAll = false;
 const BF_FEAT = ["pk1","p1","p3","k7","fi5","pc1","rv1","gd1","dd10","dd15","k2","kb4"];
 function renderBF(){ const on = promoOn(); $("blackfriday").hidden = !on; if (!on) return;
-  const ids = [...BF_FEAT, "pk1", ...Object.keys(BF_PACKS), ...BOGO_IDS, ...SPRAY_IDS, ...ROLL_IDS, ...HC_IDS, ...FM_IDS, ...BON_IDS, ...Object.keys(PROMO)].filter((id,i,a) => a.indexOf(id) === i && byId[id] && (byId[id][6] || byId[id][7]) && P.includes(byId[id]));
+  const ids = [...BF_FEAT, "pk1", ...Object.keys(BF_PACKS), ...BOGO_IDS, ...SPRAY_IDS, ...ROLL_IDS, ...HC_IDS, ...FM_IDS, ...BON_IDS, ...POT_IDS, ...Object.keys(PROMO)].filter((id,i,a) => a.indexOf(id) === i && byId[id] && (byId[id][6] || byId[id][7]) && P.includes(byId[id]));
   const feat = ids.filter(id => BF_FEAT.includes(id));
   $("bfGrid").innerHTML = (bfAll ? ids : feat).map(id => cardHTML(byId[id])).join("");
   $("bfMore").textContent = bfAll ? t("bf_less") : `${t("bf_all")} (${ids.length}) ↓`;
@@ -1701,7 +1701,7 @@ function totals(){
   let pdisc = 0, pstate = code ? "bad" : "", bdisc = 0;
   if (promoOn()) {
     const cnt = list => ids.reduce((s,id) => s + (list.includes(id.split("|")[0]) ? cart[id] : 0), 0);
-    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35) + Math.floor(cnt(BON_IDS)/2) * (2*29 - 49) + Math.min(cnt(["ho1"]), cnt(["hm1"])) * (59 + 69 - 109);
+    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35) + Math.floor(cnt(BON_IDS)/2) * (2*29 - 49) + Math.floor(cnt(POT_IDS)/2) * (2*65 - 109) + Math.min(cnt(["ho1"]), cnt(["hm1"])) * (59 + 69 - 109);
     const gp = []; ids.forEach(id => { if (BOGO_IDS.includes(id.split("|")[0])) for (let k = 0; k < cart[id]; k++) gp.push(item(id).price); });
     bdisc += Math.floor(gp.length/3) * (3*29 - 75);
     const q = id => ids.reduce((s,k) => s + (k.split("|")[0] === id ? cart[k] : 0), 0);
