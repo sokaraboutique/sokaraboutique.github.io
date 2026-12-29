@@ -1008,13 +1008,13 @@ const DELIVERY = { agadir: 15, other: 35 };
 const PACK = new Set(["v_mela","v_biotin","v_maenner","v_female","amp_hya","vz","vmg","vmu","vfe","vb12","vca","vmm","vim","vc","cap_aug","cap_ret","cap_q10","cap_hya","cap_vitc"]);
 const NEW_IN = ["ls1","ls2","ls3","se1","se2","se3","se4","sed","ey3","ey4","ey5","eyt","cj1","cj2","cjd1","cj3","cj4","cjd3","cj5","cj6","cjd2","sd1","sd2","sd3","bl7","bl8","bl9","bl10","bo4","bo5","sb1","sb2","sb3","sb4","sb5","sbd","bh1","bh2","bhd","bq1","bq2","bqd","bc1","bc2","bcd","bg1","bg2","bg3","bgd","bk1","bk2","bkd","wt1","wt2","wt3","av1","av2","av3","av4","av5","av6","av7","avd","hb3","hb2","od1","kd1","cc1","cc2","cc4","cc5","or1","or2","or4","or3","kr1","kr2","kr4","kr3","cc3","cc6","cc7","cp1","hb8","hp1","hp2","hp3","hp4","hb6","hw1","hw2","hw3","kp1","pd1","pd2","pd5","pd6","bm1","bm2","bm3","be1","be2","be3","bs1","bs3","bs4","ey1","so1","sm2","sm1","sm5","im1","so2","sm6","az1","az6","az5","az9","kb18","vg4","kb1","kb12","hb2","rv1","pc1","hb7","r1","r3","p1","f3","l10","l8","r4","sh1","f2","l3","b3","b1","b5","b4","b2","cap5","cap2","cap4","l1","p3","k2","h1","cap3","cap1"];
 const BOX_DISCOUNT = 0.10, BOX_MIN = 5;
-const SPRAY_IDS = ["dd1", "dd2", "dd3", "dd4", "dd5", "dd10", "dd11", "dd12", "dd13", "dd14", "dd20", "dd21", "dd22"], ROLL_IDS = ["dd15", "dd16", "dd17", "dd18", "dd19", "ro1", "ro2"], HC_IDS = ["hc1","hc2","hc3","hc4","hc5","hc6","hc7"], FM_IDS = ["fm1","fm2"], CAP_IDS = ["cap1","cap2","cap3","cap4","cap5"];
+const BON_IDS = ["bo1","bo2","bo3","bo4","bo5"], SPRAY_IDS = ["dd1", "dd2", "dd3", "dd4", "dd5", "dd10", "dd11", "dd12", "dd13", "dd14", "dd20", "dd21", "dd22"], ROLL_IDS = ["dd15", "dd16", "dd17", "dd18", "dd19", "ro1", "ro2"], HC_IDS = ["hc1","hc2","hc3","hc4","hc5","hc6","hc7"], FM_IDS = ["fm1","fm2"], CAP_IDS = ["cap1","cap2","cap3","cap4","cap5"];
 const BF_END = new Date("2027-03-01T00:00:00+01:00");
 const FID_CODE = "SOKARA10";
 /* Codes partenaires : code -> nom (ajouter une ligne par partenaire) */
 const PARTNERS = {"IKRAM": "Ikram", "ROKAYA": "Rokaya", "KHADIJA": "Khadija"};
 const PROMO = {}; // id -> [old price, bundle price for 2 or 0]
-const OLDP = {"ls1": 94, "ls2": 88, "ls3": 84, "sed": 178, "eyt": 195, "cjd1": 178, "cjd2": 110, "cjd3": 110, "sbd": 190, "bhd": 110, "bqd": 110, "bcd": 110, "bgd": 110, "bkd": 110, "avd": 118, "hb3": 273, "hb2": 244, "od1": 110, "kd1": 110, "cp1": 138, "hb8": 247, "hb6": 187, "pd1": 118, "pd2": 110, "pd3": 110, "pd4": 110, "pd5": 110, "pd6": 90, "pd7": 90, "pd8": 90, "kp1": 338, "vp1": 154, "mh4": 45, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
+const OLDP = {"ls1": 114, "ls2": 108, "ls3": 108, "sed": 178, "eyt": 195, "cjd1": 178, "cjd2": 110, "cjd3": 110, "sbd": 190, "bhd": 110, "bqd": 110, "bcd": 110, "bgd": 110, "bkd": 110, "avd": 118, "hb3": 273, "hb2": 244, "od1": 110, "kd1": 110, "cp1": 138, "hb8": 247, "hb6": 187, "pd1": 118, "pd2": 110, "pd3": 110, "pd4": 110, "pd5": 110, "pd6": 90, "pd7": 90, "pd8": 90, "kp1": 338, "vp1": 154, "mh4": 45, "hc8": 45, "ng1": 29, "ng4": 29, "ng5": 45, "ng6": 45, "v1": 20, "v2": 20, "v3": 20, "v4": 20, "v5": 20, "v6": 20, "v7": 20, "v8": 20, "v9": 20, "lb1": 19, "lb3": 19, "lb4": 19, "lb5": 19};
 /* Rupture de stock : ajouter / retirer les id ici */
 const SOLD_OUT = new Set(["l2","lb1","lb4","kb3","f1","h1","t1","t2","t3","t7","t8","v4","v5","v6","vg1","tp3","gd1","gd2","gd4","gd11","dd1","dd2","dd3","dd4","dd10","dd13","dd15","dd16","dd17","dd18","dd19","g1","g2","g3","cap1","cap2","cap5","lb2","cr4","cr5","sv2","s1","k1","k3","k4","fi1","fi2","fi3","fi4","fi5"]);
 /* Produit mis en avant tout en haut du site (laisser vide "" pour le cacher) */
@@ -1291,11 +1291,11 @@ const P = [
  ["t7","tisanes","enfants","Mivolis Tisane Refroidissement enfants",["Soulage le rhume, dès 4 ans · 12 sachets","لنزلات البرد عند الأطفال من 4 سنوات · 12 كيسًا"],30,"te_erkk"],
  ["t8","tisanes","enfants","Mivolis Tisane Toux & bronches enfants",["Soulage la toux, dès 4 ans · 12 sachets","للسعال عند الأطفال من 4 سنوات · 12 كيسًا"],30,"te_hustk"],
  ["t9","tisanes","bienetre","Mivolis Tisane Femme",["Achillée, alchémille et gattilier, douce et équilibrée · 12 sachets","شاي عشبي للمرأة · 12 كيسًا"],25,"te_frauen"],
- ["bo1","vitamines","bonbons","Mivolis Bonbons Vitamin-Shot",["Fourrés, myrtille et fraise, vitamines C, B6, B12 · sans sucre · 75 g","حلوى محشوة بالفيتامينات، دون سكر · 75 غ"],19,"bo_shot"],
- ["bo2","vitamines","bonbons","Mivolis Bonbons Mandarine-Romarin",["Avec vitamine C, pour la gorge · sans sucre · 75 g","حلوى للحلق بفيتامين C، دون سكر · 75 غ"],19,"bo_mand"],
- ["bo3","vitamines","bonbons","Mivolis Bonbons Atemfrei",["Huiles essentielles, fraîcheur glacée · sans sucre · 75 g","حلوى منعشة بالزيوت الطبيعية، دون سكر · 75 غ"],19,"bo_atem"],
- ["bo4","vitamines","bonbons","Mivolis Bonbons Gingembre-Mélisse",["Piquant, vitamine C · sans sucre · 50 g","حلوى الزنجبيل والمليسة بفيتامين C، دون سكر · 50 غ"],19,"bo_ing"],
- ["bo5","vitamines","bonbons","Mivolis Bonbons Argousier-Orange",["Fruité, vitamine C · sans sucre · 50 g","حلوى نبق البحر والبرتقال بفيتامين C، دون سكر · 50 غ"],19,"bo_sand"],
+ ["bo1","vitamines","bonbons","Mivolis Bonbons Vitamin-Shot",["Fourrés, myrtille et fraise, vitamines C, B6, B12 · sans sucre · 75 g","حلوى محشوة بالفيتامينات، دون سكر · 75 غ"],29,"bo_shot"],
+ ["bo2","vitamines","bonbons","Mivolis Bonbons Mandarine-Romarin",["Avec vitamine C, pour la gorge · sans sucre · 75 g","حلوى للحلق بفيتامين C، دون سكر · 75 غ"],29,"bo_mand"],
+ ["bo3","vitamines","bonbons","Mivolis Bonbons Atemfrei",["Huiles essentielles, fraîcheur glacée · sans sucre · 75 g","حلوى منعشة بالزيوت الطبيعية، دون سكر · 75 غ"],29,"bo_atem"],
+ ["bo4","vitamines","bonbons","Mivolis Bonbons Gingembre-Mélisse",["Piquant, vitamine C · sans sucre · 50 g","حلوى الزنجبيل والمليسة بفيتامين C، دون سكر · 50 غ"],29,"bo_ing"],
+ ["bo5","vitamines","bonbons","Mivolis Bonbons Argousier-Orange",["Fruité, vitamine C · sans sucre · 50 g","حلوى نبق البحر والبرتقال بفيتامين C، دون سكر · 50 غ"],29,"bo_sand"],
  ["lb1","visage","levres","Balea Baume lèvres Intensiv",["Karité et argan, lèvres sèches","مرطب شفاه بالشيا والأرغان، للشفاه الجافة"],16,"lp_int"],
  ["lb2","visage","levres","Balea Baume lèvres Sensitive · lot de 2",["Aloe vera, lèvres sensibles","مرطب شفاه للشفاه الحساسة · قطعتان"],25,"lp_sens"],
  ["lb3","visage","levres","Balea Baume lèvres Sweet Treat",["Parfum biscuit vanille · édition limitée","مرطب شفاه برائحة الفانيليا"],16,"lp_sweet"],
@@ -1315,24 +1315,24 @@ const P = [
  ["hs1","cheveux","shampoings","Balea Shampoing Volume",["Parfum maracuja, cheveux fins, sans silicone · 300 ml","شامبو للشعر الرقيق، يمنح الكثافة"],45,"sh_vol"],
  ["hs2","cheveux","shampoings","Balea Shampoing Sensitive",["Aloe vera, cuir chevelu sensible, sans silicone · 300 ml","شامبو لفروة الرأس الحساسة"],45,"sh_sens"],
  ["hs3","cheveux","shampoings","Balea Shampoing Boucles beauty essentials",["Macadamia et karité, sans silicone ni sulfates · 400 ml","شامبو للشعر المجعد دون سيليكون"],55,"sh_lock"],
- ["bl1","corps","lotion","Balea Lotion Crème-Huile Amande",["40 % d'huiles, peau sèche · 200 ml","لوشن بزيت اللوز، 40% زيوت · 200 مل"],45,"bl_mandel"],
- ["bl2","corps","lotion","Balea Lotion Crème-Huile Cerise",["Huile d'argan, parfum cerise · 200 ml","لوشن بزيت الأرغان ورائحة الكرز · 200 مل"],45,"bl_kirsch"],
- ["bl3","corps","lotion","Balea Lotion parfumée Glamorous Moment",["Parfum oriental-floral, tous types de peau · 200 ml","لوشن معطر برائحة شرقية · 200 مل"],39,"bl_glam"],
- ["bl4","corps","lotion","Balea Lotion parfumée Velvet Embrace",["Parfum doux et séduisant · 200 ml","لوشن معطر برائحة حلوة · 200 مل"],39,"bl_velvet"],
+ ["bl1","corps","lotion","Balea Lotion Crème-Huile Amande",["40 % d'huiles, peau sèche · 200 ml","لوشن بزيت اللوز، 40% زيوت · 200 مل"],49,"bl_mandel"],
+ ["bl2","corps","lotion","Balea Lotion Crème-Huile Cerise",["Huile d'argan, parfum cerise · 200 ml","لوشن بزيت الأرغان ورائحة الكرز · 200 مل"],49,"bl_kirsch"],
+ ["bl3","corps","lotion","Balea Lotion parfumée Glamorous Moment",["Parfum oriental-floral, tous types de peau · 200 ml","لوشن معطر برائحة شرقية · 200 مل"],49,"bl_glam"],
+ ["bl4","corps","lotion","Balea Lotion parfumée Velvet Embrace",["Parfum doux et séduisant · 200 ml","لوشن معطر برائحة حلوة · 200 مل"],49,"bl_velvet"],
  ["bl5","corps","lotion","Balea Lotion Comfort",["Karité et vaseline, peau très sèche · édition limitée · 300 ml","لوشن للبشرة شديدة الجفاف · 300 مل"],49,"bl_comfort"],
- ["bl6","corps","lotion","Balea Baume Soft-Huile Lovely Vanilla",["Macadamia, 40 % d'huiles, peau très sèche · 200 ml","بلسم بالفانيليا للبشرة شديدة الجفاف · 200 مل"],45,"bl_softoel"],
+ ["bl6","corps","lotion","Balea Baume Soft-Huile Lovely Vanilla",["Macadamia, 40 % d'huiles, peau très sèche · 200 ml","بلسم بالفانيليا للبشرة شديدة الجفاف · 200 مل"],55,"bl_softoel"],
  ["bl7","corps","lotion","Balea Leichte Bodylotion",["Légère, vitamine E, pénètre vite · 400 ml","لوشن خفيف بفيتامين E يمتص بسرعة · 400 مل"],49,"lo_le"],
  ["bl8","corps","lotion","Balea Bodymilk riche",["Karité, bien hydratant · peau sèche · 400 ml","حليب الجسم الغني بزبدة الشيا للبشرة الجافة · 400 مل"],49,"lo_mi"],
  ["bl9","corps","lotion","Balea Bodylotion Urée 5 %",["5 % d'urée · peau très sèche, rugueuse · 400 ml","لوشن بـ 5% يوريا للبشرة الجافة جدا والخشنة · 400 مل"],65,"lo_ur"],
  ["bl10","corps","lotion","Balea Bodylotion Q10 raffermissante",["Q10 + vitamine C · peau plus ferme · 400 ml","لوشن شد البشرة بـ Q10 وفيتامين C · 400 مل"],65,"lo_q10"],
  ["cr1","corps","cremes","Balea Crème corps Karité & Argan",["Hydratation 48 h, peau sèche · pot 500 ml","كريم بالشيا والأرغان · 500 مل"],39,"bc_shea"],
- ["cr2","corps","cremes","Balea Pflegecreme 24 h",["Visage, corps et mains, karité · pot 250 ml","كريم مرطب للوجه والجسم واليدين · 250 مل"],30,"cr_pflege"],
- ["cr3","corps","cremes","Balea Soft Creme",["Panthénol, visage, corps et mains · pot 250 ml","كريم ناعم بالبانثينول · 250 مل"],30,"cr_soft"],
+ ["cr2","corps","cremes","Balea Pflegecreme 24 h",["Visage, corps et mains, karité · pot 250 ml","كريم مرطب للوجه والجسم واليدين · 250 مل"],39,"cr_pflege"],
+ ["cr3","corps","cremes","Balea Soft Creme",["Panthénol, visage, corps et mains · pot 250 ml","كريم ناعم بالبانثينول · 250 مل"],39,"cr_soft"],
  ["cr4","corps","cremes","Balea Melkfett Calendula · grand",["Protège du froid et du dessèchement · pot 250 ml","كريم الآذريون ضد البرد والجفاف · 250 مل"],38,"mk_ring250"],
  ["cr5","corps","cremes","Balea Melkfett Calendula · tube",["Protège du froid et du dessèchement · 75 ml","كريم الآذريون · 75 مل"],29,"mk_ring75"],
- ["br1","corps","brumes","Balea Brume Lovely Vanilla",["Parfum vanille sensuel, tous types de peau · 200 ml","بخاخ جسم برائحة الفانيليا · 200 مل"],49,"bs_van"],
- ["br2","corps","brumes","Balea Brume parfumée Glamorous Moment",["Parfum oriental-floral · 200 ml","بخاخ جسم برائحة شرقية · 200 مل"],45,"bs_glam"],
- ["br3","corps","brumes","Balea Brume parfumée Velvet Embrace",["Parfum doux et séduisant · 200 ml","بخاخ جسم برائحة حلوة · 200 مل"],49,"bs_velvet"],
+ ["br1","corps","brumes","Balea Brume Lovely Vanilla",["Parfum vanille sensuel, tous types de peau · 200 ml","بخاخ جسم برائحة الفانيليا · 200 مل"],59,"bs_van"],
+ ["br2","corps","brumes","Balea Brume parfumée Glamorous Moment",["Parfum oriental-floral · 200 ml","بخاخ جسم برائحة شرقية · 200 مل"],59,"bs_glam"],
+ ["br3","corps","brumes","Balea Brume parfumée Velvet Embrace",["Parfum doux et séduisant · 200 ml","بخاخ جسم برائحة حلوة · 200 مل"],59,"bs_velvet"],
  ["hs4","cheveux","shampoings","Balea Shampoing Farbglanz",["Cheveux colorés, parfum cerise, sans silicone · 300 ml","شامبو للشعر المصبوغ برائحة الكرز · 300 مل"],45,"sh_farb"],
  ["ap1","cheveux","apres","Balea Après-shampoing Farbglanz",["Cheveux colorés, parfum cerise, sans silicone · 300 ml","بلسم للشعر المصبوغ · 300 مل"],45,"co_farb"],
  ["ap2","cheveux","apres","Balea Après-shampoing Boucles beauty essentials",["Macadamia et karité, sans silicone · 350 ml","بلسم للشعر المجعد · 350 مل"],55,"co_lock"],
@@ -1356,9 +1356,9 @@ const P = [
  ["rv2","visage","routines","Routine Aloe Vera · 5 produits",["Mousse, tonique, gel gommage, gel nettoyant, lingettes 3en1 · peau normale et mixte","رغوة، تونر، مقشر، غسول جل، مناديل · للبشرة العادية والمختلطة"],129,"pk_aloe"],
  ["pc1","corps","packs","Pack Glamorous Moment · 5 produits",["Déo spray, brume, lotion, roll-on, crème mains · parfum oriental-floral","مزيل عرق، بخاخ جسم، لوشن، رول أون، كريم يدين · رائحة شرقية"],159,"pk_glam"],
  ["pc2","corps","packs","Pack Velvet Embrace · 4 produits",["Lotion et brume Velvet Embrace + déo et crème mains Glamorous Moment","لوشن وبخاخ جسم Velvet Embrace + مزيل عرق وكريم يدين Glamorous Moment"],135,"pk_velvet"],
- ["ls1","corps","packs","Duo Lovely Vanilla · baume + spray",["Baume Soft-Huile 200 ml + bodyspray 200 ml · même parfum vanille","ثنائي الفانيليا: بلسم + بخاخ بنفس الريحة"],89,"ls_van"],
- ["ls2","corps","packs","Duo Velvet Embrace · lotion + spray",["Lotion 200 ml + bodyspray 200 ml · parfum doux et sucré","ثنائي Velvet: لوشن + بخاخ بنفس الريحة"],85,"ls_vel"],
- ["ls3","corps","packs","Duo Glamorous Moment · lotion + spray",["Lotion 200 ml + bodyspray 200 ml · parfum oriental-floral","ثنائي Glamorous: لوشن + بخاخ بريحة شرقية"],79,"ls_gla"],
+ ["ls1","corps","packs","Duo Lovely Vanilla · baume + spray",["Baume Soft-Huile 200 ml + bodyspray 200 ml · même parfum vanille","ثنائي الفانيليا: بلسم + بخاخ بنفس الريحة"],99,"ls_van"],
+ ["ls2","corps","packs","Duo Velvet Embrace · lotion + spray",["Lotion 200 ml + bodyspray 200 ml · parfum doux et sucré","ثنائي Velvet: لوشن + بخاخ بنفس الريحة"],95,"ls_vel"],
+ ["ls3","corps","packs","Duo Glamorous Moment · lotion + spray",["Lotion 200 ml + bodyspray 200 ml · parfum oriental-floral","ثنائي Glamorous: لوشن + بخاخ بريحة شرقية"],95,"ls_gla"],
  ["hb7","cheveux","boxes","Glow & Shine Box",["4 produits : shampoing, après-shampoing, sérum, spray · brillance pour cheveux ternes","4 منتجات: شامبو، بلسم، سيروم، بخاخ · لمعان للشعر الباهت"],179,null,[["4 produits","4 منتجات","#E7A9C8",["gs_box","gs_sh","gs_co","gs_serum","gs_spray"]]],"size"],
  ["hs5","cheveux","shampoings","Balea Professional Shampoing Glow & Shine",["Lisse la fibre, brillance intense, cheveux ternes · 250 ml","شامبو ينعّم الشعر الباهت ويمنحه اللمعان · 250 مل"],45,"gs_sh"],
  ["ap3","cheveux","apres","Balea Professional Après-shampoing Glow & Shine",["Lisse et fait briller, cheveux ternes · 200 ml","بلسم ينعّم ويمنح اللمعان · 200 مل"],45,"gs_co"],
@@ -1574,7 +1574,7 @@ if (promoOn()) {
   Object.entries(OLDP).forEach(([id,o]) => { if (byId[id]) PROMO[id] = [o, 0]; });
   Object.entries(BF_PACKS).forEach(([id,n]) => { if (byId[id]) { PROMO[id] = [byId[id][5], 0]; byId[id][5] = n; } });
   if (byId.pk1) PROMO.pk1 = [258, 0];
-  SPRAY_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); ROLL_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 39]); HC_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); FM_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 35]);
+  SPRAY_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); ROLL_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 39]); HC_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]); FM_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 35]); BON_IDS.forEach(i => PROMO[i] = PROMO[i] || [0, 49]);
 }
 const catLabel = c => c[lang === "ar" ? 2 : 1];
 
@@ -1627,7 +1627,7 @@ function renderTilesOld(){
 let bfAll = false;
 const BF_FEAT = ["pk1","p1","p3","k7","fi5","pc1","rv1","gd1","dd10","dd15","k2","kb4"];
 function renderBF(){ const on = promoOn(); $("blackfriday").hidden = !on; if (!on) return;
-  const ids = [...BF_FEAT, "pk1", ...Object.keys(BF_PACKS), ...BOGO_IDS, ...SPRAY_IDS, ...ROLL_IDS, ...HC_IDS, ...FM_IDS, ...Object.keys(PROMO)].filter((id,i,a) => a.indexOf(id) === i && byId[id] && (byId[id][6] || byId[id][7]) && P.includes(byId[id]));
+  const ids = [...BF_FEAT, "pk1", ...Object.keys(BF_PACKS), ...BOGO_IDS, ...SPRAY_IDS, ...ROLL_IDS, ...HC_IDS, ...FM_IDS, ...BON_IDS, ...Object.keys(PROMO)].filter((id,i,a) => a.indexOf(id) === i && byId[id] && (byId[id][6] || byId[id][7]) && P.includes(byId[id]));
   const feat = ids.filter(id => BF_FEAT.includes(id));
   $("bfGrid").innerHTML = (bfAll ? ids : feat).map(id => cardHTML(byId[id])).join("");
   $("bfMore").textContent = bfAll ? t("bf_less") : `${t("bf_all")} (${ids.length}) ↓`;
@@ -1701,7 +1701,7 @@ function totals(){
   let pdisc = 0, pstate = code ? "bad" : "", bdisc = 0;
   if (promoOn()) {
     const cnt = list => ids.reduce((s,id) => s + (list.includes(id.split("|")[0]) ? cart[id] : 0), 0);
-    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35) + Math.min(cnt(["ho1"]), cnt(["hm1"])) * (59 + 69 - 109);
+    bdisc = Math.floor(cnt(SPRAY_IDS)/2) * (2*29 - 49) + Math.floor(cnt(ROLL_IDS)/2) * (2*25 - 39) + Math.floor(cnt(HC_IDS)/2) * (2*29 - 49) + Math.floor(cnt(FM_IDS)/2) * (2*19 - 35) + Math.floor(cnt(BON_IDS)/2) * (2*29 - 49) + Math.min(cnt(["ho1"]), cnt(["hm1"])) * (59 + 69 - 109);
     const gp = []; ids.forEach(id => { if (BOGO_IDS.includes(id.split("|")[0])) for (let k = 0; k < cart[id]; k++) gp.push(item(id).price); });
     bdisc += Math.floor(gp.length/3) * (3*29 - 75);
     const q = id => ids.reduce((s,k) => s + (k.split("|")[0] === id ? cart[k] : 0), 0);
