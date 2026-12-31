@@ -1179,6 +1179,10 @@ function totals(){
     const gp = []; ids.forEach(id => { if (BOGO_IDS.includes(id.split("|")[0])) for (let k = 0; k < cart[id]; k++) gp.push(item(id).price); });
     bdisc += Math.floor(gp.length/3) * (3*29 - 75);
     const q = id => ids.reduce((s,k) => s + (k.split("|")[0] === id ? cart[k] : 0), 0);
+    /* duos & trios annoncés en story : appliqués aussi quand les produits sont pris séparément */
+    [["cj5","cj6",11],["cj1","cj2",19],["cj3","cj4",11],["or1","or2",11],["bl6","br1",15],["bl4","br3",13],["bl3","br2",13]].forEach(([x,y,d]) => bdisc += Math.min(q(x), q(y)) * d);
+    bdisc += Math.min(q("ey3"), q("ey4"), q("ey5")) * 20;
+    bdisc += Math.floor(cnt(["se1","se2","se3","se4"])/2) * 9;
     bdisc += Math.floor(q("kb4")/4) * (4*59 - 199) + Math.floor(q("kb5")/4) * (4*59 - 199);
     bdisc += Math.min(q("kb1"), q("k2"), q("k7")) * (159 + 199 + 199 - 499);
   }
@@ -1296,7 +1300,8 @@ $("sendOrder").onclick = () => {
   const s = totals(); if (!s.n) { toast(t("need")); return; }
   const f = store.get("sk_form") || {};
   const lines = s.ids.map(id => `• ${item(id).fr} × ${cart[id]} = ${item(id).price*cart[id]} DH`).join("\n");
-  const msg = `Bonjour SOKARA, nouvelle commande ✨\n\n${lines}\n\nSous-total : ${s.subtotal} DH` +
+  const photos = "https://sokaraboutique.com/c.html?o=" + s.ids.map(id => encodeURIComponent(id) + "~" + cart[id]).join(",");
+  const msg = `Bonjour SOKARA, nouvelle commande ✨\n\n${lines}\n\n📸 Photos : ${photos}\n\nSous-total : ${s.subtotal} DH` +
     (s.giftOn ? `\nBox cadeau : oui${s.disc?` (−${s.disc} DH)`:""}` : "") +
     (s.bdisc ? `\nPromo d'hiver (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · huile + masque Oil Repair = 109 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
     (s.pdisc ? `\nCode promo ${s.code} : −${s.pdisc} DH` : (f.promo ? `\nCode promo : ${f.promo} (non appliqué)` : "")) +
