@@ -38,6 +38,7 @@ h1{font-family:Georgia,serif;color:#5A1422;text-align:center;letter-spacing:6px;
       const price = (c && c[4]) || p[5];
       return `<div class="it">${src2 ? `<img src="/${esc(src2)}" alt="">` : `<i>${esc(p[3][0])}</i>`}<div><p class="n">${esc(name)}</p><p class="q">× ${esc(q || 1)} · <b>${esc(price)} DH</b></p></div></div>`;
     }).join("") + (g("st") ? `<div class="sum"><p>Sous-total <b>${esc(g("st"))} DH</b></p>${+g("r") ? `<p>Remise packs/promo <b>−${esc(g("r"))} DH</b></p>` : ""}<p>Livraison <b>${g("l") === "0" ? "offerte" : esc(g("l")) + " DH"}</b></p><p class="tot">Total <b>${esc(isNaN(+g("l")) ? (g("st") - g("r") + 35) + " à " + (g("st") - g("r") + 55) : (+g("st") - +g("r") + +g("l")))} DH</b></p></div>` : "") +
+      (g("p") || g("c") ? `<div class="sum">${g("p") ? `<p>Code partenaire <b>${esc(g("p"))}</b></p>` : ""}${g("c") ? `<p>Code promo <b>${esc(g("c"))}</b></p>` : ""}</div>` : "") +
       (g("n") || g("t") || g("a") ? `<div class="sum"><p>Nom <b>${esc(g("n"))}</b></p><p>Téléphone <b>${esc(g("t"))}</b></p><p>Adresse <b>${esc(g("a"))}</b></p></div>` : "");
   } catch (err) { L.innerHTML = '<p class="sub">Impossible de charger les photos.</p>'; }
 })();
