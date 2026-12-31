@@ -9,6 +9,7 @@ h1{font-family:Georgia,serif;color:#5A1422;text-align:center;letter-spacing:6px;
 .it{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #eadfd6;border-radius:16px;padding:10px;margin:0 auto 10px;max-width:560px}
 .it img,.it i{width:96px;height:96px;object-fit:contain;border-radius:12px;background:#f6efe9;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:34px;color:#5A1422}
 .n{font-weight:600;font-size:15px;line-height:1.3}.q{color:#8a6f62;font-size:14px;margin-top:4px}.q b{color:#5A1422}
+.sum{max-width:560px;margin:14px auto 0;background:#fff;border:1px solid #eadfd6;border-radius:16px;padding:12px 16px}.sum p{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px}.sum b{text-align:right}.sum .tot{border-top:1px solid #eadfd6;margin-top:4px;padding-top:9px;font-size:17px;color:#5A1422}
 .ft{text-align:center;margin-top:20px;font-size:14px;color:#8a6f62}.ft a{color:#5A1422;font-weight:700}
 </style></head><body>
 <h1>SOKARA</h1><p class="sub">Photos de votre commande · صور طلبيتك</p>
@@ -27,15 +28,17 @@ h1{font-family:Georgia,serif;color:#5A1422;text-align:center;letter-spacing:6px;
     const by = {}; P.forEach(p => by[p[0]] = p);
     const o = (new URLSearchParams(location.search).get("o") || "").split(",").filter(Boolean);
     if (!o.length) { L.innerHTML = '<p class="sub">Aucun produit.</p>'; return; }
+    const Q = new URLSearchParams(location.search), g = k => Q.get(k) || "";
     L.innerHTML = o.map(e => {
       const [key, q] = e.split("~"), [id, ci, sz] = key.split("|"), p = by[id];
       if (!p) return "";
       const c = p[7] && Array.isArray(p[7]) && ci !== undefined && ci !== "" ? p[7][+ci] : null;
-      const ik = c && c[3] ? c[3][0] : p[6], src2 = IMG[ik];
+      const ik = c && c[3] ? c[3][0] : (p[6] || (Array.isArray(p[7]) && p[7][0] && p[7][0][3] ? p[7][0][3][0] : "")), src2 = IMG[ik];
       const name = p[3] + (c ? " · " + c[0] : "") + (sz ? " · Taille " + sz : "");
       const price = (c && c[4]) || p[5];
       return `<div class="it">${src2 ? `<img src="/${esc(src2)}" alt="">` : `<i>${esc(p[3][0])}</i>`}<div><p class="n">${esc(name)}</p><p class="q">× ${esc(q || 1)} · <b>${esc(price)} DH</b></p></div></div>`;
-    }).join("");
+    }).join("") + (g("st") ? `<div class="sum"><p>Sous-total <b>${esc(g("st"))} DH</b></p>${+g("r") ? `<p>Remise packs/promo <b>−${esc(g("r"))} DH</b></p>` : ""}<p>Livraison <b>${g("l") === "0" ? "offerte" : esc(g("l")) + " DH"}</b></p><p class="tot">Total <b>${esc(isNaN(+g("l")) ? (g("st") - g("r") + 35) + " à " + (g("st") - g("r") + 55) : (+g("st") - +g("r") + +g("l")))} DH</b></p></div>` : "") +
+      (g("n") || g("t") || g("a") ? `<div class="sum"><p>Nom <b>${esc(g("n"))}</b></p><p>Téléphone <b>${esc(g("t"))}</b></p><p>Adresse <b>${esc(g("a"))}</b></p></div>` : "");
   } catch (err) { L.innerHTML = '<p class="sub">Impossible de charger les photos.</p>'; }
 })();
 </script></body></html>

@@ -1828,7 +1828,7 @@ $("sendOrder").onclick = () => {
   const s = totals(); if (!s.n) { toast(t("need")); return; }
   const f = store.get("sk_form") || {};
   const lines = s.ids.map(id => `• ${item(id).fr} × ${cart[id]} = ${item(id).price*cart[id]} DH`).join("\n");
-  const photos = "https://sokaraboutique.com/c.html?o=" + s.ids.map(id => encodeURIComponent(id) + "~" + cart[id]).join(",");
+  const photos = "https://sokaraboutique.com/c.html?" + new URLSearchParams({o: s.ids.map(id => id + "~" + cart[id]).join(","), st: s.subtotal, r: s.disc + s.bdisc + s.pdisc, l: s.free ? 0 : (s.city === "other" ? "35-55" : s.del), n: f.name || "", t: f.phone || "", a: f.addr || ""}).toString();
   const msg = `Bonjour SOKARA, nouvelle commande ✨\n\n${lines}\n\n📸 Photos : ${photos}\n\nSous-total : ${s.subtotal} DH` +
     (s.giftOn ? `\nBox cadeau : oui${s.disc?` (−${s.disc} DH)`:""}` : "") +
     (s.bdisc ? `\nPromo d'hiver (2 déos = 49 · 2 roll-on = 39 · 2 crèmes mains = 49 · 2 masques pieds = 35 · huile + masque Oil Repair = 109 · 3 gels = 75 · 4 masques = 199 · routine coréenne = 499) : −${s.bdisc} DH` : "") +
